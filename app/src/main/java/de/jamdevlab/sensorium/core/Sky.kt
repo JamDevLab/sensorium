@@ -6,6 +6,8 @@ import java.time.ZoneOffset
 import kotlin.math.acos
 import kotlin.math.asin
 import kotlin.math.cos
+import kotlin.math.tan
+import kotlin.math.atan2
 import kotlin.math.sin
 
 /** Sun events of one day. [rise] and [set] are null during polar day ([alwaysUp]) and polar night. */
@@ -51,3 +53,33 @@ fun moonPhase(at: Instant): Double {
 
 /** Lit part of the moon disc, 0..1. */
 fun moonLight(phase: Double): Double = (1 - cos(2 * Math.PI * phase)) / 2
+
+/** Direction to a point in the sky: [azimuth] from true north over east, [elevation] above the horizon. */
+class SkyPoint(val azimuth: Double, val elevation: Double)
+
+/** Position of the sun without refraction, good to about 0.1 degrees. */
+fun sunPosition(at: Instant, lat: Double, lon: Double): SkyPoint {
+    val d = (at.toEpochMilli() - J2000.toEpochMilli()) / 86_400_000.0
+    val m = rad((357.5291 + 0.98560028 * d) % 360)
+    val lambda = rad((280.4665 + 0.98564736 * d + 1.9148 * sin(m) + 0.02 * sin(2 * m)) % 360)
+    val tilt = rad(23.4397)
+    val declination = asin(sin(lambda) * sin(tilt))
+    val ascension = atan2(sin(lambda) * cos(tilt), cos(lambda))
+    val hour = rad((280.46062 + 360.98564737 * d + lon) % 360) - ascension
+    val elevation = asin(sin(rad(lat)) * sin(declination) + cos(rad(lat)) * cos(declination) * cos(hour))
+    val azimuth = atan2(-sin(hour), tan(declination) * cos(rad(lat)) - sin(rad(lat)) * cos(hour))
+    return SkyPoint(normalizeDegrees(deg(azimuth)), deg(elevation))
+}
+
+/**
+ * Where [p] appears in the picture of the rear camera: x to the right and y down from the center, in units of the focal length.
+ * [r] is the rotation matrix described at [heading], [declination] the angle from true to magnetic north. Null behind the camera.
+ */
+fun project(p: SkyPoint, r: FloatArray, declination: Double = 0.0): Pair<Double, Double>? {
+    val az = rad(p.azimuth - declination); val el = rad(p.elevation)
+    val east = sin(az) * cos(el); val north = cos(az) * cos(el); val up = sin(el)
+    val x = r[0] * east + r[3] * north + r[6] * up
+    val y = r[1] * east + r[4] * north + r[7] * up
+    val z = r[2] * east + r[5] * north + r[8] * up
+    return if (z > -0.05) null else x / -z to y / z
+}
