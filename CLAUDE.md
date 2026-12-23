@@ -1,6 +1,6 @@
 # Sensorium
 
-Offline toolbox for Android phones: 47 tools that use the built-in sensors, camera, microphone and NFC.
+Offline toolbox for Android phones: 62 tools that use the built-in sensors, camera, microphone and NFC.
 
 ## Commands
 
@@ -28,6 +28,7 @@ Package root: `app/src/main/java/de/jamdevlab/sensorium/`
 
 ## Domain rules
 
+- Recordings (`ui/Recorder.kt`) only ever append to `files/recordings/<tool>.csv`; deleting needs a confirmation.
 - Sensors, microphone, sound output, camera and light run only while their screen is visible.
 - A tool whose sensor is missing says so; it never shows an invented value.
 - Measurements that are estimates say so on the screen.
@@ -38,4 +39,6 @@ Package root: `app/src/main/java/de/jamdevlab/sensorium/`
 - Light and dark follow the system because many tools are used outdoors, where a dark screen is hard to read. Material You is optional.
 - The timer uses the clock app instead of its own alarm service, so it rings reliably without extra permissions.
 - State is stored in SharedPreferences. Notes are short, a database is not needed.
+- Text recognition uses Tesseract, because ML Kit is proprietary and brings network access. It is only on JitPack (`settings.gradle.kts` allows that one group) and adds about 16 MB. Its classes need the keep rules in `app/proguard-rules.pro`.
+- Only ARM libraries are packaged, so the app does not run text recognition on x86 emulators.
 - minSdk 29: avoids storage permissions and older sensor permission rules.

@@ -8,6 +8,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Added
 
-- First version with 47 tools for measuring, sensors, sound, light and camera, time, everyday tasks and device tests.
+- First version with 62 tools for measuring, sensors, sound, light and camera, time, workshop, everyday tasks, device tests and play.
+- Recording to CSV and limit warnings for air pressure, light, magnetic field, vibration and sound level.
+- Home screen widget, app shortcuts and quick settings tiles.
 
 [Unreleased]: https://github.com/JamDevLab/sensorium/commits/main

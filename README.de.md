@@ -14,7 +14,7 @@
 
 </div>
 
-Sensorium vereint 47 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Kamera, Mikrofon und NFC-Chip, die im Handy schon stecken. Die App läuft ab Android 10. Sie hat keine Internet-Berechtigung und kommt deshalb nicht ins Netz.
+Sensorium vereint 62 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Kamera, Mikrofon und NFC-Chip, die im Handy schon stecken. Die App läuft ab Android 10. Sie hat keine Internet-Berechtigung und kommt deshalb nicht ins Netz.
 
 <p align="center">
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/1.png" width="200" alt="Startseite mit Suche, Favoriten und Kacheln">
@@ -29,27 +29,37 @@ Sensorium vereint 47 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Ka
 
 | Gruppe | Werkzeuge |
 |---|---|
-| Messen | Wasserwaage, Lineal, Winkelmesser, Entfernung und Höhe, Peilhilfe, Tacho, Tempomesser |
+| Messen | Wasserwaage, Lineal, Winkelmesser, Entfernung und Höhe, Peilhilfe, Tacho, Tempomesser, Fläche per GPS |
 | Sensoren | Kompass, Standort, Barometer, Lichtmesser, Metalldetektor, Schwingungen, Schrittzähler, Puls |
 | Ton | Lautstärke, Spektrum, Stimmgerät, Tongenerator, Rauschen, Metronom |
-| Licht und Kamera | Taschenlampe, Bildschirmlicht, Morsen, Lupe, Spiegel, Farberkennung, Code-Scanner, QR-Code erstellen |
-| Zeit und Himmel | Stoppuhr, Timer, Weltuhr, Sonne und Mond |
-| Alltag | Rechner, Umrechner, Zufall, Passwörter, Zähler, Notizen, BMI |
-| Gerät | Akku, alle Sensoren, Geräteinfo, NFC-Leser, Displaytest, Touch-Test, Vibration |
+| Licht und Kamera | Taschenlampe, Bildschirmlicht, Morsen, Morse lesen, Lupe, Spiegel, Farberkennung, Code-Scanner, Text-Scanner, Codes erstellen (QR und Barcodes) |
+| Zeit und Himmel | Stoppuhr, Timer, Intervalle, Weltuhr, Sonne und Mond, Sonnenbahn im Kamerabild |
+| Werkstatt | Widerstands-Farbcode, Elektronik (ohmsches Gesetz, LED-Vorwiderstand, Spannungsteiler), Kabel, Gewinde |
+| Alltag | Rechner, Umrechner, Prozent und Trinkgeld, Datum, Spritkosten, Zufall, Passwörter, Zähler, Notizen, BMI |
+| Gerät | Akku, alle Sensoren, Geräteinfo, NFC (lesen und schreiben), Displaytest, Touch-Test, Vibration |
+| Spielereien | Reaktion, Hörbereich, Theremin |
 
-Die Werkzeuge lassen sich durchsuchen, Favoriten stehen oben. Die App gibt es auf Deutsch und Englisch, und sie folgt der hellen oder dunklen Einstellung des Handys.
+Die Werkzeuge lassen sich durchsuchen, Favoriten stehen oben. Die ersten vier erscheinen auch, wenn du das App-Symbol gedrückt hältst, und in einem Widget für den Startbildschirm. Wasserwaage, Bildschirmlicht und Code-Scanner gibt es als Kacheln für die Schnelleinstellungen.
+
+Barometer, Lichtmesser, Metalldetektor, Schwingungen und Lautstärke können ihre Werte aufzeichnen und als CSV teilen oder speichern. Auf Wunsch warnen sie beim Überschreiten eines Grenzwerts.
+
+Die App gibt es auf Deutsch und Englisch, und sie folgt der hellen oder dunklen Einstellung des Handys.
 
 ### Bekannte Grenzen
 
 - Fehlt ein Sensor, sagt das Werkzeug das. Viele Handys haben kein Barometer.
 - Die Lautstärke beruht auf der von Android festgelegten Bezugsempfindlichkeit und lässt sich von Hand korrigieren. Ohne Vergleichsgerät kann sie mehrere Dezibel danebenliegen.
 - Entfernung, Höhe und Tempo im Vorbeifahren sind Schätzungen. Sie hängen von der eingegebenen Kamerahöhe oder dem Abstand ab.
+- Aufzeichnung, Grenzwertwarnung und der Ton der Intervalle laufen nur, solange das Werkzeug auf dem Bildschirm ist.
+- Bei Flächen per GPS liegt jede Ecke einige Meter daneben, kleine Flächen werden deshalb ungenau.
+- Der Text-Scanner liest gedrucktes Deutsch und Englisch. Er macht Fehler, prüfe also Zahlen und Namen.
+- Das Kabel-Werkzeug berechnet den Spannungsfall. Es sagt nicht, welchen Strom ein Kabel tragen darf.
 - Der Timer läuft in deiner Uhr-App und klingelt deshalb auch, wenn Sensorium geschlossen ist.
 - Die Taschenlampe ist ab Android 13 dimmbar, wenn das Handy es unterstützt.
 
 ## Datenschutz
 
-Es gibt keine Werbung, kein Tracking und keine Internet-Berechtigung. Kamera, Mikrofon, Standort und Aktivität fragt die App erst ab, wenn du ein Werkzeug öffnest, das sie braucht. Beim Verlassen des Werkzeugs endet der Zugriff. Notizen, Zähler und Einstellungen bleiben auf dem Handy. Sie sind vom Cloud-Backup ausgenommen und ziehen nur um, wenn du Daten direkt auf ein neues Handy überträgst.
+Es gibt keine Werbung, kein Tracking und keine Internet-Berechtigung. Kamera, Mikrofon, Standort und Aktivität fragt die App erst ab, wenn du ein Werkzeug öffnest, das sie braucht. Beim Verlassen des Werkzeugs endet der Zugriff. Notizen, Zähler, Aufzeichnungen und Einstellungen bleiben auf dem Handy. Sie sind vom Cloud-Backup ausgenommen und ziehen nur um, wenn du Daten direkt auf ein neues Handy überträgst.
 
 ## Schnellstart
 

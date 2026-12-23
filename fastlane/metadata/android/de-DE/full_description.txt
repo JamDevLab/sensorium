@@ -1,11 +1,15 @@
-Sensorium vereint 47 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Kamera, Mikrofon und NFC-Chip, die im Handy schon stecken. Die App läuft ab Android 10. Sie hat keine Internet-Berechtigung und kommt deshalb nicht ins Netz.
+Sensorium vereint 62 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Kamera, Mikrofon und NFC-Chip, die im Handy schon stecken. Die App läuft ab Android 10. Sie hat keine Internet-Berechtigung und kommt deshalb nicht ins Netz.
 
-Messen: Wasserwaage, Lineal, Winkelmesser, Entfernung und Höhe, Peilhilfe, Tacho, Tempomesser
+Messen: Wasserwaage, Lineal, Winkelmesser, Entfernung und Höhe, Peilhilfe, Tacho, Tempomesser, Fläche per GPS
 Sensoren: Kompass, Standort, Barometer, Lichtmesser, Metalldetektor, Schwingungen, Schrittzähler, Puls
 Ton: Lautstärke, Spektrum, Stimmgerät, Tongenerator, Rauschen, Metronom
-Licht und Kamera: Taschenlampe, Bildschirmlicht, Morsen, Lupe, Spiegel, Farberkennung, Code-Scanner, QR-Code erstellen
-Zeit und Himmel: Stoppuhr, Timer, Weltuhr, Sonne und Mond
-Alltag: Rechner, Umrechner, Zufall, Passwörter, Zähler, Notizen, BMI
-Gerät: Akku, alle Sensoren, Geräteinfo, NFC-Leser, Displaytest, Touch-Test, Vibration
+Licht und Kamera: Taschenlampe, Bildschirmlicht, Morsen, Morse lesen, Lupe, Spiegel, Farberkennung, Code-Scanner, Text-Scanner, Codes erstellen (QR und Barcodes)
+Zeit und Himmel: Stoppuhr, Timer, Intervalle, Weltuhr, Sonne und Mond, Sonnenbahn im Kamerabild
+Werkstatt: Widerstands-Farbcode, Elektronik, Kabel, Gewinde
+Alltag: Rechner, Umrechner, Prozent und Trinkgeld, Datum, Spritkosten, Zufall, Passwörter, Zähler, Notizen, BMI
+Gerät: Akku, alle Sensoren, Geräteinfo, NFC (lesen und schreiben), Displaytest, Touch-Test, Vibration
+Spielereien: Reaktion, Hörbereich, Theremin
+
+Fünf Messwerkzeuge können ihre Werte aufzeichnen und als CSV teilen. Favoriten gibt es auch als Widget und beim Halten des App-Symbols.
 
 Sensorium kommt ohne Gewährleistung. Verlass dich nicht darauf, wenn ein falscher Wert jemanden verletzen oder Schaden anrichten könnte. Puls und BMI ersetzen keinen ärztlichen Rat.

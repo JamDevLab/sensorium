@@ -14,7 +14,7 @@
 
 </div>
 
-Sensorium puts 47 small tools into one app and uses the sensors, camera, microphone and NFC chip your phone already has. It needs Android 10 or newer. The app has no internet permission, so it cannot go online.
+Sensorium puts 62 small tools into one app and uses the sensors, camera, microphone and NFC chip your phone already has. It needs Android 10 or newer. The app has no internet permission, so it cannot go online.
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Home screen with search, favorites and tool tiles">
@@ -29,27 +29,37 @@ Sensorium puts 47 small tools into one app and uses the sensors, camera, microph
 
 | Group | Tools |
 |---|---|
-| Measure | Level, ruler, protractor, distance and height, sighting level, speedometer, speed gun |
+| Measure | Level, ruler, protractor, distance and height, sighting level, speedometer, speed gun, area by GPS |
 | Sensors | Compass, location, barometer, light meter, metal detector, vibration meter, step counter, pulse |
 | Sound | Sound level, spectrum, tuner, tone generator, noise, metronome |
-| Light and camera | Flashlight, screen light, Morse code, magnifier, mirror, color picker, code scanner, QR code creator |
-| Time and sky | Stopwatch, timer, world clock, sun and moon |
-| Everyday | Calculator, converter, random, password generator, counter, notes, BMI |
-| Device | Battery, all sensors, device info, NFC reader, display test, touch test, vibration motor |
+| Light and camera | Flashlight, screen light, Morse code, Morse reader, magnifier, mirror, color picker, code scanner, text scanner, code creator (QR and barcodes) |
+| Time and sky | Stopwatch, timer, interval timer, world clock, sun and moon, sun finder in the camera picture |
+| Workshop | Resistor color code, electronics (Ohm's law, LED resistor, voltage divider), cable, threads |
+| Everyday | Calculator, converter, percent and tip, dates, fuel cost, random, password generator, counter, notes, BMI |
+| Device | Battery, all sensors, device info, NFC (read and write), display test, touch test, vibration motor |
+| Play | Reaction, hearing range, theremin |
 
-You can search the tools and keep favorites at the top. The app is available in English and German and follows the light or dark setting of the phone.
+You can search the tools and keep favorites at the top. The first four favorites also appear when you hold the app icon and in a home screen widget. Level, screen light and code scanner have tiles for the quick settings.
+
+Barometer, light meter, metal detector, vibration meter and sound level can record their values and share or save them as CSV. They can also warn when a limit is passed.
+
+The app is available in English and German and follows the light or dark setting of the phone.
 
 ### Known limitations
 
 - Tools that need a missing sensor say so. Many phones have no barometer.
 - Sound level uses the reference sensitivity Android defines and has a manual correction. Without a comparison device it can be several decibels off.
 - Distance, height and passing speed are estimates. They depend on the camera height or distance you enter.
+- Recording, limit warnings and the interval timer's sound work only while the tool is on the screen.
+- Areas measured by GPS are off by a few meters at each corner, so small plots get inaccurate.
+- The text scanner reads printed English and German. It makes mistakes, so check numbers and names.
+- The cable tool calculates the voltage drop. It does not tell which current a cable may carry.
 - The timer is handed to your clock app, so it also rings when Sensorium is closed.
 - The flashlight can be dimmed on Android 13 or newer if the phone supports it.
 
 ## Privacy
 
-There are no ads, no tracking and no internet permission. Camera, microphone, location and activity access are requested only when you open a tool that needs them, and they stop when you leave it. Notes, counters and settings stay on the phone. They are excluded from cloud backup and move only when you transfer data directly to a new phone.
+There are no ads, no tracking and no internet permission. Camera, microphone, location and activity access are requested only when you open a tool that needs them, and they stop when you leave it. Notes, counters, recordings and settings stay on the phone. They are excluded from cloud backup and move only when you transfer data directly to a new phone.
 
 ## Quick start
 

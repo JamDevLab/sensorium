@@ -8,6 +8,8 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ### Neu
 
-- Erste Version mit 47 Werkzeugen für Messen, Sensoren, Ton, Licht und Kamera, Zeit, Alltag und Gerätetests.
+- Erste Version mit 62 Werkzeugen für Messen, Sensoren, Ton, Licht und Kamera, Zeit, Werkstatt, Alltag, Gerätetests und Spielereien.
+- Aufzeichnung als CSV und Grenzwertwarnung für Luftdruck, Licht, Magnetfeld, Schwingungen und Lautstärke.
+- Widget, App-Shortcuts und Kacheln für die Schnelleinstellungen.
 
 [Unreleased]: https://github.com/JamDevLab/sensorium/commits/main

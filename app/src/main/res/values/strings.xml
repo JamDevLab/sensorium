@@ -211,7 +211,7 @@
     <string name="level_x">Left/right</string>
     <string name="level_y">Front/back</string>
     <string name="libraries">Libraries</string>
-    <string name="libraries_text">AndroidX, Jetpack Compose, CameraX, Kotlin, ZXing and Tesseract with Tesseract4Android, all under Apache-2.0. Tesseract uses Leptonica (BSD), libjpeg and libpng.</string>
+    <string name="libraries_text">AndroidX, Jetpack Compose, CameraX, Kotlin, ZXing and Tesseract with Tesseract4Android, all under Apache-2.0. Tesseract uses Leptonica (BSD), libpng and libjpeg. This software is based in part on the work of the Independent JPEG Group.</string>
     <string name="license">License</string>
     <string name="light_hint">Tap the lit screen to turn it off.</string>
     <string name="light_off">Light off</string>
