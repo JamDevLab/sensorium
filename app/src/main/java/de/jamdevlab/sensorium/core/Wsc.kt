@@ -14,3 +14,22 @@ fun wifiConfig(ssid: String, password: String): ByteArray {
         field(0x1020, ByteArray(6) { -1 }) // any access point
     return field(0x100E, credential)
 }
+
+/** Network name and password from such data, null when it is damaged. */
+fun parseWifiConfig(data: ByteArray): Pair<String, String>? {
+    fun fields(d: ByteArray): Map<Int, ByteArray>? {
+        val out = mutableMapOf<Int, ByteArray>()
+        var i = 0
+        fun word(at: Int) = (d[at].toInt() and 0xFF shl 8) or (d[at + 1].toInt() and 0xFF)
+        while (i < d.size) {
+            if (i + 4 > d.size) return null
+            val end = i + 4 + word(i + 2)
+            if (end > d.size) return null
+            out[word(i)] = d.copyOfRange(i + 4, end)
+            i = end
+        }
+        return out
+    }
+    val credential = fields(data)?.get(0x100E)?.let { fields(it) } ?: return null
+    return Pair(String(credential[0x1045] ?: return null), String(credential[0x1027] ?: ByteArray(0)))
+}

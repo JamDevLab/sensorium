@@ -5,7 +5,11 @@ import android.app.Application
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.hardware.Sensor
+import android.location.Location
+import android.location.LocationManager
+import android.nfc.NfcAdapter
 import android.os.BatteryManager
+import android.os.Looper
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -20,14 +24,19 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import de.jamdevlab.sensorium.R
 import de.jamdevlab.sensorium.core.Sample
 import de.jamdevlab.sensorium.core.csvHeader
 import de.jamdevlab.sensorium.core.csvLine
+import de.jamdevlab.sensorium.device.locations
 import de.jamdevlab.sensorium.device.sensors
 import de.jamdevlab.sensorium.ui.App
 import de.jamdevlab.sensorium.ui.SettingsScreen
@@ -80,8 +89,10 @@ abstract class Screens(language: String) {
     fun phone() {
         shadowOf(app).grantPermissions(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.ACTIVITY_RECOGNITION, Manifest.permission.ACCESS_FINE_LOCATION)
         listOf(PackageManager.FEATURE_MICROPHONE, PackageManager.FEATURE_LOCATION_GPS, PackageManager.FEATURE_NFC).forEach { shadowOf(app.packageManager).setSystemFeature(it, true) }
+        shadowOf(NfcAdapter.getDefaultAdapter(app)).setEnabled(true)
         app.prefs().edit().putLong("steps_zero", 1000).putLong("steps_since", System.currentTimeMillis() - 9_000_000).putString("bmi_height", "180").putString("bmi_weight", "75")
             .putString("sun_lat", "52,52").putString("sun_lon", "13,4").putString("notes", """["Schrauben M4 x 20\nHolzleim","Zählerstand 4711"]""")
+            .putString("places", """[{"name":"Auto","lat":52.5191,"lon":13.4042},{"name":"Fundstelle","lat":52.4731,"lon":13.4039}]""")
             .putString("area_points", "52.52 13.4;52.5204 13.4;52.52045 13.4007;52.52 13.4008").commit()
         File(app.filesDir, "recordings").mkdirs()
         File(app.filesDir, "recordings/barometer.csv").writeText((0 until 120).joinToString("\n", csvHeader("hPa") + "\n") { i ->
@@ -121,7 +132,21 @@ abstract class Screens(language: String) {
             // Held upright facing south, so that the path of the sun is in view.
             values[Sensor.TYPE_ROTATION_VECTOR] = if (tool.key == "sunfinder") floatArrayOf(0f, 0.7071f, 0.7071f, 0f, 0f) else floatArrayOf(0f, 0f, 0.38f, 0.92f, 0f)
             rule.waitForIdle(); feed(); rule.waitForIdle()
+            if (tool.key == "location") {
+                shadowOf(app.locations).simulateLocation(Location(LocationManager.GPS_PROVIDER).apply { latitude = 52.5163; longitude = 13.3777; accuracy = 4f; altitude = 71.0; time = System.currentTimeMillis(); elapsedRealtimeNanos = 1 })
+                shadowOf(Looper.getMainLooper()).idle(); rule.waitForIdle()
+            }
             rule.onNodeWithTag("page").captureRoboImage("$out/${tool.key}.png")
+            if (tool.key == "nfc") {
+                rule.onNodeWithText(app.getString(R.string.nfc_write)).performClick()
+                rule.onNodeWithText(app.getString(R.string.nfc_contact)).performClick()
+                rule.onNodeWithTag("page").captureRoboImage("$out/nfc-write.png")
+            }
+            if (tool.key == "location") {
+                rule.onNodeWithText("Auto").performScrollTo().performClick()
+                rule.waitForIdle(); feed(); rule.waitForIdle()
+                rule.onNodeWithTag("page").captureRoboImage("$out/location-place.png")
+            }
         }
     }
 
