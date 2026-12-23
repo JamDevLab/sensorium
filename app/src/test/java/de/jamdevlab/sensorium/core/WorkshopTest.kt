@@ -1,5 +1,7 @@
 package de.jamdevlab.sensorium.core
 
+import kotlin.math.cos
+import kotlin.math.sin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -91,5 +93,26 @@ class WorkshopTest {
         assertEquals(Phase.DONE, at(500).phase)
         // Without a rest the rounds follow directly.
         assertTrue(intervalAt(25_000, 0, 20_000, 0, 2).let { it.phase == Phase.WORK && it.round == 2 })
+    }
+
+    @Test fun prefixes() {
+        assertEquals(0.02, parseSi("20m")!!, 1e-12)
+        assertEquals(4700.0, parseSi("4,7 k")!!, 1e-9)
+        assertEquals(1e6, parseSi("1M")!!, 1e-3)
+        assertEquals(12.0, parseSi("12")!!, 1e-12)
+        assertNull(parseSi("k"))
+        assertNull(parseSi(""))
+    }
+
+    @Test fun cameraDirectionLookingUp() {
+        for (up in listOf(-30.0, 0.0, 60.0)) {
+            val e = Math.toRadians(up); val c = cos(e).toFloat(); val s = sin(e).toFloat()
+            // Columns: right edge points south, top edge, screen normal (away from the view direction).
+            val r = floatArrayOf(0f, -s, -c, -1f, 0f, 0f, 0f, c, -s)
+            assertEquals(90.0, cameraHeading(r), 1e-3)
+            val (x, y) = project(SkyPoint(90.0, up), r)!!
+            assertEquals(0.0, x, 1e-6)
+            assertEquals(0.0, y, 1e-6)
+        }
     }
 }

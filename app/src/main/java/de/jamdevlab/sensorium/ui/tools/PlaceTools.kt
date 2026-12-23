@@ -28,6 +28,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableFloatStateOf
@@ -37,21 +38,29 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.jamdevlab.sensorium.R
+import de.jamdevlab.sensorium.core.GeoPoint
 import de.jamdevlab.sensorium.core.SprintTimer
 import de.jamdevlab.sensorium.core.altitude
 import de.jamdevlab.sensorium.core.bearing
 import de.jamdevlab.sensorium.core.compassPoint
 import de.jamdevlab.sensorium.core.distanceMeters
 import de.jamdevlab.sensorium.core.heading
+import de.jamdevlab.sensorium.core.localMetres
+import de.jamdevlab.sensorium.core.outline
+import de.jamdevlab.sensorium.core.polygonArea
 import de.jamdevlab.sensorium.core.toDms
 import de.jamdevlab.sensorium.core.turn
 import de.jamdevlab.sensorium.device.gpsFlow
@@ -67,6 +76,8 @@ import de.jamdevlab.sensorium.ui.Missing
 import de.jamdevlab.sensorium.ui.PermissionGate
 import de.jamdevlab.sensorium.ui.Section
 import de.jamdevlab.sensorium.ui.Stats
+import de.jamdevlab.sensorium.ui.SwitchRow
+import de.jamdevlab.sensorium.ui.WarningText
 import de.jamdevlab.sensorium.ui.WhileVisible
 import de.jamdevlab.sensorium.ui.copyText
 import de.jamdevlab.sensorium.ui.num
@@ -196,4 +207,58 @@ fun SpeedometerTool() = GpsGate {
     }
     Choice(listOf(false, true), miles, { if (it) "mph" else "km/h" }) { miles = it }
     OutlinedButton({ top = 0f; distance = 0.0; movingMs = 0; sprint = SprintTimer(100 / 3.6) }) { Text(stringResource(R.string.reset)) }
+}
+
+@Composable
+fun AreaTool() = GpsGate {
+    val context = LocalContext.current
+    val position by remember { context.gpsFlow() }.collectAsStateWithLifecycle(null)
+    // Stored, so that a call or a restart in the middle of a walk loses nothing.
+    var stored by rememberPref("area_points", "")
+    var auto by remember { mutableStateOf(false) }
+    var ask by remember { mutableStateOf(false) }
+    val points = remember(stored) { stored.split(';').mapNotNull { p -> p.split(' ').mapNotNull { it.toDoubleOrNull() }.takeIf { it.size == 2 }?.let { GeoPoint(it[0], it[1]) } } }
+    val p = position
+    val good = p != null && p.accuracy <= 15
+    fun add(l: Location) { stored = (stored.split(';').filter { it.isNotEmpty() } + "${l.latitude} ${l.longitude}").joinToString(";") }
+    LaunchedEffect(p, auto) {
+        val last = points.lastOrNull()
+        if (auto && p != null && good && (last == null || distanceMeters(last.lat, last.lon, p.latitude, p.longitude) >= maxOf(3f, p.accuracy))) add(p)
+    }
+    val area = polygonArea(points)
+    if (points.size >= 3) BigValue(if (area < 10_000) num(area, 0) else num(area / 10_000, 2), if (area < 10_000) "m²" else "ha")
+    if (p == null) Section { LinearProgressIndicator(Modifier.fillMaxWidth()); Hint(R.string.gps_wait) }
+    else Stats(R.string.area_points to "${points.size}", R.string.area_outline to "${num(outline(points), 0)} m", R.string.accuracy to "± ${num(p.accuracy, 0)} m")
+    if (points.size >= 2) Section { AreaMap(points) }
+    Section {
+        if (p != null && !good) WarningText(R.string.area_inaccurate)
+        SwitchRow(R.string.area_auto, auto) { auto = it }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button({ if (p != null) add(p) }, enabled = good) { Text(stringResource(R.string.area_add)) }
+            if (points.isNotEmpty()) {
+                FilledTonalButton({ stored = stored.substringBeforeLast(';', "") }) { Text(stringResource(R.string.area_undo)) }
+                TextButton({ ask = true }) { Text(stringResource(R.string.delete)) }
+            }
+        }
+        Hint(R.string.area_hint)
+    }
+    if (ask) ConfirmDelete({ ask = false }) { stored = ""; auto = false }
+}
+
+@Composable
+private fun AreaMap(points: List<GeoPoint>) {
+    val line = MaterialTheme.colorScheme.primary
+    val description = stringResource(R.string.area_map, points.size)
+    Canvas(Modifier.fillMaxWidth().height(200.dp).semantics { contentDescription = description }) {
+        val m = localMetres(points)
+        val x0 = m.minOf { it.first }; val y0 = m.minOf { it.second }
+        val w = m.maxOf { it.first } - x0; val h = m.maxOf { it.second } - y0
+        val pad = 12.dp.toPx()
+        val scale = minOf((size.width - 2 * pad) / w.coerceAtLeast(1.0), (size.height - 2 * pad) / h.coerceAtLeast(1.0))
+        fun at(p: Pair<Double, Double>) = Offset((size.width / 2 + (p.first - x0 - w / 2) * scale).toFloat(), (size.height / 2 - (p.second - y0 - h / 2) * scale).toFloat())
+        val path = Path().apply { m.forEachIndexed { i, p -> at(p).let { if (i == 0) moveTo(it.x, it.y) else lineTo(it.x, it.y) } }; close() }
+        drawPath(path, line.copy(alpha = 0.2f))
+        drawPath(path, line, style = Stroke(2.dp.toPx()))
+        m.forEach { drawCircle(line, 4.dp.toPx(), at(it)) }
+    }
 }

@@ -1,20 +1,9 @@
 package de.jamdevlab.sensorium.ui.tools
 
-import android.content.Intent
-import android.nfc.NdefRecord
-import android.nfc.NfcAdapter
-import android.nfc.Tag
-import android.nfc.tech.Ndef
-import android.os.Build
 import android.os.VibrationEffect
-import android.os.Vibrator
-import android.os.VibratorManager
-import android.provider.Settings
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
@@ -49,8 +37,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import de.jamdevlab.sensorium.R
+import de.jamdevlab.sensorium.device.vibrator
 import de.jamdevlab.sensorium.ui.Choice
 import de.jamdevlab.sensorium.ui.FullScreen
 import de.jamdevlab.sensorium.ui.Hint
@@ -58,10 +46,7 @@ import de.jamdevlab.sensorium.ui.KeyValue
 import de.jamdevlab.sensorium.ui.LabeledSlider
 import de.jamdevlab.sensorium.ui.Missing
 import de.jamdevlab.sensorium.ui.Section
-import de.jamdevlab.sensorium.ui.copyText
 import de.jamdevlab.sensorium.ui.num
-import de.jamdevlab.sensorium.ui.startOther
-import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -130,10 +115,7 @@ fun TouchTestTool() {
 @Composable
 fun HapticsTool() {
     val context = LocalContext.current
-    val vibrator = remember {
-        if (Build.VERSION.SDK_INT >= 31) context.getSystemService(VibratorManager::class.java).defaultVibrator
-        else @Suppress("DEPRECATION") context.getSystemService(Vibrator::class.java)
-    }
+    val vibrator = remember { context.vibrator }
     if (!vibrator.hasVibrator()) return Missing()
     var strength by rememberSaveable { mutableFloatStateOf(1f) }
     var length by rememberSaveable { mutableFloatStateOf(300f) }
@@ -154,59 +136,5 @@ fun HapticsTool() {
             OutlinedButton({ vibrator.cancel() }) { Text(stringResource(R.string.stop)) }
         }
         Hint(R.string.haptics_hint)
-    }
-}
-
-private class TagInfo(val id: String, val techs: String, val size: String?, val writable: Boolean?, val records: List<String>)
-
-private fun readTag(tag: Tag): TagInfo {
-    val ndef = Ndef.get(tag)
-    val records = ndef?.cachedNdefMessage?.records.orEmpty().map { r ->
-        val uri = r.toUri()
-        when {
-            uri != null -> uri.toString()
-            r.tnf == NdefRecord.TNF_WELL_KNOWN && r.type.contentEquals(NdefRecord.RTD_TEXT) && r.payload.isNotEmpty() -> {
-                // The first byte holds the charset flag and the length of the language code.
-                val status = r.payload[0].toInt()
-                val skip = (1 + (status and 0x3F)).coerceAtMost(r.payload.size)
-                String(r.payload, skip, r.payload.size - skip, if (status and 0x80 == 0) Charsets.UTF_8 else Charsets.UTF_16)
-            }
-            else -> "${String(r.type, Charsets.US_ASCII)}: ${String(r.payload, Charsets.UTF_8).filter { !it.isISOControl() }}"
-        }
-    }
-    return TagInfo(tag.id.joinToString(":") { "%02X".format(Locale.ROOT, it) }, tag.techList.joinToString(", ") { it.substringAfterLast('.') }, ndef?.let { "${it.cachedNdefMessage?.byteArrayLength ?: 0} / ${it.maxSize} B" }, ndef?.isWritable, records)
-}
-
-@Composable
-fun NfcTool() {
-    val context = LocalContext.current
-    val activity = LocalActivity.current
-    val adapter = remember { NfcAdapter.getDefaultAdapter(context) } ?: return Missing(R.string.missing_nfc)
-    var enabled by remember { mutableStateOf(true) }
-    var info by remember { mutableStateOf<TagInfo?>(null) }
-    LifecycleResumeEffect(adapter) {
-        enabled = adapter.isEnabled
-        if (activity != null) adapter.enableReaderMode(
-            activity, { info = readTag(it) },
-            NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or NfcAdapter.FLAG_READER_NFC_F or NfcAdapter.FLAG_READER_NFC_V, null,
-        )
-        onPauseOrDispose { if (activity != null) adapter.disableReaderMode(activity) }
-    }
-    if (!enabled) return Section {
-        Hint(R.string.nfc_off)
-        Button({ context.startOther(Intent(Settings.ACTION_NFC_SETTINGS)) }) { Text(stringResource(R.string.nfc_settings)) }
-    }
-    Section { Hint(R.string.nfc_hint) }
-    info?.let { t ->
-        Section(R.string.nfc_tag) {
-            KeyValue("ID", t.id)
-            KeyValue(stringResource(R.string.nfc_tech), t.techs)
-            if (t.size != null) KeyValue(stringResource(R.string.nfc_memory), t.size)
-            if (t.writable != null) KeyValue(stringResource(R.string.nfc_writable), stringResource(if (t.writable) R.string.yes else R.string.no))
-        }
-        if (t.records.isNotEmpty()) Section(R.string.nfc_content) {
-            SelectionContainer { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { t.records.forEach { Text(it) } } }
-            FilledTonalButton({ context.copyText(t.records.joinToString("\n")) }) { Text(stringResource(R.string.copy)) }
-        }
     }
 }

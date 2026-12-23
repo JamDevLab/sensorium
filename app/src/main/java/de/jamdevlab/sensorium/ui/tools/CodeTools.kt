@@ -60,6 +60,7 @@ import com.google.zxing.DecodeHintType
 import com.google.zxing.EncodeHintType
 import com.google.zxing.LuminanceSource
 import com.google.zxing.MultiFormatReader
+import com.google.zxing.MultiFormatWriter
 import com.google.zxing.PlanarYUVLuminanceSource
 import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.ReaderException
@@ -69,7 +70,6 @@ import com.google.zxing.client.result.ResultParser
 import com.google.zxing.client.result.URIParsedResult
 import com.google.zxing.client.result.WifiParsedResult
 import com.google.zxing.common.HybridBinarizer
-import com.google.zxing.qrcode.QRCodeWriter
 import de.jamdevlab.sensorium.R
 import de.jamdevlab.sensorium.core.password
 import de.jamdevlab.sensorium.core.wifiQr
@@ -84,6 +84,7 @@ import de.jamdevlab.sensorium.ui.copyText
 import de.jamdevlab.sensorium.ui.shareText
 import de.jamdevlab.sensorium.ui.startOther
 import de.jamdevlab.sensorium.ui.theme.Spacing
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
@@ -116,11 +117,14 @@ private fun ImageProxy.luminance(): LuminanceSource {
     return PlanarYUVLuminanceSource(turned, height, width, 0, 0, height, width, false)
 }
 
+/** Loads a picture so that its longer side has at least [size] pixels, unless it is smaller. */
+fun loadPicture(context: Context, uri: Uri, size: Int): Bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
+    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+    decoder.setTargetSampleSize((maxOf(info.size.width, info.size.height) / size).coerceAtLeast(1))
+}
+
 private fun decodePicture(context: Context, uri: Uri): Result? {
-    val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
-        decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-        decoder.setTargetSampleSize((maxOf(info.size.width, info.size.height) / 1600).coerceAtLeast(1))
-    }
+    val bitmap = loadPicture(context, uri, 1600)
     val pixels = IntArray(bitmap.width * bitmap.height)
     bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
     return decode(RGBLuminanceSource(bitmap.width, bitmap.height, pixels))
@@ -189,40 +193,62 @@ private fun ScanResult(r: Result, again: () -> Unit) {
     Button(again, Modifier.fillMaxWidth()) { Text(stringResource(R.string.scan_again)) }
 }
 
-private fun qrBitmap(text: String): Bitmap? = try {
-    val matrix = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 0, 0, mapOf(EncodeHintType.CHARACTER_SET to "UTF-8", EncodeHintType.MARGIN to 3))
-    val scale = (1024 / matrix.width).coerceAtLeast(1)
-    val n = matrix.width * scale
-    val pixels = IntArray(n * n) { i -> if (matrix[i % n / scale, i / n / scale]) 0xFF000000.toInt() else 0xFFFFFFFF.toInt() }
-    Bitmap.createBitmap(pixels, n, n, Bitmap.Config.ARGB_8888)
+/** What the creator can make. [digits] formats only take numbers. */
+private enum class CodeKind(val format: BarcodeFormat, val label: String?, val digits: Boolean = false) {
+    TEXT(BarcodeFormat.QR_CODE, null), WIFI(BarcodeFormat.QR_CODE, null), CODE_128(BarcodeFormat.CODE_128, "Code 128"),
+    EAN_13(BarcodeFormat.EAN_13, "EAN-13", true), EAN_8(BarcodeFormat.EAN_8, "EAN-8", true), UPC_A(BarcodeFormat.UPC_A, "UPC-A", true),
+    CODE_39(BarcodeFormat.CODE_39, "Code 39"), ITF(BarcodeFormat.ITF, "ITF", true), DATA_MATRIX(BarcodeFormat.DATA_MATRIX, "Data Matrix"),
+    PDF_417(BarcodeFormat.PDF_417, "PDF417"), AZTEC(BarcodeFormat.AZTEC, "Aztec"),
+}
+
+/** Null when the format cannot hold the text. */
+fun codeBitmap(text: String, format: BarcodeFormat): Bitmap? = try {
+    val matrix = MultiFormatWriter().encode(text, format, 0, 0, if (format == BarcodeFormat.QR_CODE) mapOf(EncodeHintType.CHARACTER_SET to "UTF-8", EncodeHintType.MARGIN to 3) else emptyMap<EncodeHintType, Any>())
+    // Only the QR writer adds its own margin on all sides, scanners need one everywhere.
+    val pad = if (format == BarcodeFormat.QR_CODE) 0 else 6
+    val bars = matrix.height == 1
+    val cols = matrix.width + 2 * pad
+    val rows = (if (bars) matrix.width * 2 / 5 else matrix.height) + 2 * pad
+    val scale = (1024 / maxOf(cols, rows)).coerceAtLeast(1)
+    val pixels = IntArray(cols * scale * rows * scale) { i ->
+        val x = i % (cols * scale) / scale - pad; val y = i / (cols * scale) / scale - pad
+        val dark = x in 0 until matrix.width && y in 0 until rows - 2 * pad && matrix[x, if (bars) 0 else y]
+        if (dark) 0xFF000000.toInt() else 0xFFFFFFFF.toInt()
+    }
+    Bitmap.createBitmap(pixels, cols * scale, rows * scale, Bitmap.Config.ARGB_8888)
 } catch (_: WriterException) {
+    null
+} catch (_: IllegalArgumentException) {
+    // Wrong length, wrong check digit or characters the format does not know.
     null
 }
 
 @Composable
 fun QrCreateTool() {
     val context = LocalContext.current
-    var wifi by rememberSaveable { mutableStateOf(false) }
+    var kind by rememberSaveable { mutableStateOf(CodeKind.TEXT) }
+    val wifi = kind == CodeKind.WIFI
     var text by rememberSaveable { mutableStateOf("") }
     var ssid by rememberSaveable { mutableStateOf("") }
     // Not rememberSaveable: that would write the password to disk.
     var secret by remember { mutableStateOf("") }
     val content = if (wifi) (if (ssid.isEmpty()) "" else wifiQr(ssid, secret)) else text
-    val bitmap = remember(content) { if (content.isEmpty()) null else qrBitmap(content) }
+    val bitmap = remember(content, kind) { if (content.isEmpty()) null else codeBitmap(content, kind.format) }
     val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri ->
         if (uri == null || bitmap == null) return@rememberLauncherForActivityResult
         val ok = try { context.contentResolver.openOutputStream(uri)?.use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) } == true } catch (_: java.io.IOException) { false }
         Toast.makeText(context, if (ok) R.string.saved else R.string.save_failed, Toast.LENGTH_SHORT).show()
     }
     Section {
-        Choice(listOf(false, true), wifi, { stringResource(if (it) R.string.qr_wifi else R.string.qr_text) }) { wifi = it }
+        Choice(CodeKind.entries, kind, { it.label ?: stringResource(if (it == CodeKind.WIFI) R.string.qr_wifi else R.string.qr_text) }) { kind = it }
         if (wifi) {
             OutlinedTextField(ssid, { ssid = it.take(32) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.qr_ssid)) }, singleLine = true)
             OutlinedTextField(secret, { secret = it.take(63) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.qr_password)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
-        } else OutlinedTextField(text, { text = it.take(2000) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.qr_content)) })
+        } else OutlinedTextField(text, { text = it.take(2000) }, Modifier.fillMaxWidth(), label = { Text(stringResource(if (kind == CodeKind.TEXT) R.string.qr_content else R.string.content)) }, keyboardOptions = KeyboardOptions(keyboardType = if (kind.digits) KeyboardType.Number else KeyboardType.Text))
+        if (kind.digits) Hint(R.string.code_digits)
     }
     if (bitmap != null) {
-        Image(bitmap.asImageBitmap(), stringResource(R.string.qr_image), Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(16.dp)), filterQuality = FilterQuality.None)
-        Button({ saver.launch("qr-code.png") }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.save)) }
-    } else if (content.isNotEmpty()) WarningText(R.string.qr_too_long)
+        Image(bitmap.asImageBitmap(), stringResource(R.string.qr_image), Modifier.fillMaxWidth().aspectRatio(bitmap.width.toFloat() / bitmap.height).clip(RoundedCornerShape(16.dp)), filterQuality = FilterQuality.None)
+        Button({ saver.launch("code.png") }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.save)) }
+    } else if (content.isNotEmpty()) WarningText(R.string.code_invalid)
 }

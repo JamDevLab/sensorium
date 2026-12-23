@@ -72,7 +72,7 @@ import kotlin.math.sin
 import kotlin.random.asKotlinRandom
 
 /** Shows results with the decimal separator of the phone language. */
-private fun localized(v: Double) = formatNumber(v).replace('.', java.text.DecimalFormatSymbols.getInstance().decimalSeparator)
+fun localized(v: Double) = formatNumber(v).replace('.', java.text.DecimalFormatSymbols.getInstance().decimalSeparator)
 
 @Composable
 fun CalculatorTool() {

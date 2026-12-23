@@ -105,3 +105,10 @@ val THREADS = listOf(
     MetricThread(12.0, 1.75, 13.5, 18.0), MetricThread(14.0, 2.0, 15.5, 21.0), MetricThread(16.0, 2.0, 17.5, 24.0), MetricThread(18.0, 2.5, 20.0, 27.0),
     MetricThread(20.0, 2.5, 22.0, 30.0), MetricThread(22.0, 2.5, 24.0, 34.0), MetricThread(24.0, 3.0, 26.0, 36.0),
 )
+
+/** Reads "4.7k", "20m" or "2,2 M" with the usual prefixes. Case matters: m is milli, M is mega. */
+fun parseSi(s: String): Double? {
+    val t = s.trim()
+    val factor = when (t.lastOrNull()) { 'µ', 'u' -> 1e-6; 'm' -> 1e-3; 'k', 'K' -> 1e3; 'M' -> 1e6; else -> null }
+    return parseNumber(if (factor == null) t else t.dropLast(1).trim())?.let { it * (factor ?: 1.0) }
+}

@@ -100,7 +100,7 @@ private fun Loupe(front: Boolean) {
 }
 
 /** Average color of a square in the middle of an RGBA image. */
-private fun centerColor(image: ImageProxy, fraction: Double): Triple<Double, Double, Double> {
+fun centerColor(image: ImageProxy, fraction: Double): Triple<Double, Double, Double> {
     val plane = image.planes[0]
     val half = (minOf(image.width, image.height) * fraction / 2).toInt().coerceAtLeast(1)
     val step = (half / 16).coerceAtLeast(1)

@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.jamdevlab.sensorium.R
+import de.jamdevlab.sensorium.core.turn
 import de.jamdevlab.sensorium.ui.BigValue
 import de.jamdevlab.sensorium.ui.Hint
 import de.jamdevlab.sensorium.ui.Section
@@ -69,7 +70,7 @@ fun CounterTool() {
 }
 
 @Composable
-private fun ConfirmDelete(close: () -> Unit, delete: () -> Unit) = AlertDialog(
+fun ConfirmDelete(close: () -> Unit, delete: () -> Unit) = AlertDialog(
     close,
     confirmButton = { TextButton({ delete(); close() }) { Text(stringResource(R.string.delete)) } },
     dismissButton = { TextButton(close) { Text(stringResource(R.string.cancel)) } },

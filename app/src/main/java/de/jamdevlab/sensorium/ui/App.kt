@@ -1,41 +1,29 @@
 package de.jamdevlab.sensorium.ui
 
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.style.LineBreak
-import androidx.compose.ui.text.style.Hyphens
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.runtime.remember
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.animation.togetherWith
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.AnimatedContent
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.clickable
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,6 +32,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
@@ -51,11 +40,14 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -65,21 +57,28 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import de.jamdevlab.sensorium.BuildConfig
 import de.jamdevlab.sensorium.R
 import de.jamdevlab.sensorium.ui.theme.SensoriumTheme
@@ -90,13 +89,16 @@ private const val SETTINGS = "settings"
 private const val SOURCE_URL = "https://github.com/JamDevLab/sensorium"
 
 @Composable
-fun App() {
+fun App(requested: String? = null, onRequestDone: () -> Unit = {}) {
     var mode by rememberPref("theme", ThemeMode.SYSTEM.name)
     var dynamic by rememberPref("dynamic_color", false)
-    var favorites by rememberPref("favorites", "level compass flashlight")
-    var open by rememberSaveable { mutableStateOf<String?>(null) }
+    var favorites by rememberPref("favorites", DEFAULT_FAVORITES)
+    var open by rememberSaveable { mutableStateOf(requested) }
     var search by rememberSaveable { mutableStateOf("") }
     val grid = rememberLazyGridState()
+    val context = LocalContext.current
+    LaunchedEffect(requested) { if (requested != null) { open = requested; onRequestDone() } }
+    LaunchedEffect(favorites) { context.publishFavorites() }
     SensoriumTheme(ThemeMode.entries.firstOrNull { it.name == mode } ?: ThemeMode.SYSTEM, dynamic) {
         val starred = favorites.split(' ').filter { it.isNotEmpty() }
         // Declared before the tool, so that a tool's own BackHandler wins.
@@ -226,6 +228,7 @@ fun SettingsScreen(mode: ThemeMode, onMode: (ThemeMode) -> Unit, dynamic: Boolea
             if (Build.VERSION.SDK_INT >= 31) SwitchRow(R.string.dynamic_color, dynamic, onDynamic)
             if (Build.VERSION.SDK_INT >= 33) TextButton({ context.startOther(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null))) }) { Text(stringResource(R.string.language)) }
         }
+        QuickAccess()
         Section(R.string.about) {
             KeyValue(stringResource(R.string.version), BuildConfig.VERSION_NAME)
             KeyValue(stringResource(R.string.license), "Apache-2.0")

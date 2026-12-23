@@ -62,6 +62,13 @@ fun heading(r: FloatArray): Double {
     return normalizeDegrees(deg(atan2(east.toDouble(), north.toDouble())))
 }
 
+/**
+ * Direction the rear camera looks in, also when it points up at the sky, where [heading] would
+ * follow the top edge and turn around. Lying flat the camera has no direction, so the top edge counts.
+ */
+fun cameraHeading(r: FloatArray): Double =
+    if (r[8] > 0.9f) heading(r) else normalizeDegrees(deg(atan2(-r[2].toDouble(), -r[5].toDouble())))
+
 fun normalizeDegrees(d: Double): Double = ((d % 360) + 360) % 360
 
 /** Shortest signed turn from [from] to [to], range -180..180. */

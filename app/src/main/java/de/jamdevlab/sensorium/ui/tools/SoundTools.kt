@@ -1,13 +1,10 @@
 package de.jamdevlab.sensorium.ui.tools
 
-import de.jamdevlab.sensorium.ui.smooth
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.Animatable
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.SystemClock
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -22,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableFloatStateOf
@@ -36,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -49,6 +48,7 @@ import de.jamdevlab.sensorium.core.LevelStats
 import de.jamdevlab.sensorium.core.detectPitch
 import de.jamdevlab.sensorium.core.formatNumber
 import de.jamdevlab.sensorium.core.noteOf
+import de.jamdevlab.sensorium.core.outline
 import de.jamdevlab.sensorium.core.parseNumber
 import de.jamdevlab.sensorium.core.peakFrequency
 import de.jamdevlab.sensorium.core.powerSpectrum
@@ -70,6 +70,7 @@ import de.jamdevlab.sensorium.ui.LabeledSlider
 import de.jamdevlab.sensorium.ui.Missing
 import de.jamdevlab.sensorium.ui.NumberField
 import de.jamdevlab.sensorium.ui.PermissionGate
+import de.jamdevlab.sensorium.ui.RecordSection
 import de.jamdevlab.sensorium.ui.Section
 import de.jamdevlab.sensorium.ui.Stats
 import de.jamdevlab.sensorium.ui.WarningText
@@ -77,6 +78,7 @@ import de.jamdevlab.sensorium.ui.WhileVisible
 import de.jamdevlab.sensorium.ui.num
 import de.jamdevlab.sensorium.ui.push
 import de.jamdevlab.sensorium.ui.rememberPref
+import de.jamdevlab.sensorium.ui.smooth
 import de.jamdevlab.sensorium.ui.theme.LocalWarning
 import kotlin.math.PI
 import kotlin.math.abs
@@ -90,7 +92,7 @@ import kotlinx.coroutines.flow.catch
 
 /** Asks for the microphone, then calls [onBlock] with samples while the screen is visible. */
 @Composable
-private fun Microphone(blockSize: Int, onBlock: (FloatArray) -> Unit, content: @Composable () -> Unit) {
+fun Microphone(blockSize: Int, onBlock: (FloatArray) -> Unit, content: @Composable () -> Unit) {
     val context = LocalContext.current
     if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_MICROPHONE)) return Missing()
     PermissionGate(Manifest.permission.RECORD_AUDIO, R.string.why_microphone) {
@@ -100,8 +102,7 @@ private fun Microphone(blockSize: Int, onBlock: (FloatArray) -> Unit, content: @
             // Another app, such as a phone call, can hold the microphone.
             micFlow(blockSize).catch { busy = true }.collect { onBlock(it) }
         }
-        if (busy) WarningText(R.string.microphone_busy)
-        content()
+        if (busy) WarningText(R.string.microphone_busy) else content()
     }
 }
 
@@ -125,6 +126,8 @@ fun SoundLevelTool() {
         Stats(R.string.min to num(stats.min, 0), R.string.average to num(stats.average, 0), R.string.max to num(stats.max, 0))
         Section { HistoryChart(history, 20f, stringResource(R.string.tool_sound)) }
         OutlinedButton({ stats = LevelStats(); history.clear() }) { Text(stringResource(R.string.reset)) }
+        // A beep would reach the microphone and keep the alarm going.
+        RecordSection("sound", "dB(A)", v, 0, quietAlarm = true)
         Section(R.string.calibrate) {
             LabeledSlider(R.string.sound_correction, "${num(correction)} dB", correction, -20f..20f) { correction = (it * 2).roundToInt() / 2f }
             Hint(R.string.sound_hint)

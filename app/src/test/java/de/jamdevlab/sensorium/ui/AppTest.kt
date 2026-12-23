@@ -1,5 +1,11 @@
 package de.jamdevlab.sensorium.ui
 
+import android.app.Application
+import android.content.Intent
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -8,7 +14,25 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.core.net.toUri
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.BinaryBitmap
+import com.google.zxing.DecodeHintType
+import com.google.zxing.MultiFormatReader
+import com.google.zxing.RGBLuminanceSource
+import com.google.zxing.common.HybridBinarizer
+import de.jamdevlab.sensorium.core.Sample
+import de.jamdevlab.sensorium.core.csvHeader
+import de.jamdevlab.sensorium.core.csvLine
+import de.jamdevlab.sensorium.core.parseCsvLine
+import de.jamdevlab.sensorium.ui.tools.codeBitmap
+import org.junit.Assert.assertEquals
+import java.io.File
+import java.time.ZoneOffset
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,5 +59,55 @@ class AppTest {
         rule.onNodeWithText("Step counter").assertIsDisplayed()
         rule.onNodeWithContentDescription("Clear").performClick()
         rule.onNodeWithText("Favorites").assertIsDisplayed()
+    }
+
+    @Test
+    fun shortcutOpensItsToolAndIgnoresUnknownOnes() {
+        val open = Intent("de.jamdevlab.sensorium.OPEN_TOOL", "sensorium://tool/counter".toUri())
+        assertEquals("counter", requestedTool(open))
+        assertNull(requestedTool(Intent(open).setData("sensorium://tool/nothing".toUri())))
+        assertNull(requestedTool(Intent(Intent.ACTION_MAIN)))
+        var request by mutableStateOf(requestedTool(open))
+        rule.setContent { App(request) { request = null } }
+        rule.onNodeWithText("+").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Back").performClick()
+        rule.onNodeWithText("Favorites").assertIsDisplayed()
+    }
+
+    @Test
+    fun createdCodesCanBeRead() {
+        val samples = mapOf(
+            BarcodeFormat.QR_CODE to "Grüße", BarcodeFormat.CODE_128 to "Box 12", BarcodeFormat.EAN_13 to "4006381333931", BarcodeFormat.EAN_8 to "96385074",
+            BarcodeFormat.CODE_39 to "ABC-1", BarcodeFormat.ITF to "12345670", BarcodeFormat.DATA_MATRIX to "Schraube", BarcodeFormat.PDF_417 to "Ticket 7", BarcodeFormat.AZTEC to "Gleis 4",
+        )
+        for ((format, text) in samples) {
+            val b = codeBitmap(text, format)!!
+            val pixels = IntArray(b.width * b.height).also { b.getPixels(it, 0, b.width, 0, 0, b.width, b.height) }
+            val picture = BinaryBitmap(HybridBinarizer(RGBLuminanceSource(b.width, b.height, pixels)))
+            assertEquals("$format", text, MultiFormatReader().decode(picture, mapOf(DecodeHintType.POSSIBLE_FORMATS to listOf(format), DecodeHintType.TRY_HARDER to true)).text)
+        }
+        assertNull(codeBitmap("4006381333932", BarcodeFormat.EAN_13))
+        assertNull(codeBitmap("123", BarcodeFormat.ITF))
+        assertNull(codeBitmap("abc", BarcodeFormat.EAN_8))
+    }
+
+    @Test
+    fun recordingContinuesAnExistingFile() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val file = File(app.filesDir, "recordings/test.csv")
+        file.parentFile!!.mkdirs()
+        file.writeText(csvHeader("hPa") + "\n" + csvLine(Sample(0, 1000.0, 999.0, 1001.0), ZoneOffset.UTC) + "\n")
+        rule.setContent { Column { RecordSection("test", "hPa", 1010.0, 1) } }
+        rule.waitUntil(5000) { rule.onAllNodesWithText("Resume").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("Resume").performClick()
+        // Sampling follows the wall clock, the delays in between the test clock.
+        val end = System.currentTimeMillis() + 8000
+        while (file.readLines().size < 3 && System.currentTimeMillis() < end) { rule.mainClock.advanceTimeBy(100); Thread.sleep(50) }
+        rule.onNodeWithText("Stop").performClick()
+        val lines = file.readLines()
+        assertTrue("$lines", lines.size >= 3)
+        assertEquals(csvHeader("hPa"), lines[0])
+        assertEquals(1000.0, parseCsvLine(lines[1])!!.average, 1e-9)
+        assertEquals(1010.0, parseCsvLine(lines[2])!!.average, 1e-9)
     }
 }

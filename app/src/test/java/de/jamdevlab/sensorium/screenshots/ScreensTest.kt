@@ -25,6 +25,9 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import de.jamdevlab.sensorium.core.Sample
+import de.jamdevlab.sensorium.core.csvHeader
+import de.jamdevlab.sensorium.core.csvLine
 import de.jamdevlab.sensorium.device.sensors
 import de.jamdevlab.sensorium.ui.App
 import de.jamdevlab.sensorium.ui.SettingsScreen
@@ -33,6 +36,9 @@ import de.jamdevlab.sensorium.ui.ToolHost
 import de.jamdevlab.sensorium.ui.prefs
 import de.jamdevlab.sensorium.ui.theme.SensoriumTheme
 import de.jamdevlab.sensorium.ui.theme.ThemeMode
+import java.io.File
+import java.time.ZoneOffset
+import kotlin.math.sin
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -64,7 +70,7 @@ abstract class Screens(language: String) {
     @get:Rule
     val rule = createComposeRule()
     private val app = ApplicationProvider.getApplicationContext<Application>()
-    private val values = mapOf(
+    private val values = mutableMapOf(
         Sensor.TYPE_GRAVITY to floatArrayOf(0.35f, 0.2f, 9.79f), Sensor.TYPE_ROTATION_VECTOR to floatArrayOf(0f, 0f, 0.38f, 0.92f, 0f),
         Sensor.TYPE_PRESSURE to floatArrayOf(1007.4f), Sensor.TYPE_LIGHT to floatArrayOf(412f), Sensor.TYPE_MAGNETIC_FIELD to floatArrayOf(18f, -5f, -42f),
         Sensor.TYPE_LINEAR_ACCELERATION to floatArrayOf(0.1f, 0.2f, 0.4f), Sensor.TYPE_GYROSCOPE to floatArrayOf(0f, 0.3f, 0f), Sensor.TYPE_STEP_COUNTER to floatArrayOf(5230f),
@@ -75,7 +81,13 @@ abstract class Screens(language: String) {
         shadowOf(app).grantPermissions(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.ACTIVITY_RECOGNITION, Manifest.permission.ACCESS_FINE_LOCATION)
         listOf(PackageManager.FEATURE_MICROPHONE, PackageManager.FEATURE_LOCATION_GPS, PackageManager.FEATURE_NFC).forEach { shadowOf(app.packageManager).setSystemFeature(it, true) }
         app.prefs().edit().putLong("steps_zero", 1000).putLong("steps_since", System.currentTimeMillis() - 9_000_000).putString("bmi_height", "180").putString("bmi_weight", "75")
-            .putString("sun_lat", "52,52").putString("sun_lon", "13,4").putString("notes", """["Schrauben M4 x 20\nHolzleim","Zählerstand 4711"]""").commit()
+            .putString("sun_lat", "52,52").putString("sun_lon", "13,4").putString("notes", """["Schrauben M4 x 20\nHolzleim","Zählerstand 4711"]""")
+            .putString("area_points", "52.52 13.4;52.5204 13.4;52.52045 13.4007;52.52 13.4008").commit()
+        File(app.filesDir, "recordings").mkdirs()
+        File(app.filesDir, "recordings/barometer.csv").writeText((0 until 120).joinToString("\n", csvHeader("hPa") + "\n") { i ->
+            val v = 1007.4 + sin(i / 15.0)
+            csvLine(Sample(1_767_000_000_000 + i * 1000L, v, v - 0.1, v + 0.1), ZoneOffset.UTC)
+        })
         @Suppress("DEPRECATION")
         app.sendStickyBroadcast(Intent(Intent.ACTION_BATTERY_CHANGED).putExtra(BatteryManager.EXTRA_LEVEL, 71).putExtra(BatteryManager.EXTRA_SCALE, 100).putExtra(BatteryManager.EXTRA_TEMPERATURE, 291).putExtra(BatteryManager.EXTRA_VOLTAGE, 4021).putExtra(BatteryManager.EXTRA_HEALTH, 2))
     }
@@ -106,6 +118,8 @@ abstract class Screens(language: String) {
         }
         for (tool in TOOLS) {
             current = tool
+            // Held upright facing south, so that the path of the sun is in view.
+            values[Sensor.TYPE_ROTATION_VECTOR] = if (tool.key == "sunfinder") floatArrayOf(0f, 0.7071f, 0.7071f, 0f, 0f) else floatArrayOf(0f, 0f, 0.38f, 0.92f, 0f)
             rule.waitForIdle(); feed(); rule.waitForIdle()
             rule.onNodeWithTag("page").captureRoboImage("$out/${tool.key}.png")
         }

@@ -1,6 +1,5 @@
 package de.jamdevlab.sensorium.ui.tools
 
-import de.jamdevlab.sensorium.ui.smoothAngle
 import android.Manifest
 import android.hardware.GeomagneticField
 import android.hardware.Sensor
@@ -53,6 +52,7 @@ import de.jamdevlab.sensorium.core.parseNumber
 import de.jamdevlab.sensorium.core.peakFrequency
 import de.jamdevlab.sensorium.core.powerSpectrum
 import de.jamdevlab.sensorium.core.seaLevelPressure
+import de.jamdevlab.sensorium.core.turn
 import de.jamdevlab.sensorium.device.hasSensor
 import de.jamdevlab.sensorium.device.lastPosition
 import de.jamdevlab.sensorium.device.sensorFlow
@@ -66,6 +66,7 @@ import de.jamdevlab.sensorium.ui.LabeledSlider
 import de.jamdevlab.sensorium.ui.Missing
 import de.jamdevlab.sensorium.ui.NumberField
 import de.jamdevlab.sensorium.ui.PermissionGate
+import de.jamdevlab.sensorium.ui.RecordSection
 import de.jamdevlab.sensorium.ui.Section
 import de.jamdevlab.sensorium.ui.Stats
 import de.jamdevlab.sensorium.ui.SwitchRow
@@ -74,6 +75,8 @@ import de.jamdevlab.sensorium.ui.WhileVisible
 import de.jamdevlab.sensorium.ui.num
 import de.jamdevlab.sensorium.ui.push
 import de.jamdevlab.sensorium.ui.rememberPref
+import de.jamdevlab.sensorium.ui.smooth
+import de.jamdevlab.sensorium.ui.smoothAngle
 import de.jamdevlab.sensorium.ui.theme.LocalWarning
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -164,6 +167,7 @@ fun BarometerTool() {
         HistoryChart(history, 0.5f, stringResource(R.string.tool_barometer), 1)
         Button({ zero = height }) { Text(stringResource(R.string.baro_set_relative)) }
     }
+    RecordSection("barometer", "hPa", p, 1)
     Section(R.string.calibrate) {
         Hint(R.string.baro_hint)
         val h = parseNumber(known)?.takeIf { it in -430.0..9000.0 }
@@ -197,6 +201,7 @@ fun LightMeterTool() {
     ))
     Stats(R.string.min to num(min, 0), R.string.max to num(max, 0))
     Section { HistoryChart(history, 10f, stringResource(R.string.tool_lux)) }
+    RecordSection("lux", "lx", v.toDouble(), 0)
     Section { Hint(R.string.lux_hint) }
     OutlinedButton({ min = v; max = v; history.clear() }) { Text(stringResource(R.string.reset)) }
 }
@@ -228,6 +233,7 @@ fun MagnetTool() {
         Hint(R.string.magnet_hint)
         Button({ zero = smooth }) { Text(stringResource(R.string.magnet_zero)) }
     }
+    RecordSection("magnet", "µT", smooth, 1)
 }
 
 @Composable
@@ -263,6 +269,7 @@ fun VibrationTool() {
     BigValue(num(now, 2), "m/s²", stringResource(R.string.vibration_caption))
     Stats(R.string.max to num(peak, 1), R.string.vibration_g to "${num(peak / 9.80665, 2)} g", R.string.frequency to (hz?.let { "${num(it)} Hz" } ?: "–"), R.string.vibration_rpm to (hz?.let { num(it * 60, 0) } ?: "–"))
     Section { HistoryChart(history, 0.5f, stringResource(R.string.tool_vibration), 1) }
+    RecordSection("vibration", "m/s²", if (history.isEmpty()) null else now, 2)
     Section { Hint(R.string.vibration_hint) }
     OutlinedButton({ peak = 0.0; history.clear() }) { Text(stringResource(R.string.reset)) }
 }

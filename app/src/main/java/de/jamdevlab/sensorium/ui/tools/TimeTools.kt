@@ -169,21 +169,14 @@ fun WorldClockTool() {
 
 @Composable
 fun SunTool() {
-    val context = LocalContext.current
     var lat by rememberPref("sun_lat", "")
     var lon by rememberPref("sun_lon", "")
     var day by rememberSaveable { mutableIntStateOf(0) }
-    var missing by remember { mutableStateOf(false) }
-    val locate = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        val p = context.lastPosition()
-        missing = p == null
-        if (p != null) { lat = formatNumber(Math.round(p.latitude * 1000) / 1000.0); lon = formatNumber(Math.round(p.longitude * 1000) / 1000.0) }
-    }
     val date = LocalDate.now().plusDays(day.toLong())
     val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withZone(ZoneId.systemDefault())
     fun text(i: Instant?) = i?.let { time.format(it) } ?: "–"
-    val la = parseNumber(lat)?.takeIf { it in -90.0..90.0 }
-    val lo = parseNumber(lon)?.takeIf { it in -180.0..180.0 }
+    val la = latitude(lat)
+    val lo = longitude(lon)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilledTonalIconButton({ day-- }) { Icon(Icons.Back, stringResource(R.string.day_before)) }
         Text(date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)), Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
@@ -222,11 +215,27 @@ fun SunTool() {
             }
         }
     }
+    PlaceSection(lat, lon) { a, b -> lat = a; lon = b }
+}
+
+fun latitude(text: String) = parseNumber(text)?.takeIf { it in -90.0..90.0 }
+fun longitude(text: String) = parseNumber(text)?.takeIf { it in -180.0..180.0 }
+
+/** Coordinates typed in or taken from the last known position. */
+@Composable
+fun PlaceSection(lat: String, lon: String, onPlace: (String, String) -> Unit) {
+    val context = LocalContext.current
+    var missing by remember { mutableStateOf(false) }
+    val locate = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        val p = context.lastPosition()
+        missing = p == null
+        if (p != null) onPlace(formatNumber(Math.round(p.latitude * 1000) / 1000.0), formatNumber(Math.round(p.longitude * 1000) / 1000.0))
+    }
     Section(R.string.sun_place) {
-        if (la == null || lo == null) Hint(R.string.sun_place_hint)
+        if (latitude(lat) == null || longitude(lon) == null) Hint(R.string.sun_place_hint)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            NumberField(R.string.latitude, lat, Modifier.weight(1f), error = lat.isNotEmpty() && la == null, signed = true) { lat = it }
-            NumberField(R.string.longitude, lon, Modifier.weight(1f), error = lon.isNotEmpty() && lo == null, signed = true) { lon = it }
+            NumberField(R.string.latitude, lat, Modifier.weight(1f), error = lat.isNotEmpty() && latitude(lat) == null, signed = true) { onPlace(it, lon) }
+            NumberField(R.string.longitude, lon, Modifier.weight(1f), error = lon.isNotEmpty() && longitude(lon) == null, signed = true) { onPlace(lat, it) }
         }
         FilledTonalButton({ locate.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)) }) { Text(stringResource(R.string.sun_locate)) }
         if (missing) WarningText(R.string.no_position)

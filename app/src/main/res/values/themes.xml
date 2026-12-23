@@ -5,4 +5,9 @@
         <item name="android:windowBackground">@color/window_background</item>
     </style>
     <color name="window_background">#FFF9F9FF</color>
+    <!-- Widget and shortcuts cannot read the Compose theme: same values as in ui/theme/Color.kt. -->
+    <color name="widget_background">#FFEDEDF4</color>
+    <color name="widget_cell">#FFE7E8EE</color>
+    <color name="widget_icon">#FF415F91</color>
+    <color name="widget_text">#FF191C20</color>
 </resources>
