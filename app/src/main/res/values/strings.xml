@@ -288,7 +288,7 @@
     <string name="spectrum_peak">Loudest frequency</string>
     <string name="speed">Speed</string>
     <string name="speedgun_distance">Distance to the lane</string>
-    <string name="speedgun_hint">Stand beside the road and keep the moving object in the crosshair. The result is only as good as the distance you enter. An estimate, not evidence.</string>
+    <string name="speedgun_hint">Stand beside the road and keep the vehicle in the crosshair. This is an estimate and depends on the distance you enter.</string>
     <string name="sprint_done">Time from 0 to 100 km/h</string>
     <string name="sprint_hint">Starts by itself when you drive off. Only on closed roads, with the phone mounted.</string>
     <string name="sprint_ready">Stop to get ready</string>

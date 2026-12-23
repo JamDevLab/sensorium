@@ -1,0 +1,116 @@
+package de.jamdevlab.sensorium.screenshots
+
+import android.Manifest
+import android.app.Application
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.hardware.Sensor
+import android.os.BatteryManager
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import de.jamdevlab.sensorium.device.sensors
+import de.jamdevlab.sensorium.ui.App
+import de.jamdevlab.sensorium.ui.SettingsScreen
+import de.jamdevlab.sensorium.ui.TOOLS
+import de.jamdevlab.sensorium.ui.ToolHost
+import de.jamdevlab.sensorium.ui.prefs
+import de.jamdevlab.sensorium.ui.theme.SensoriumTheme
+import de.jamdevlab.sensorium.ui.theme.ThemeMode
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.SensorEventBuilder
+import org.robolectric.shadows.ShadowSensor
+import org.robolectric.util.ReflectionHelpers
+
+private const val OUT = "build/screenshots"
+
+/** Every screen as PNG, with made-up sensor values. Run with -Pscreenshots. */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "de-w384dp-h832dp-mdpi")
+class ScreensTest {
+    @get:Rule
+    val rule = createComposeRule()
+    private val app = ApplicationProvider.getApplicationContext<Application>()
+    private val values = mapOf(
+        Sensor.TYPE_GRAVITY to floatArrayOf(0.35f, 0.2f, 9.79f), Sensor.TYPE_ROTATION_VECTOR to floatArrayOf(0f, 0f, 0.38f, 0.92f, 0f),
+        Sensor.TYPE_PRESSURE to floatArrayOf(1007.4f), Sensor.TYPE_LIGHT to floatArrayOf(412f), Sensor.TYPE_MAGNETIC_FIELD to floatArrayOf(18f, -5f, -42f),
+        Sensor.TYPE_LINEAR_ACCELERATION to floatArrayOf(0.1f, 0.2f, 0.4f), Sensor.TYPE_GYROSCOPE to floatArrayOf(0f, 0.3f, 0f), Sensor.TYPE_STEP_COUNTER to floatArrayOf(5230f),
+    )
+
+    @Before
+    fun phone() {
+        shadowOf(app).grantPermissions(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.ACTIVITY_RECOGNITION, Manifest.permission.ACCESS_FINE_LOCATION)
+        listOf(PackageManager.FEATURE_MICROPHONE, PackageManager.FEATURE_LOCATION_GPS, PackageManager.FEATURE_NFC).forEach { shadowOf(app.packageManager).setSystemFeature(it, true) }
+        app.prefs().edit().putLong("steps_zero", 1000).putLong("steps_since", System.currentTimeMillis() - 9_000_000).putString("bmi_height", "180").putString("bmi_weight", "75")
+            .putString("sun_lat", "52,52").putString("sun_lon", "13,4").putString("notes", """["Schrauben M4 x 20\nHolzleim","Zählerstand 4711"]""").commit()
+        @Suppress("DEPRECATION")
+        app.sendStickyBroadcast(Intent(Intent.ACTION_BATTERY_CHANGED).putExtra(BatteryManager.EXTRA_LEVEL, 71).putExtra(BatteryManager.EXTRA_SCALE, 100).putExtra(BatteryManager.EXTRA_TEMPERATURE, 291).putExtra(BatteryManager.EXTRA_VOLTAGE, 4021).putExtra(BatteryManager.EXTRA_HEALTH, 2))
+    }
+
+    private fun feed() = values.forEach { (type, v) ->
+        repeat(3) {
+            val event = SensorEventBuilder.newBuilder().setSensor(app.sensors.getDefaultSensor(type)!!).setValues(v).setTimestamp(System.nanoTime()).build()
+            shadowOf(app.sensors).sendSensorEventToListeners(event, app.sensors.getDefaultSensor(type)!!)
+        }
+    }
+
+    /** One test for all tools: Robolectric keeps sensors between tests, a second one would get no values. */
+    @Test
+    @Config(qualifiers = "de-w384dp-h1100dp-mdpi")
+    fun tools() {
+        values.keys.forEach { type ->
+            val sensor = ShadowSensor.newInstance(type)
+            for ((field, text) in mapOf("mName" to "Test sensor $type", "mVendor" to "Test", "mStringType" to "android.sensor.test")) ReflectionHelpers.setField(sensor, field, text)
+            shadowOf(app.sensors).addSensor(sensor)
+        }
+        var current by mutableStateOf(TOOLS.first())
+        rule.setContent {
+            SensoriumTheme(if (current.fullWidth) ThemeMode.DARK else ThemeMode.LIGHT) {
+                Surface(Modifier.width(384.dp).height(if (current.fullWidth) 832.dp else 1100.dp).testTag("page"), color = MaterialTheme.colorScheme.background) {
+                    CompositionLocalProvider(LocalInspectionMode provides true) { key(current.key) { ToolHost(current, false, {}) {} } }
+                }
+            }
+        }
+        for (tool in TOOLS) {
+            current = tool
+            rule.waitForIdle(); feed(); rule.waitForIdle()
+            rule.onNodeWithTag("page").captureRoboImage("$OUT/${tool.key}.png")
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "de-w384dp-h1900dp-mdpi")
+    fun home() {
+        rule.setContent { App() }
+        rule.onRoot().captureRoboImage("$OUT/home.png")
+    }
+
+    @Test
+    fun settings() {
+        rule.setContent { SensoriumTheme(ThemeMode.DARK) { SettingsScreen(ThemeMode.DARK, {}, false, {}) {} } }
+        rule.onRoot().captureRoboImage("$OUT/settings.png")
+    }
+}

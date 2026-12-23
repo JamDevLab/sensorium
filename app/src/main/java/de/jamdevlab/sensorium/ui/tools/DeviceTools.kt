@@ -141,7 +141,7 @@ fun DeviceTool() {
         KeyValue("Android", "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
         KeyValue(stringResource(R.string.device_patch), Build.VERSION.SECURITY_PATCH)
         if (Build.VERSION.SDK_INT >= 31) KeyValue(stringResource(R.string.device_chip), "${Build.SOC_MANUFACTURER} ${Build.SOC_MODEL}")
-        KeyValue(stringResource(R.string.device_cores), "${Runtime.getRuntime().availableProcessors()} · ${Build.SUPPORTED_ABIS.first()}")
+        KeyValue(stringResource(R.string.device_cores), "${Runtime.getRuntime().availableProcessors()} · ${Build.SUPPORTED_ABIS.firstOrNull().orEmpty()}")
         KeyValue("Kernel", System.getProperty("os.version").orEmpty().substringBefore('-'))
         KeyValue(stringResource(R.string.device_uptime), (SystemClock.elapsedRealtime() / 60_000).let { "${it / 1440} d ${it / 60 % 24} h ${it % 60} min" })
     }
@@ -157,7 +157,7 @@ fun DeviceTool() {
         val mode = display?.mode
         if (mode != null) {
             KeyValue(stringResource(R.string.device_resolution), "${mode.physicalWidth} × ${mode.physicalHeight}")
-            KeyValue(stringResource(R.string.device_refresh), "${num(display.refreshRate, 0)} Hz (max. ${num(display.supportedModes.maxOf { it.refreshRate }, 0)} Hz)")
+            KeyValue(stringResource(R.string.device_refresh), "${num(display.refreshRate, 0)} Hz (max. ${num(display.supportedModes.maxOfOrNull { it.refreshRate } ?: display.refreshRate, 0)} Hz)")
         }
         KeyValue(stringResource(R.string.device_density), "${num(m.xdpi, 0)} ppi")
     }

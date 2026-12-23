@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
@@ -202,7 +203,7 @@ fun SunTool() {
     }
     Section(R.string.moon) {
         val phase = moonPhase(date.atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant())
-        val lit = MaterialTheme.colorScheme.onSurface; val dark = MaterialTheme.colorScheme.surfaceContainerHighest
+        val lit = Color(0xFFF4EBCB); val dark = Color(0xFF3A3D45)
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Canvas(Modifier.size(72.dp)) {
                 val r = size.minDimension / 2

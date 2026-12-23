@@ -287,7 +287,7 @@
     <string name="spectrum_peak">Lauteste Frequenz</string>
     <string name="speed">Geschwindigkeit</string>
     <string name="speedgun_distance">Abstand zur Fahrspur</string>
-    <string name="speedgun_hint">Stell dich neben die Straße und halte das Objekt im Fadenkreuz. Das Ergebnis ist nur so genau wie der eingegebene Abstand. Eine Schätzung, kein Beweis.</string>
+    <string name="speedgun_hint">Stell dich neben die Straße und halte das Fahrzeug im Fadenkreuz. Das ist eine Schätzung und hängt vom eingegebenen Abstand ab.</string>
     <string name="sprint_done">Zeit von 0 auf 100 km/h</string>
     <string name="sprint_hint">Startet von selbst beim Losfahren. Nur auf abgesperrter Strecke und mit befestigtem Handy.</string>
     <string name="sprint_ready">Zum Start anhalten</string>
@@ -407,7 +407,7 @@
     <string name="tool_scanner">Code-Scanner</string>
     <string name="tool_screenlight">Bildschirmlicht</string>
     <string name="tool_sensors">Alle Sensoren</string>
-    <string name="tool_sight">Peil-Wasserwaage</string>
+    <string name="tool_sight">Peilhilfe</string>
     <string name="tool_sound">Lautstärke</string>
     <string name="tool_spectrum">Spektrum</string>
     <string name="tool_speedgun">Tempomesser</string>
@@ -419,7 +419,7 @@
     <string name="tool_tone">Tongenerator</string>
     <string name="tool_touch">Touch-Test</string>
     <string name="tool_tuner">Stimmgerät</string>
-    <string name="tool_vibration">Schwingungsmesser</string>
+    <string name="tool_vibration">Schwingungen</string>
     <string name="tool_worldclock">Weltuhr</string>
     <string name="touch_done">Alle Felder funktionieren. Gehe zurück zum Beenden.</string>
     <string name="touch_exit">Gehe zurück zum Beenden</string>

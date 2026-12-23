@@ -239,8 +239,7 @@ fun SpeedGunTool() {
             Crosshair()
             Overlay(Modifier.align(Alignment.BottomCenter)) {
                 if (distance != null) {
-                    BigValue(num(passingSpeed(distance, rate) * 3.6, 0), "km/h")
-                    KeyValue(stringResource(R.string.max), "${num(passingSpeed(distance, maxRate) * 3.6, 0)} km/h")
+                    BigValue(num(passingSpeed(distance, rate) * 3.6, 0), "km/h", stringResource(R.string.max) + " ${num(passingSpeed(distance, maxRate) * 3.6, 0)} km/h")
                 }
                 NumberField(R.string.speedgun_distance, distanceText, suffix = "m", error = distance == null) { distanceText = it }
                 Hint(R.string.speedgun_hint)

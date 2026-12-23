@@ -4,11 +4,13 @@ import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
+import androidx.camera.core.InitializationException
 import androidx.camera.core.Preview
 import androidx.camera.core.UseCase
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.lifecycle.awaitInstance
 import androidx.camera.view.PreviewView
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,12 +21,16 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import de.jamdevlab.sensorium.R
-import kotlinx.coroutines.awaitCancellation
 import java.util.concurrent.Executors
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.catch
 
 /**
  * Live camera picture. Needs the camera permission.
@@ -39,6 +45,8 @@ fun CameraPreview(
     onView: (PreviewView) -> Unit = {},
     onCamera: (Camera) -> Unit = {},
 ) {
+    // Previews and screenshot tests have no camera.
+    if (LocalInspectionMode.current) return Box(modifier.background(Color.DarkGray))
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     // COMPATIBLE draws into a TextureView, which respects clipping and can be read for the still picture.
@@ -59,6 +67,8 @@ fun CameraPreview(
             onView(view)
             onCamera(camera)
             awaitCancellation()
+        } catch (e: InitializationException) {
+            failed = true
         } catch (e: IllegalArgumentException) {
             // No camera on this side.
             failed = true
