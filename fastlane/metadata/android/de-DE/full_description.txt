@@ -5,7 +5,7 @@ Sensoren: Kompass, Standort, Barometer, Lichtmesser, Metalldetektor, Schwingunge
 Ton: Lautstärke, Spektrum, Stimmgerät, Tongenerator, Rauschen, Metronom
 Licht und Kamera: Taschenlampe, Bildschirmlicht, Morsen, Lupe, Spiegel, Farberkennung, Code-Scanner, QR-Code erstellen
 Zeit und Himmel: Stoppuhr, Timer, Weltuhr, Sonne und Mond
-Alltag: Rechner, Umrechner, Zufall, Passwortgenerator, Zähler, Notizen, BMI
-Gerät: Akku, alle Sensoren, Geräteinfo, NFC-Leser, Displaytest, Touch-Test, Vibrationsmotor
+Alltag: Rechner, Umrechner, Zufall, Passwörter, Zähler, Notizen, BMI
+Gerät: Akku, alle Sensoren, Geräteinfo, NFC-Leser, Displaytest, Touch-Test, Vibration
 
 Sensorium kommt ohne Gewährleistung. Verlass dich nicht darauf, wenn ein falscher Wert jemanden verletzen oder Schaden anrichten könnte. Puls und BMI ersetzen keinen ärztlichen Rat.

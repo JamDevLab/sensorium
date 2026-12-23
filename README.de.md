@@ -34,8 +34,8 @@ Sensorium vereint 47 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Ka
 | Ton | Lautstärke, Spektrum, Stimmgerät, Tongenerator, Rauschen, Metronom |
 | Licht und Kamera | Taschenlampe, Bildschirmlicht, Morsen, Lupe, Spiegel, Farberkennung, Code-Scanner, QR-Code erstellen |
 | Zeit und Himmel | Stoppuhr, Timer, Weltuhr, Sonne und Mond |
-| Alltag | Rechner, Umrechner, Zufall, Passwortgenerator, Zähler, Notizen, BMI |
-| Gerät | Akku, alle Sensoren, Geräteinfo, NFC-Leser, Displaytest, Touch-Test, Vibrationsmotor |
+| Alltag | Rechner, Umrechner, Zufall, Passwörter, Zähler, Notizen, BMI |
+| Gerät | Akku, alle Sensoren, Geräteinfo, NFC-Leser, Displaytest, Touch-Test, Vibration |
 
 Die Werkzeuge lassen sich durchsuchen, Favoriten stehen oben. Die App gibt es auf Deutsch und Englisch, und sie folgt der hellen oder dunklen Einstellung des Handys.
 
