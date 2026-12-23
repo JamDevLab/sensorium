@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -68,6 +69,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -155,14 +157,19 @@ fun ToolHost(tool: Tool, starred: Boolean, onStar: () -> Unit, onBack: () -> Uni
     }
 }
 
+/** Marks where long tool names may break on a tile. */
+private const val SOFT_HYPHEN = "\u00AD"
+
 @Composable
 private fun Home(starred: List<String>, search: String, onSearch: (String) -> Unit, grid: androidx.compose.foundation.lazy.grid.LazyGridState, settings: () -> Unit, open: (Tool) -> Unit) = Frame({ SearchField(search, onSearch) }, null, {
     IconButton(settings) { Icon(Icons.Settings, stringResource(R.string.settings)) }
 }) { padding ->
     val context = LocalContext.current
-    val hits = TOOLS.filter { context.getString(it.title).contains(search.trim(), true) || context.getString(it.summary).contains(search.trim(), true) }
+    val hits = TOOLS.filter { context.getString(it.title).replace(SOFT_HYPHEN, "").contains(search.trim(), true) || context.getString(it.summary).contains(search.trim(), true) }
+    // Four columns on a phone 360 dp wide, fewer when the user has set clearly larger text.
+    val tile = 74.dp * (LocalDensity.current.fontScale / 1.15f).coerceAtLeast(1f)
     LazyVerticalGrid(
-        GridCells.Adaptive(80.dp), Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()), grid,
+        GridCells.Adaptive(tile), Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()), grid,
         contentPadding = PaddingValues(Spacing.Edge, 0.dp, Spacing.Edge, padding.calculateBottomPadding() + Spacing.Edge),
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -209,11 +216,11 @@ private fun Tile(tool: Tool, modifier: Modifier, open: (Tool) -> Unit) {
     val pressed by touches.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.92f else 1f, spring(Spring.DampingRatioMediumBouncy), label = "press")
     Surface({ open(tool) }, modifier.fillMaxWidth().graphicsLayer { scaleX = scale; scaleY = scale }, shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainer, interactionSource = touches) {
-        Column(Modifier.height(76.dp).padding(horizontal = 3.dp, vertical = 8.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
+        Column(Modifier.heightIn(min = 80.dp).padding(horizontal = 2.dp, vertical = 8.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
             Icon(tool.icon, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.primary)
             Text(
-                stringResource(tool.title), Modifier.weight(1f).wrapContentHeight(), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp, lineHeight = 13.sp, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
+                stringResource(tool.title), Modifier.heightIn(min = 32.dp).wrapContentHeight(), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp, lineHeight = 15.sp, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
             )
         }
     }

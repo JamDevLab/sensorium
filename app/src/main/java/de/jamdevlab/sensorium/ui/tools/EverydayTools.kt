@@ -38,7 +38,6 @@ import de.jamdevlab.sensorium.R
 import de.jamdevlab.sensorium.core.Phase
 import de.jamdevlab.sensorium.core.dateSpan
 import de.jamdevlab.sensorium.core.formatDuration
-import de.jamdevlab.sensorium.core.formatNumber
 import de.jamdevlab.sensorium.core.fuelCost
 import de.jamdevlab.sensorium.core.intervalAt
 import de.jamdevlab.sensorium.core.parseNumber
@@ -141,7 +140,7 @@ fun DateTool() {
 fun FuelTool() {
     var km by rememberSaveable { mutableStateOf("100") }
     var use by rememberPref("fuel_use", "7")
-    var price by rememberPref("fuel_price", formatNumber(1.8))
+    var price by rememberPref("fuel_price", localized(1.8))
     var people by rememberSaveable { mutableIntStateOf(1) }
     val v = listOf(km, use, price).map { t -> parseNumber(t)?.takeIf { it >= 0 } }
     if (v.all { it != null }) fuelCost(v[0]!!, v[1]!!, v[2]!!).let {

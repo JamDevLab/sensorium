@@ -36,7 +36,7 @@ Sensorium vereint 62 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Ka
 | Zeit und Himmel | Stoppuhr, Timer, Intervalle, Weltuhr, Sonne und Mond, Sonnenbahn im Kamerabild |
 | Werkstatt | Widerstands-Farbcode, Elektronik (ohmsches Gesetz, LED-Vorwiderstand, Spannungsteiler), Kabel, Gewinde |
 | Alltag | Rechner, Umrechner, Prozent und Trinkgeld, Datum, Spritkosten, Zufall, Passwörter, Zähler, Notizen, BMI |
-| Gerät | Akku, alle Sensoren, Geräteinfo, NFC (lesen und schreiben), Displaytest, Touch-Test, Vibration |
+| Gerät | Akku, Sensorliste, Geräteinfo, NFC (lesen und schreiben), Displaytest, Touch-Test, Vibration |
 | Spielereien | Reaktion, Hörbereich, Theremin |
 
 Die Werkzeuge lassen sich durchsuchen, Favoriten stehen oben. Die ersten vier erscheinen auch, wenn du das App-Symbol gedrückt hältst, und in einem Widget für den Startbildschirm. Wasserwaage, Bildschirmlicht und Code-Scanner gibt es als Kacheln für die Schnelleinstellungen.

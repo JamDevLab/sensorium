@@ -39,7 +39,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "en-w384dp-h832dp-mdpi")
+@Config(sdk = [35], qualifiers = "en-w360dp-h780dp-mdpi")
 class AppTest {
     @get:Rule
     val rule = createComposeRule()
@@ -109,5 +109,13 @@ class AppTest {
         assertEquals(csvHeader("hPa"), lines[0])
         assertEquals(1000.0, parseCsvLine(lines[1])!!.average, 1e-9)
         assertEquals(1010.0, parseCsvLine(lines[2])!!.average, 1e-9)
+    }
+
+    @Test
+    @Config(qualifiers = "+de")
+    fun searchIgnoresSoftHyphens() {
+        rule.setContent { App() }
+        rule.onNodeWithContentDescription("Werkzeuge suchen").performTextInput("metalldetektor")
+        rule.onNodeWithText("Metall\u00ADdetektor").assertIsDisplayed()
     }
 }

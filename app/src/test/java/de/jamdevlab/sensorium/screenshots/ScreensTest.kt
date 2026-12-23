@@ -56,12 +56,12 @@ private val DOC_KEYS = setOf("level", "compass", "sun")
 /** Every screen as PNG, with made-up sensor values. Run with -Pscreenshots. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "de-w384dp-h832dp-xhdpi")
+@Config(sdk = [35], qualifiers = "de-w360dp-h780dp-xhdpi")
 class ScreensTest : Screens("de")
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "en-w384dp-h832dp-xhdpi")
+@Config(sdk = [35], qualifiers = "en-w360dp-h780dp-xhdpi")
 class ScreensEnglishTest : Screens("en")
 
 abstract class Screens(language: String) {
@@ -111,7 +111,7 @@ abstract class Screens(language: String) {
         var current by mutableStateOf(TOOLS.first())
         rule.setContent {
             SensoriumTheme(if (current.fullWidth) ThemeMode.DARK else ThemeMode.LIGHT) {
-                Surface(Modifier.width(384.dp).height(if (current.fullWidth || current.key in DOC_KEYS) 832.dp else 1100.dp).testTag("page"), color = MaterialTheme.colorScheme.background) {
+                Surface(Modifier.width(360.dp).height(if (current.fullWidth || current.key in DOC_KEYS) 780.dp else 1100.dp).testTag("page"), color = MaterialTheme.colorScheme.background) {
                     CompositionLocalProvider(LocalInspectionMode provides true) { key(current.key) { ToolHost(current, false, {}) {} } }
                 }
             }

@@ -24,11 +24,12 @@ object Spacing {
     val Card = 12.dp
 }
 
-/** Smaller headings and readings than the Material default, so that more fits on one screen. */
+/** Smaller headings and readings than the Material default, so that more fits on one screen. Small print is larger, for reading outdoors. */
 private val CompactType = Typography().run {
     copy(
         displayLarge = displayLarge.copy(fontSize = 44.sp, lineHeight = 50.sp), headlineSmall = headlineSmall.copy(fontSize = 20.sp, lineHeight = 26.sp),
         titleLarge = titleLarge.copy(fontSize = 18.sp, lineHeight = 24.sp), titleMedium = titleMedium.copy(fontSize = 14.sp, lineHeight = 20.sp),
+        bodySmall = bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp), labelMedium = labelMedium.copy(fontSize = 13.sp, lineHeight = 18.sp), labelSmall = labelSmall.copy(fontSize = 12.sp, letterSpacing = 0.sp),
     )
 }
 
