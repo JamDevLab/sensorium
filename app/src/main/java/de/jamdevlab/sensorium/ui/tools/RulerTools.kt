@@ -44,10 +44,12 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import de.jamdevlab.sensorium.R
 import de.jamdevlab.sensorium.core.angleBetween
+import de.jamdevlab.sensorium.core.parseNumber
 import de.jamdevlab.sensorium.ui.BigValue
 import de.jamdevlab.sensorium.ui.CameraPreview
 import de.jamdevlab.sensorium.ui.Hint
 import de.jamdevlab.sensorium.ui.LabeledSlider
+import de.jamdevlab.sensorium.ui.NumberField
 import de.jamdevlab.sensorium.ui.PermissionGate
 import de.jamdevlab.sensorium.ui.Section
 import de.jamdevlab.sensorium.ui.Stats
@@ -55,6 +57,9 @@ import de.jamdevlab.sensorium.ui.SwitchRow
 import de.jamdevlab.sensorium.ui.num
 import de.jamdevlab.sensorium.ui.rememberPref
 import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
 
 /** Bank cards are 85.60 mm long (ISO/IEC 7810 ID-1). */
 private const val CARD_MM = 85.6f
@@ -132,6 +137,8 @@ fun ProtractorTool() {
     var a by remember { mutableStateOf(Offset(0.36f, 0f)) }
     var b by remember { mutableStateOf(Offset(0.2f, -0.32f)) }
     val angle = angleBetween(a.x, a.y, b.x, b.y)
+    var typed by rememberSaveable { mutableStateOf("") }
+    val wanted = parseNumber(typed)?.takeIf { it in 0.0..360.0 }
     Box(Modifier.fillMaxSize()) {
         if (camera) PermissionGate(Manifest.permission.CAMERA, R.string.why_camera_view) { CameraPreview(Modifier.fillMaxSize()) }
         val ink = if (camera) Color.White else MaterialTheme.colorScheme.onSurface
@@ -145,6 +152,7 @@ fun ProtractorTool() {
                     change.consume()
                     // The vertex itself has no direction.
                     val p = rel(change.position).takeIf { it.getDistance() > 0.05f } ?: return@detectDragGestures
+                    typed = ""
                     if (first) a = p else b = p
                 }
             },
@@ -163,6 +171,14 @@ fun ProtractorTool() {
         Overlay(Modifier.align(Alignment.BottomCenter)) {
             BigValue(num(angle), "°")
             Stats(R.string.protractor_supplement to "${num(180 - angle)}°", R.string.protractor_reflex to "${num(360 - angle)}°")
+            NumberField(R.string.protractor_set, typed, suffix = "°", error = typed.isNotEmpty() && wanted == null) { t ->
+                typed = t
+                parseNumber(t)?.takeIf { it in 0.0..360.0 }?.let { degrees ->
+                    // Turns the second arm away from the first, counterclockwise as on paper.
+                    val direction = atan2(a.y, a.x) - Math.toRadians(degrees).toFloat()
+                    b = Offset(cos(direction), sin(direction)) * 0.36f
+                }
+            }
             SwitchRow(R.string.protractor_camera, camera) { camera = it }
         }
     }
