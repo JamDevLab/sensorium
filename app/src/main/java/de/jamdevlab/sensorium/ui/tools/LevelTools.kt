@@ -1,5 +1,8 @@
 package de.jamdevlab.sensorium.ui.tools
 
+import de.jamdevlab.sensorium.ui.theme.Spacing
+import de.jamdevlab.sensorium.ui.smooth
+import androidx.compose.animation.animateColorAsState
 import android.Manifest
 import android.hardware.Sensor
 import android.hardware.SensorManager
@@ -104,16 +107,17 @@ fun LevelTool() {
 private fun Bubble(tilt: Tilt, level: Boolean) {
     val ring = MaterialTheme.colorScheme.outline
     val glass = MaterialTheme.colorScheme.surfaceContainerHigh
-    val bubble = if (level) MaterialTheme.colorScheme.primary else LocalWarning.current
+    val bubble by animateColorAsState(if (level) MaterialTheme.colorScheme.primary else LocalWarning.current, label = "bubble")
+    val x by smooth(tilt.x.toFloat()); val y by smooth(tilt.y.toFloat())
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.fillMaxWidth(0.8f).aspectRatio(1f)) {
+        Canvas(Modifier.fillMaxWidth(0.7f).aspectRatio(1f)) {
             val r = size.minDimension / 2
             val b = r * 0.16f
             drawCircle(glass, r)
             for (f in listOf(0.2f, 0.6f, 1f)) drawCircle(ring, r * f - 1, style = Stroke(1.5.dp.toPx()))
             drawLine(ring, Offset(0f, r), Offset(size.width, r), 1f)
             drawLine(ring, Offset(r, 0f), Offset(r, size.height), 1f)
-            var d = Offset(tilt.x.toFloat(), -tilt.y.toFloat()) / 15f * (r - b)
+            var d = Offset(x, -y) / 15f * (r - b)
             if (d.getDistance() > r - b) d = d / d.getDistance() * (r - b)
             drawCircle(bubble, b, center + d)
         }
@@ -127,7 +131,7 @@ private fun Tube(deviation: Double, level: Boolean) {
     val ring = MaterialTheme.colorScheme.outline
     val glass = MaterialTheme.colorScheme.surfaceContainerHigh
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.fillMaxWidth(0.8f).aspectRatio(1f)) {
+        Canvas(Modifier.fillMaxWidth(0.7f).aspectRatio(1f)) {
             val r = size.minDimension / 2
             drawCircle(glass, r)
             drawCircle(ring, r - 1, style = Stroke(1.5.dp.toPx()))
@@ -171,7 +175,7 @@ fun SightTool() {
 @Composable
 fun Overlay(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Surface(modifier.navigationBarsPadding().padding(12.dp).fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+        Column(Modifier.padding(Spacing.Card), verticalArrangement = Arrangement.spacedBy(Spacing.Gap)) { content() }
     }
 }
 

@@ -1,5 +1,6 @@
 package de.jamdevlab.sensorium.ui.tools
 
+import de.jamdevlab.sensorium.ui.smoothAngle
 import android.Manifest
 import android.hardware.GeomagneticField
 import android.hardware.Sensor
@@ -113,11 +114,12 @@ private fun Dial(heading: Double, points: Array<String>) {
     val plate = MaterialTheme.colorScheme.surfaceContainer
     val measurer = rememberTextMeasurer()
     val style = MaterialTheme.typography.titleLarge
+    val turn by smoothAngle(heading.toFloat())
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.fillMaxWidth(0.85f).aspectRatio(1f)) {
+        Canvas(Modifier.fillMaxWidth(0.72f).aspectRatio(1f)) {
             val r = size.minDimension / 2
             drawCircle(plate, r)
-            rotate(-heading.toFloat()) {
+            rotate(-turn) {
                 for (d in 0 until 360 step 5) rotate(d.toFloat()) {
                     val len = (if (d % 90 == 0) 18 else if (d % 30 == 0) 14 else 7).dp.toPx()
                     drawLine(if (d == 0) north else ink, Offset(r, 4.dp.toPx()), Offset(r, 4.dp.toPx() + len), (if (d % 30 == 0) 2 else 1).dp.toPx())

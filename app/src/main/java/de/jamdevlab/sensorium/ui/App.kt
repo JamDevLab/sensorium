@@ -1,5 +1,27 @@
 package de.jamdevlab.sensorium.ui
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.runtime.remember
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.AnimatedContent
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -18,7 +40,6 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -36,7 +57,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -78,24 +98,28 @@ fun App() {
     var search by rememberSaveable { mutableStateOf("") }
     val grid = rememberLazyGridState()
     SensoriumTheme(ThemeMode.entries.firstOrNull { it.name == mode } ?: ThemeMode.SYSTEM, dynamic) {
-        val tool = TOOLS.firstOrNull { it.key == open }
         val starred = favorites.split(' ').filter { it.isNotEmpty() }
         // Declared before the tool, so that a tool's own BackHandler wins.
         BackHandler(open != null || search.isNotEmpty()) { if (open != null) open = null else search = "" }
-        when {
-            open == SETTINGS -> SettingsScreen(ThemeMode.valueOf(mode), { mode = it.name }, dynamic, { dynamic = it }) { open = null }
-            tool != null -> ToolHost(tool, tool.key in starred, { favorites = (if (tool.key in starred) starred - tool.key else starred + tool.key).joinToString(" ") }) { open = null }
-            else -> Home(starred, search, { search = it }, grid, { open = SETTINGS }) { open = it.key }
+        Surface(color = MaterialTheme.colorScheme.background) {
+            AnimatedContent(open, transitionSpec = { pageTransition(targetState != null) }, label = "page") { page ->
+                val tool = TOOLS.firstOrNull { it.key == page }
+                when {
+                    page == SETTINGS -> SettingsScreen(ThemeMode.valueOf(mode), { mode = it.name }, dynamic, { dynamic = it }) { open = null }
+                    tool != null -> ToolHost(tool, tool.key in starred, { favorites = (if (tool.key in starred) starred - tool.key else starred + tool.key).joinToString(" ") }) { open = null }
+                    else -> Home(starred, search, { search = it }, grid, { open = SETTINGS }) { open = it.key }
+                }
+            }
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Frame(title: String, onBack: (() -> Unit)?, actions: @Composable RowScope.() -> Unit = {}, content: @Composable (PaddingValues) -> Unit) = Scaffold(
+private fun Frame(title: @Composable () -> Unit, onBack: (() -> Unit)?, actions: @Composable RowScope.() -> Unit = {}, content: @Composable (PaddingValues) -> Unit) = Scaffold(
     topBar = {
         TopAppBar(
-            { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            title, expandedHeight = 56.dp,
             navigationIcon = { if (onBack != null) IconButton(onBack) { Icon(Icons.Back, stringResource(R.string.back)) } },
             actions = actions,
         )
@@ -105,8 +129,15 @@ private fun Frame(title: String, onBack: (() -> Unit)?, actions: @Composable Row
 )
 
 @Composable
-fun ToolHost(tool: Tool, starred: Boolean, onStar: () -> Unit, onBack: () -> Unit) = Frame(stringResource(tool.title), onBack, {
-    IconButton(onStar) { Icon(if (starred) Icons.StarFilled else Icons.Star, stringResource(if (starred) R.string.favorite_remove else R.string.favorite_add)) }
+private fun Title(title: Int) = Text(stringResource(title), maxLines = 1, overflow = TextOverflow.Ellipsis)
+
+@Composable
+fun ToolHost(tool: Tool, starred: Boolean, onStar: () -> Unit, onBack: () -> Unit) = Frame({ Title(tool.title) }, onBack, {
+    IconButton(onStar) {
+        AnimatedContent(starred, transitionSpec = { scaleIn(spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow), 0.3f) togetherWith fadeOut(tween(80)) }, label = "star") {
+            Icon(if (it) Icons.StarFilled else Icons.Star, stringResource(if (it) R.string.favorite_remove else R.string.favorite_add), tint = if (it) MaterialTheme.colorScheme.primary else LocalContentColor.current)
+        }
+    }
 }) { padding ->
     // Measuring takes longer than the display timeout.
     val view = LocalView.current
@@ -123,25 +154,18 @@ fun ToolHost(tool: Tool, starred: Boolean, onStar: () -> Unit, onBack: () -> Uni
 }
 
 @Composable
-private fun Home(starred: List<String>, search: String, onSearch: (String) -> Unit, grid: androidx.compose.foundation.lazy.grid.LazyGridState, settings: () -> Unit, open: (Tool) -> Unit) = Frame("Sensorium", null, {
+private fun Home(starred: List<String>, search: String, onSearch: (String) -> Unit, grid: androidx.compose.foundation.lazy.grid.LazyGridState, settings: () -> Unit, open: (Tool) -> Unit) = Frame({ SearchField(search, onSearch) }, null, {
     IconButton(settings) { Icon(Icons.Settings, stringResource(R.string.settings)) }
 }) { padding ->
     val context = LocalContext.current
     val hits = TOOLS.filter { context.getString(it.title).contains(search.trim(), true) || context.getString(it.summary).contains(search.trim(), true) }
     LazyVerticalGrid(
-        GridCells.Adaptive(100.dp), Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()), grid,
+        GridCells.Adaptive(80.dp), Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()), grid,
         contentPadding = PaddingValues(Spacing.Edge, 0.dp, Spacing.Edge, padding.calculateBottomPadding() + Spacing.Edge),
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        item("search", { GridItemSpan(maxLineSpan) }) {
-            OutlinedTextField(
-                search, onSearch, Modifier.fillMaxWidth(), placeholder = { Text(stringResource(R.string.search)) }, singleLine = true, shape = RoundedCornerShape(28.dp),
-                leadingIcon = { Icon(Icons.Search, null) },
-                trailingIcon = { if (search.isNotEmpty()) IconButton({ onSearch("") }) { Icon(Icons.Close, stringResource(R.string.clear)) } },
-            )
-        }
         if (search.isNotBlank()) {
-            items(hits, { it.key }) { Tile(it, open) }
+            items(hits, { it.key }) { Tile(it, Modifier.animateItem(), open) }
             if (hits.isEmpty()) item("none", { GridItemSpan(maxLineSpan) }) { Hint(R.string.nothing_found) }
         } else {
             group("fav", R.string.favorites, starred.mapNotNull { key -> TOOLS.firstOrNull { it.key == key } }, open)
@@ -153,21 +177,48 @@ private fun Home(starred: List<String>, search: String, onSearch: (String) -> Un
 private fun LazyGridScope.group(id: String, title: Int, tools: List<Tool>, open: (Tool) -> Unit) {
     if (tools.isEmpty()) return
     item(id, { GridItemSpan(maxLineSpan) }) {
-        Text(stringResource(title), Modifier.padding(top = 12.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        Text(stringResource(title), Modifier.animateItem().padding(top = 6.dp).semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
     }
-    items(tools, { "$id/${it.key}" }) { Tile(it, open) }
+    items(tools, { "$id/${it.key}" }) { Tile(it, Modifier.animateItem(), open) }
+}
+
+/** Material's own search field is 56 dp high and would need a row of its own. */
+@Composable
+private fun SearchField(text: String, onText: (String) -> Unit) = Surface(Modifier.fillMaxWidth().height(44.dp), shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+    val hint = stringResource(R.string.search)
+    BasicTextField(
+        text, onText, Modifier.semantics { contentDescription = hint }, singleLine = true, cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+    ) { field ->
+        Row(Modifier.padding(start = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            Icon(Icons.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Box(Modifier.weight(1f)) {
+                if (text.isEmpty()) Text(hint, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                field()
+            }
+            if (text.isNotEmpty()) IconButton({ onText("") }) { Icon(Icons.Close, stringResource(R.string.clear)) }
+        }
+    }
 }
 
 @Composable
-private fun Tile(tool: Tool, open: (Tool) -> Unit) = Surface({ open(tool) }, Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
-    Column(Modifier.heightIn(min = 96.dp).padding(horizontal = 6.dp, vertical = 12.dp), Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-        Icon(tool.icon, null, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.primary)
-        Text(stringResource(tool.title), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+private fun Tile(tool: Tool, modifier: Modifier, open: (Tool) -> Unit) {
+    val touches = remember { MutableInteractionSource() }
+    val pressed by touches.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (pressed) 0.92f else 1f, spring(Spring.DampingRatioMediumBouncy), label = "press")
+    Surface({ open(tool) }, modifier.fillMaxWidth().graphicsLayer { scaleX = scale; scaleY = scale }, shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainer, interactionSource = touches) {
+        Column(Modifier.height(76.dp).padding(horizontal = 3.dp, vertical = 8.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
+            Icon(tool.icon, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.primary)
+            Text(
+                stringResource(tool.title), Modifier.weight(1f).wrapContentHeight(), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp, lineHeight = 13.sp, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
+            )
+        }
     }
 }
 
 @Composable
-fun SettingsScreen(mode: ThemeMode, onMode: (ThemeMode) -> Unit, dynamic: Boolean, onDynamic: (Boolean) -> Unit, onBack: () -> Unit) = Frame(stringResource(R.string.settings), onBack) { padding ->
+fun SettingsScreen(mode: ThemeMode, onMode: (ThemeMode) -> Unit, dynamic: Boolean, onDynamic: (Boolean) -> Unit, onBack: () -> Unit) = Frame({ Title(R.string.settings) }, onBack) { padding ->
     val context = LocalContext.current
     Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = Spacing.Edge), verticalArrangement = Arrangement.spacedBy(Spacing.Gap)) {
         Section(R.string.appearance) {

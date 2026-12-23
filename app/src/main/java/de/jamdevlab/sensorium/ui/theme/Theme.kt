@@ -1,5 +1,7 @@
 package de.jamdevlab.sensorium.ui.theme
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Typography
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -17,9 +19,17 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 val LocalWarning = staticCompositionLocalOf { LightWarning }
 
 object Spacing {
-    val Edge = 16.dp
-    val Gap = 12.dp
-    val Card = 16.dp
+    val Edge = 12.dp
+    val Gap = 8.dp
+    val Card = 12.dp
+}
+
+/** Smaller headings and readings than the Material default, so that more fits on one screen. */
+private val CompactType = Typography().run {
+    copy(
+        displayLarge = displayLarge.copy(fontSize = 44.sp, lineHeight = 50.sp), headlineSmall = headlineSmall.copy(fontSize = 20.sp, lineHeight = 26.sp),
+        titleLarge = titleLarge.copy(fontSize = 18.sp, lineHeight = 24.sp), titleMedium = titleMedium.copy(fontSize = 14.sp, lineHeight = 20.sp),
+    )
 }
 
 @Composable
@@ -38,6 +48,6 @@ fun SensoriumTheme(mode: ThemeMode = ThemeMode.SYSTEM, dynamicColor: Boolean = f
         else -> LightColors
     }
     CompositionLocalProvider(LocalWarning provides if (dark) DarkWarning else LightWarning) {
-        MaterialTheme(colorScheme = colors, content = content)
+        MaterialTheme(colorScheme = colors, typography = CompactType, content = content)
     }
 }

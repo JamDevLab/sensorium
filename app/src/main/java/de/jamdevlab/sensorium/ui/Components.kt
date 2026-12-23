@@ -1,5 +1,11 @@
 package de.jamdevlab.sensorium.ui
 
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.AnimatedContent
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipDescription
@@ -68,19 +74,22 @@ fun num(v: Float, decimals: Int = 1) = num(v.toDouble(), decimals)
 @Composable
 fun Section(@StringRes title: Int? = null, content: @Composable ColumnScope.() -> Unit) {
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-        Column(Modifier.padding(Spacing.Card), verticalArrangement = Arrangement.spacedBy(Spacing.Gap)) {
+        Column(Modifier.animateContentSize().padding(Spacing.Card), verticalArrangement = Arrangement.spacedBy(Spacing.Gap)) {
             if (title != null) Text(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             content()
         }
     }
 }
 
-/** The main reading of a tool. */
+/** The main reading of a tool. With [turn], the value rolls whenever the turn changes. */
 @Composable
-fun BigValue(value: String, unit: String = "", caption: String? = null, color: Color = MaterialTheme.colorScheme.onSurface) {
+fun BigValue(value: String, unit: String = "", caption: String? = null, color: Color = MaterialTheme.colorScheme.onSurface, turn: Int? = null) {
+    val ink by animateColorAsState(color, label = "value color")
+    val style = MaterialTheme.typography.displayLarge.copy(fontFeatureSettings = "tnum")
     Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
         Row {
-            Text(value, Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge.copy(fontFeatureSettings = "tnum"), color = color, maxLines = 1)
+            if (turn == null) Text(value, Modifier.alignByBaseline(), style = style, color = ink, maxLines = 1)
+            else AnimatedContent(turn to value, Modifier.alignByBaseline(), { rollTransition() }, label = "roll", contentKey = { it.first }) { Text(it.second, style = style, color = ink, maxLines = 1) }
             if (unit.isNotEmpty()) Text(" $unit", Modifier.alignByBaseline(), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (caption != null) Text(caption, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
@@ -91,7 +100,7 @@ fun BigValue(value: String, unit: String = "", caption: String? = null, color: C
 fun KeyValue(key: String, value: String) {
     Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(Spacing.Gap)) {
         Text(key, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"), textAlign = TextAlign.End)
+        Text(value, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"), textAlign = TextAlign.End)
     }
 }
 
@@ -141,7 +150,7 @@ fun HistoryChart(values: List<Float>, minSpan: Float, description: String, decim
     val summary = "$description: ${num(lo0, decimals)} – ${num(hi0, decimals)}"
     Column {
         Text(num(hi, decimals), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Canvas(Modifier.fillMaxWidth().height(120.dp).semantics { contentDescription = summary }) {
+        Canvas(Modifier.fillMaxWidth().height(96.dp).semantics { contentDescription = summary }) {
             for (i in 0..2) drawLine(grid, Offset(0f, size.height * i / 2), Offset(size.width, size.height * i / 2), 1f)
             val path = Path()
             values.forEachIndexed { i, v ->
@@ -158,15 +167,17 @@ fun HistoryChart(values: List<Float>, minSpan: Float, description: String, decim
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun <T> Choice(options: List<T>, selected: T?, label: @Composable (T) -> String, onSelect: (T) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        options.forEach { o -> FilterChip(o == selected, { onSelect(o) }, { Text(label(o)) }) }
+    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 40.dp) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            options.forEach { o -> FilterChip(o == selected, { onSelect(o) }, { Text(label(o)) }) }
+        }
     }
 }
 
 @Composable
 fun SwitchRow(@StringRes label: Int, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = onChange).padding(vertical = 4.dp),
+        Modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = onChange).padding(vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.Gap),
     ) {
         Text(stringResource(label), Modifier.weight(1f))

@@ -386,7 +386,7 @@
     <string name="tool_display">Displaytest</string>
     <string name="tool_distance">Entfernung und Höhe</string>
     <string name="tool_flashlight">Taschenlampe</string>
-    <string name="tool_haptics">Vibrationsmotor</string>
+    <string name="tool_haptics">Vibration</string>
     <string name="tool_level">Wasserwaage</string>
     <string name="tool_location">Standort</string>
     <string name="tool_lux">Lichtmesser</string>
@@ -398,7 +398,7 @@
     <string name="tool_nfc">NFC-Leser</string>
     <string name="tool_noise">Rauschen</string>
     <string name="tool_notes">Notizen</string>
-    <string name="tool_password">Passwortgenerator</string>
+    <string name="tool_password">Passwörter</string>
     <string name="tool_protractor">Winkelmesser</string>
     <string name="tool_pulse">Puls</string>
     <string name="tool_qr">QR-Code erstellen</string>

@@ -150,32 +150,33 @@ fun RandomTool() {
     var rolls by remember { mutableStateOf<List<Int>>(emptyList()) }
     var heads by remember { mutableStateOf<Boolean?>(null) }
     var names by rememberSaveable { mutableStateOf("") }
+    var draws by remember { mutableIntStateOf(0) }; var throws by remember { mutableIntStateOf(0) }; var flips by remember { mutableIntStateOf(0) }; var picks by remember { mutableIntStateOf(0) }
     var picked by remember { mutableStateOf<String?>(null) }
     // 15 digits at most, so that the range cannot overflow.
     val a = low.takeIf { it.length <= 15 }?.toLongOrNull(); val b = high.takeIf { it.length <= 15 }?.toLongOrNull()
     Section(R.string.random_number) {
-        BigValue(number?.toString() ?: "–")
+        BigValue(number?.toString() ?: "–", turn = draws)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             NumberField(R.string.from, low, Modifier.weight(1f), error = a == null, signed = true) { low = it }
             NumberField(R.string.to, high, Modifier.weight(1f), error = b == null, signed = true) { high = it }
         }
-        Button({ number = randomBetween(a!!, b!!, random) }, enabled = a != null && b != null) { Text(stringResource(R.string.random_draw)) }
+        Button({ number = randomBetween(a!!, b!!, random); draws++ }, enabled = a != null && b != null) { Text(stringResource(R.string.random_draw)) }
     }
     Section(R.string.random_dice) {
-        BigValue(if (rolls.isEmpty()) "–" else "${rolls.sum()}", caption = rolls.joinToString(" + ").ifEmpty { null })
+        BigValue(if (rolls.isEmpty()) "–" else "${rolls.sum()}", caption = rolls.joinToString(" + ").ifEmpty { null }, turn = throws)
         LabeledSlider(R.string.random_dice_count, "$dice", dice.toFloat(), 1f..10f, 8) { dice = it.roundToInt() }
         Choice(listOf(4, 6, 8, 10, 12, 20, 100), sides, { stringResource(R.string.random_die, it) }) { sides = it }
-        Button({ rolls = List(dice) { random.nextInt(1, sides + 1) } }) { Text(stringResource(R.string.random_roll)) }
+        Button({ rolls = List(dice) { random.nextInt(1, sides + 1) }; throws++ }) { Text(stringResource(R.string.random_roll)) }
     }
     Section(R.string.random_coin) {
-        BigValue(heads?.let { stringResource(if (it) R.string.random_heads else R.string.random_tails) } ?: "–")
-        Button({ heads = random.nextBoolean() }) { Text(stringResource(R.string.random_flip)) }
+        BigValue(heads?.let { stringResource(if (it) R.string.random_heads else R.string.random_tails) } ?: "–", turn = flips)
+        Button({ heads = random.nextBoolean(); flips++ }) { Text(stringResource(R.string.random_flip)) }
     }
     Section(R.string.random_list) {
-        if (picked != null) BigValue(picked!!)
+        if (picked != null) BigValue(picked!!, turn = picks)
         OutlinedTextField(names, { names = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.random_list_hint)) }, minLines = 3)
         val list = names.lines().map { it.trim() }.filter { it.isNotEmpty() }
-        Button({ picked = list.random(random) }, enabled = list.isNotEmpty()) { Text(stringResource(R.string.random_pick)) }
+        Button({ picked = list.random(random); picks++ }, enabled = list.isNotEmpty()) { Text(stringResource(R.string.random_pick)) }
     }
 }
 

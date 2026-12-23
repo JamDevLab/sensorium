@@ -102,3 +102,6 @@ fun toDms(value: Double, positive: String, negative: String): String {
 fun norm(x: Float, y: Float, z: Float): Double = sqrt(x.toDouble() * x + y.toDouble() * y + z.toDouble() * z)
 internal fun deg(r: Double) = Math.toDegrees(r)
 internal fun rad(d: Double) = Math.toRadians(d)
+
+/** The angle equal to [next] that is closest to [previous], so 359 is followed by 361 and not by 1. */
+fun unwrapDegrees(previous: Float, next: Float): Float = previous + turn(previous.toDouble(), next.toDouble()).toFloat()

@@ -67,4 +67,12 @@ class OrientationTest {
         assertEquals("52° 30' 58.6\" N", toDms(52.51628, "N", "S"))
         assertEquals("1° 0' 0.0\" S", toDms(-0.9999999, "N", "S"))
     }
+
+    @Test
+    fun unwrappedAngleTakesTheShortWay() {
+        assertEquals(361f, unwrapDegrees(359f, 1f), 1e-3f)
+        assertEquals(-1f, unwrapDegrees(1f, 359f), 1e-3f)
+        assertEquals(725f, unwrapDegrees(715f, 5f), 1e-3f)
+        assertEquals(90f, unwrapDegrees(90f, 90f), 1e-3f)
+    }
 }

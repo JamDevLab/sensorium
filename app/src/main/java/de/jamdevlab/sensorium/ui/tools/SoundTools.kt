@@ -1,5 +1,10 @@
 package de.jamdevlab.sensorium.ui.tools
 
+import de.jamdevlab.sensorium.ui.smooth
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Animatable
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.SystemClock
@@ -156,7 +161,7 @@ fun SpectrumTool() {
         val measurer = rememberTextMeasurer()
         val text = stringResource(R.string.tool_spectrum)
         Section {
-            Canvas(Modifier.fillMaxWidth().height(280.dp).semantics { contentDescription = text }) {
+            Canvas(Modifier.fillMaxWidth().height(220.dp).semantics { contentDescription = text }) {
                 val h = size.height - 20.dp.toPx()
                 for ((hz, label) in listOf(100.0 to "100", 1000.0 to "1k", 10_000.0 to "10k")) {
                     val x = (size.width * ln(hz / minHz) / ln(maxHz / minHz)).toFloat()
@@ -196,13 +201,14 @@ fun TunerTool() {
             else -> stringResource(R.string.tuner_high)
         }, color)
         val ink = MaterialTheme.colorScheme.outline
-        Canvas(Modifier.fillMaxWidth().height(72.dp)) {
+        val cents by smooth(note?.cents?.toFloat() ?: 0f)
+        Canvas(Modifier.fillMaxWidth().height(56.dp)) {
             for (c in -50..50 step 10) {
                 val x = size.width * (0.5f + c / 110f)
                 drawLine(ink, Offset(x, size.height * (if (c == 0) 0.1f else 0.4f)), Offset(x, size.height * 0.9f), (if (c == 0) 3 else 1).dp.toPx())
             }
             if (note != null) {
-                val x = size.width * (0.5f + note.cents.toFloat() / 110f)
+                val x = size.width * (0.5f + cents / 110f)
                 drawLine(color, Offset(x, 0f), Offset(x, size.height), 5.dp.toPx(), StrokeCap.Round)
             }
         }
@@ -269,6 +275,9 @@ fun MetronomeTool() {
     var beats by rememberPref("metronome_beats", 4)
     var playing by remember { mutableStateOf(false) }
     var beat by remember { mutableIntStateOf(-1) }
+    // Separate from the beat: with one beat per bar its number never changes.
+    var heardBeats by remember { mutableIntStateOf(0) }
+    val flash = remember { Animatable(0f) }
     val taps = remember { mutableStateListOf<Long>() }
     val nowBpm by rememberUpdatedState(bpm); val nowBeats by rememberUpdatedState(beats)
     if (playing) WhileVisible {
@@ -276,7 +285,7 @@ fun MetronomeTool() {
         var frame = 0L; var next = 0.0; var index = 0; var clickStart = -1L; var accent = false
         try {
             // Beats are counted in samples, so the tempo does not drift. The lamp waits until a beat is really heard.
-            playAudio({ heard -> while (queue.peek()?.let { it.first <= heard } == true) beat = queue.poll()!!.second }) { block ->
+            playAudio({ heard -> while (queue.peek()?.let { it.first <= heard } == true) { beat = queue.poll()!!.second; heardBeats++ } }) { block ->
                 for (i in block.indices) {
                     if (frame >= next) {
                         if (index >= nowBeats) index = 0
@@ -291,11 +300,12 @@ fun MetronomeTool() {
             }
         } finally { beat = -1 }
     }
+    LaunchedEffect(heardBeats) { if (heardBeats > 0) { flash.snapTo(1f); flash.animateTo(0f, tween(60_000 / bpm)) } }
     BigValue("$bpm", "BPM")
     val on = MaterialTheme.colorScheme.primary; val off = MaterialTheme.colorScheme.surfaceContainerHighest
     Canvas(Modifier.fillMaxWidth().height(40.dp)) {
         val gap = size.width / beats
-        for (i in 0 until beats) drawCircle(if (i == beat) on else off, (if (i == 0) 16 else 12).dp.toPx().coerceAtMost(gap * 0.45f), Offset(gap * (i + 0.5f), center.y))
+        for (i in 0 until beats) drawCircle(if (i == beat) lerp(off, on, 0.4f + 0.6f * flash.value) else off, ((if (i == 0) 15 else 11).dp.toPx() * (if (i == beat) 1 + 0.3f * flash.value else 1f)).coerceAtMost(gap * 0.45f), Offset(gap * (i + 0.5f), center.y))
     }
     Button({ playing = !playing }, Modifier.fillMaxWidth()) { Text(stringResource(if (playing) R.string.stop else R.string.start)) }
     Section {

@@ -53,10 +53,10 @@ fun CounterTool() {
     list.forEachIndexed { i, c ->
         Section {
             OutlinedTextField(c.name, { change(i, Counter(it.take(40), c.value)) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.counter_name)) }, singleLine = true)
-            BigValue("${c.value}")
+            BigValue("${c.value}", turn = c.value)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton({ change(i, Counter(c.name, c.value - 1)) }, Modifier.height(64.dp)) { Text("−", style = MaterialTheme.typography.headlineSmall) }
-                Button({ haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); change(i, Counter(c.name, c.value + 1)) }, Modifier.weight(1f).height(64.dp)) { Text("+", style = MaterialTheme.typography.headlineSmall) }
+                FilledTonalButton({ change(i, Counter(c.name, c.value - 1)) }, Modifier.height(56.dp)) { Text("−", style = MaterialTheme.typography.headlineSmall) }
+                Button({ haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); change(i, Counter(c.name, c.value + 1)) }, Modifier.weight(1f).height(56.dp)) { Text("+", style = MaterialTheme.typography.headlineSmall) }
             }
             Row {
                 TextButton({ change(i, Counter(c.name, 0)) }) { Text(stringResource(R.string.reset)) }
