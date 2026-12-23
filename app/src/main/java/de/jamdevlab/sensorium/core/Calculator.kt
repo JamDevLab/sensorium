@@ -89,6 +89,8 @@ private class Parser(private val s: String, private val radians: Boolean) {
         if (eat('√') != null) return Math.sqrt(argument())
         val start = pos
         while (s.getOrNull(pos)?.let { it.isDigit() || it == '.' || it == ',' } == true) pos++
+        // Results such as 1.5E20 can be used again; a small e is Euler's number.
+        if (pos > start && Regex("E[+-]?\\d+").matchAt(s, pos)?.also { pos = it.range.last + 1 } != null) Unit
         if (pos > start) return requireNotNull(s.substring(start, pos).replace(',', '.').toDoubleOrNull())
         while (s.getOrNull(pos)?.isLetter() == true && s[pos] != 'π') pos++
         return when (s.substring(start, pos)) {

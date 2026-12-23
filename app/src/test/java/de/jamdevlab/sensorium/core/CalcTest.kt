@@ -15,7 +15,7 @@ class CalcTest {
         check(14.0, "2+3×4"); check(20.0, "(2+3)*4"); check(512.0, "2^3^2"); check(-4.0, "-2^2"); check(0.25, "2^-2")
         check(2.5, "5÷2"); check(1.5, "1,5"); check(220.0, "200+10%"); check(180.0, "200-10%"); check(20.0, "200×10%"); check(0.5, "50%")
         check(120.0, "5!"); check(3.0, "√9"); check(5.0, "√(9+16)"); check(2 * Math.PI, "2π"); check(15.0, "3(4+1)"); check(5.0, "10-3-2")
-        check(0.5, "sin(30)"); check(0.0, "cos(90)"); check(1.0, "tan(45)"); check(2.0, "log(100)"); check(1.0, "ln(e)"); check(6.0, "(2+4")
+        check(0.5, "sin(30)"); check(0.0, "cos(90)"); check(1.0, "tan(45)"); check(2.0, "log(100)"); check(1.0, "ln(e)"); check(6.0, "(2+4"); check(3e20, "1.5E20×2"); check(2 * Math.E, "2e")
         assertEquals(1.0, evaluate("sin(π÷2)", radians = true)!!, 1e-12)
     }
 
