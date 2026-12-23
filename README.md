@@ -30,13 +30,13 @@ Sensorium puts 62 small tools into one app and uses the sensors, camera, microph
 | Group | Tools |
 |---|---|
 | Measure | Level, ruler, protractor, distance and height, sighting level, speedometer, speed gun, area by GPS |
-| Sensors | Compass, location, barometer, light meter, metal detector, vibration meter, step counter, pulse |
+| Sensors | Compass, location with saved places, barometer, light meter, metal detector, vibration meter, step counter, pulse |
 | Sound | Sound level, spectrum, tuner, tone generator, noise, metronome |
 | Light and camera | Flashlight, screen light, Morse code, Morse reader, magnifier, mirror, color picker, code scanner, text scanner, code creator (QR and barcodes) |
 | Time and sky | Stopwatch, timer, interval timer, world clock, sun and moon, sun finder in the camera picture |
 | Workshop | Resistor color code, electronics (Ohm's law, LED resistor, voltage divider), cable, threads |
 | Everyday | Calculator, converter, percent and tip, dates, fuel cost, random, password generator, counter, notes, BMI |
-| Device | Battery, all sensors, device info, NFC (read and write), display test, touch test, vibration motor |
+| Device | Battery, all sensors, device info, NFC (read, write, copy, erase, lock), display test, touch test, vibration motor |
 | Play | Reaction, hearing range, theremin |
 
 You can search the tools and keep favorites at the top. The first four favorites also appear when you hold the app icon and in a home screen widget. Level, screen light and code scanner have tiles for the quick settings.
@@ -59,7 +59,7 @@ The app is available in English and German and follows the light or dark setting
 
 ## Privacy
 
-There are no ads, no tracking and no internet permission. Camera, microphone, location and activity access are requested only when you open a tool that needs them, and they stop when you leave it. Notes, counters, recordings and settings stay on the phone. They are excluded from cloud backup and move only when you transfer data directly to a new phone.
+There are no ads, no tracking and no internet permission. Camera, microphone, location and activity access are requested only when you open a tool that needs them, and they stop when you leave it. Notes, counters, saved places, recordings and settings stay on the phone. They are excluded from cloud backup and move only when you transfer data directly to a new phone.
 
 ## Quick start
 

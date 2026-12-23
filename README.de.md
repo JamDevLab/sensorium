@@ -30,13 +30,13 @@ Sensorium vereint 62 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Ka
 | Gruppe | Werkzeuge |
 |---|---|
 | Messen | Wasserwaage, Lineal, Winkelmesser, Entfernung und Höhe, Peilhilfe, Tacho, Tempomesser, Fläche per GPS |
-| Sensoren | Kompass, Standort, Barometer, Lichtmesser, Metalldetektor, Schwingungen, Schrittzähler, Puls |
+| Sensoren | Kompass, Standort mit gespeicherten Orten, Barometer, Lichtmesser, Metalldetektor, Schwingungen, Schrittzähler, Puls |
 | Ton | Lautstärke, Spektrum, Stimmgerät, Tongenerator, Rauschen, Metronom |
 | Licht und Kamera | Taschenlampe, Bildschirmlicht, Morsen, Morse lesen, Lupe, Spiegel, Farberkennung, Code-Scanner, Text-Scanner, Codes erstellen (QR und Barcodes) |
 | Zeit und Himmel | Stoppuhr, Timer, Intervalle, Weltuhr, Sonne und Mond, Sonnenbahn im Kamerabild |
 | Werkstatt | Widerstands-Farbcode, Elektronik (ohmsches Gesetz, LED-Vorwiderstand, Spannungsteiler), Kabel, Gewinde |
 | Alltag | Rechner, Umrechner, Prozent und Trinkgeld, Datum, Spritkosten, Zufall, Passwörter, Zähler, Notizen, BMI |
-| Gerät | Akku, Sensorliste, Geräteinfo, NFC (lesen und schreiben), Displaytest, Touch-Test, Vibration |
+| Gerät | Akku, Sensorliste, Geräteinfo, NFC (lesen, schreiben, kopieren, leeren, sperren), Displaytest, Touch-Test, Vibration |
 | Spielereien | Reaktion, Hörbereich, Theremin |
 
 Die Werkzeuge lassen sich durchsuchen, Favoriten stehen oben. Die ersten vier erscheinen auch, wenn du das App-Symbol gedrückt hältst, und in einem Widget für den Startbildschirm. Wasserwaage, Bildschirmlicht und Code-Scanner gibt es als Kacheln für die Schnelleinstellungen.
@@ -59,7 +59,7 @@ Die App gibt es auf Deutsch und Englisch, und sie folgt der hellen oder dunklen 
 
 ## Datenschutz
 
-Es gibt keine Werbung, kein Tracking und keine Internet-Berechtigung. Kamera, Mikrofon, Standort und Aktivität fragt die App erst ab, wenn du ein Werkzeug öffnest, das sie braucht. Beim Verlassen des Werkzeugs endet der Zugriff. Notizen, Zähler, Aufzeichnungen und Einstellungen bleiben auf dem Handy. Sie sind vom Cloud-Backup ausgenommen und ziehen nur um, wenn du Daten direkt auf ein neues Handy überträgst.
+Es gibt keine Werbung, kein Tracking und keine Internet-Berechtigung. Kamera, Mikrofon, Standort und Aktivität fragt die App erst ab, wenn du ein Werkzeug öffnest, das sie braucht. Beim Verlassen des Werkzeugs endet der Zugriff. Notizen, Zähler, gespeicherte Orte, Aufzeichnungen und Einstellungen bleiben auf dem Handy. Sie sind vom Cloud-Backup ausgenommen und ziehen nur um, wenn du Daten direkt auf ein neues Handy überträgst.
 
 ## Schnellstart
 

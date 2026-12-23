@@ -2,12 +2,14 @@ package de.jamdevlab.sensorium.ui
 
 import android.app.Application
 import android.content.Intent
+import android.location.Location
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -27,6 +29,7 @@ import de.jamdevlab.sensorium.core.Sample
 import de.jamdevlab.sensorium.core.csvHeader
 import de.jamdevlab.sensorium.core.csvLine
 import de.jamdevlab.sensorium.core.parseCsvLine
+import de.jamdevlab.sensorium.ui.tools.Places
 import de.jamdevlab.sensorium.ui.tools.codeBitmap
 import org.junit.Assert.assertEquals
 import java.io.File
@@ -117,5 +120,26 @@ class AppTest {
         rule.setContent { App() }
         rule.onNodeWithContentDescription("Werkzeuge suchen").performTextInput("metalldetektor")
         rule.onNodeWithText("Metall\u00ADdetektor").assertIsDisplayed()
+    }
+
+    @Test
+    fun oldPlaceMovesToTheListAndNewOnesOpen() {
+        val prefs = ApplicationProvider.getApplicationContext<Application>().prefs()
+        prefs.edit().putString("saved_place", "52.5 13.4").commit()
+        val here = Location("test").apply { latitude = 52.5163; longitude = 13.3777; accuracy = 4f }
+        rule.setContent { Column { Places(here) {} } }
+        rule.onNodeWithText("52.500000, 13.400000").assertIsDisplayed()
+        assertEquals("", prefs.getString("saved_place", null))
+        rule.onNodeWithText("Enter").performClick()
+        rule.onNodeWithText("Name").performTextInput("Car")
+        rule.onNodeWithText("Save").assertIsNotEnabled()
+        rule.onNodeWithText("Coordinates").performTextInput("52.5163, 13.3787")
+        rule.onNodeWithText("Save").performClick()
+        rule.onNodeWithText("Car").performClick()
+        rule.onNodeWithText("68").assertIsDisplayed()
+        rule.onNodeWithText("Delete").performClick()
+        rule.onAllNodesWithText("Delete")[1].performClick()
+        rule.onAllNodesWithText("Car").assertCountEquals(0)
+        rule.onNodeWithText("52.500000, 13.400000").assertIsDisplayed()
     }
 }

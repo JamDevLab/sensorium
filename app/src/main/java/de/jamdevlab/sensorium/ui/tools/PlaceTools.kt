@@ -8,7 +8,6 @@ import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.location.Location
 import android.location.LocationManager
-import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -43,7 +42,6 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -55,7 +53,6 @@ import de.jamdevlab.sensorium.core.GeoPoint
 import de.jamdevlab.sensorium.core.SprintTimer
 import de.jamdevlab.sensorium.core.altitude
 import de.jamdevlab.sensorium.core.bearing
-import de.jamdevlab.sensorium.core.compassPoint
 import de.jamdevlab.sensorium.core.distanceMeters
 import de.jamdevlab.sensorium.core.heading
 import de.jamdevlab.sensorium.core.localMetres
@@ -64,7 +61,6 @@ import de.jamdevlab.sensorium.core.polygonArea
 import de.jamdevlab.sensorium.core.toDms
 import de.jamdevlab.sensorium.core.turn
 import de.jamdevlab.sensorium.device.gpsFlow
-import de.jamdevlab.sensorium.device.hasSensor
 import de.jamdevlab.sensorium.device.locations
 import de.jamdevlab.sensorium.device.satelliteFlow
 import de.jamdevlab.sensorium.device.sensorState
@@ -79,13 +75,9 @@ import de.jamdevlab.sensorium.ui.Stats
 import de.jamdevlab.sensorium.ui.SwitchRow
 import de.jamdevlab.sensorium.ui.WarningText
 import de.jamdevlab.sensorium.ui.WhileVisible
-import de.jamdevlab.sensorium.ui.copyText
 import de.jamdevlab.sensorium.ui.num
 import de.jamdevlab.sensorium.ui.rememberPref
-import de.jamdevlab.sensorium.ui.shareText
 import de.jamdevlab.sensorium.ui.startOther
-import java.util.Locale
-import kotlin.math.roundToInt
 
 @Composable
 private fun GpsGate(content: @Composable () -> Unit) {
@@ -106,51 +98,34 @@ fun LocationTool() = GpsGate {
     val context = LocalContext.current
     val position by remember { context.gpsFlow() }.collectAsStateWithLifecycle(null)
     val satellites by remember { context.satelliteFlow() }.collectAsStateWithLifecycle(null)
-    var saved by rememberPref("saved_place", "")
     val p = position
-    val target = saved.split(' ').mapNotNull { it.toDoubleOrNull() }.takeIf { it.size == 2 }
-    if (p == null) Section { LinearProgressIndicator(Modifier.fillMaxWidth()); Hint(R.string.gps_wait) }
-    else {
-        val decimal = String.format(Locale.ROOT, "%.6f, %.6f", p.latitude, p.longitude)
-        Section(R.string.location_position) {
-            SelectionContainer {
-                Column {
-                    Text(decimal, style = MaterialTheme.typography.headlineSmall)
-                    Text(toDms(p.latitude, "N", "S"), style = MaterialTheme.typography.bodyLarge)
-                    Text(toDms(p.longitude, stringResource(R.string.east_letter), "W"), style = MaterialTheme.typography.bodyLarge)
+    Places(p) {
+        if (p == null) Section { LinearProgressIndicator(Modifier.fillMaxWidth()); Hint(R.string.gps_wait) }
+        else {
+            val decimal = coordinates(p.latitude, p.longitude)
+            Section(R.string.location_position) {
+                SelectionContainer {
+                    Column {
+                        Text(decimal, style = MaterialTheme.typography.headlineSmall)
+                        Text(toDms(p.latitude, "N", "S"), style = MaterialTheme.typography.bodyLarge)
+                        Text(toDms(p.longitude, stringResource(R.string.east_letter), "W"), style = MaterialTheme.typography.bodyLarge)
+                    }
                 }
+                PositionButtons(decimal)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton({ context.copyText(decimal) }) { Text(stringResource(R.string.copy)) }
-                FilledTonalButton({ context.shareText("geo:${decimal.replace(" ", "")}") }) { Text(stringResource(R.string.share)) }
-                FilledTonalButton({ context.startOther(Intent(Intent.ACTION_VIEW, Uri.parse("geo:${decimal.replace(" ", "")}?q=${decimal.replace(" ", "")}"))) }) { Text(stringResource(R.string.map)) }
+            Section {
+                KeyValue(stringResource(R.string.accuracy), "± ${num(p.accuracy, 0)} m")
+                if (p.hasAltitude()) KeyValue(stringResource(R.string.location_altitude), "${num(p.altitude, 0)} m")
+                if (p.hasSpeed()) KeyValue(stringResource(R.string.speed), "${num(p.speed * 3.6)} km/h")
             }
         }
-        Section {
-            KeyValue(stringResource(R.string.accuracy), "± ${num(p.accuracy, 0)} m")
-            if (p.hasAltitude()) KeyValue(stringResource(R.string.location_altitude), "${num(p.altitude, 0)} m")
-            if (p.hasSpeed()) KeyValue(stringResource(R.string.speed), "${num(p.speed * 3.6)} km/h")
-        }
-    }
-    satellites?.let { (used, visible) -> Section { KeyValue(stringResource(R.string.location_satellites), stringResource(R.string.location_satellites_value, used, visible)) } }
-    Section(R.string.place_title) {
-        if (target == null) Hint(R.string.place_hint)
-        else if (p != null) {
-            val meters = distanceMeters(p.latitude, p.longitude, target[0], target[1])
-            val direction = bearing(p.latitude, p.longitude, target[0], target[1])
-            BigValue(if (meters < 1000) num(meters, 0) else num(meters / 1000, 2), if (meters < 1000) "m" else "km", "${direction.roundToInt() % 360}° ${stringArrayResource(R.array.compass_points)[compassPoint(direction)]}")
-            if (context.hasSensor(Sensor.TYPE_ROTATION_VECTOR)) DirectionArrow(direction, p)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button({ if (p != null) saved = "${p.latitude} ${p.longitude}" }, enabled = p != null) { Text(stringResource(R.string.place_save)) }
-            if (target != null) TextButton({ saved = "" }) { Text(stringResource(R.string.delete)) }
-        }
+        satellites?.let { (used, visible) -> Section { KeyValue(stringResource(R.string.location_satellites), stringResource(R.string.location_satellites_value, used, visible)) } }
     }
 }
 
 /** Arrow to the saved place, relative to the way the phone points. */
 @Composable
-private fun DirectionArrow(bearing: Double, at: Location) {
+fun DirectionArrow(bearing: Double, at: Location) {
     val reading by sensorState(Sensor.TYPE_ROTATION_VECTOR)
     val r = reading ?: return
     val matrix = remember { FloatArray(9) }
