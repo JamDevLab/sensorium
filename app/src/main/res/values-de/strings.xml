@@ -1,0 +1,534 @@
+<resources>
+    <string name="about">Über die App</string>
+    <string name="accuracy">Genauigkeit</string>
+    <string name="appearance">Darstellung</string>
+    <string name="average">Mittel</string>
+    <string name="axis_x">X</string>
+    <string name="axis_y">Y</string>
+    <string name="axis_z">Z</string>
+    <string name="back">Zurück</string>
+    <string name="baro_altitude">Höhe</string>
+    <string name="baro_hint">Die Höhe wird aus dem Luftdruck berechnet und verschiebt sich deshalb mit dem Wetter. Gib deine bekannte Höhe ein, um sie zu korrigieren.</string>
+    <string name="baro_known">Bekannte Höhe</string>
+    <string name="baro_relative">Unterschied</string>
+    <string name="baro_sea_level">Druck auf Meereshöhe</string>
+    <string name="baro_set_relative">Unterschied ab hier messen</string>
+    <string name="battery_ac">Netzteil</string>
+    <string name="battery_capacity">Geschätzte Kapazität</string>
+    <string name="battery_charging">Lädt</string>
+    <string name="battery_current">Strom</string>
+    <string name="battery_current_chart">Strom in mA</string>
+    <string name="battery_cycles">Ladezyklen</string>
+    <string name="battery_discharging">Akkubetrieb</string>
+    <string name="battery_full">Voll</string>
+    <string name="battery_health">Zustand</string>
+    <string name="battery_health_bad">Defekt</string>
+    <string name="battery_health_cold">Zu kalt</string>
+    <string name="battery_health_good">Gut</string>
+    <string name="battery_health_hot">Zu heiß</string>
+    <string name="battery_none">Nicht angeschlossen</string>
+    <string name="battery_power">Leistung</string>
+    <string name="battery_remaining">Voll in</string>
+    <string name="battery_source">Stromquelle</string>
+    <string name="battery_temperature">Temperatur</string>
+    <string name="battery_usb">USB</string>
+    <string name="battery_voltage">Spannung</string>
+    <string name="battery_wireless">Kabellos</string>
+    <string name="bmi_height">Größe</string>
+    <string name="bmi_hint">WHO-Einteilung für Erwachsene. Der BMI unterscheidet nicht zwischen Muskeln und Fett und ersetzt keinen ärztlichen Rat.</string>
+    <string name="bmi_normal">Normalgewicht</string>
+    <string name="bmi_obese">Adipositas</string>
+    <string name="bmi_over">Übergewicht</string>
+    <string name="bmi_range">Normalgewicht bei deiner Größe</string>
+    <string name="bmi_under">Untergewicht</string>
+    <string name="bmi_weight">Gewicht</string>
+    <string name="brightness">Helligkeit</string>
+    <string name="calc_delete">Letztes Zeichen löschen</string>
+    <string name="calc_error">Das lässt sich nicht berechnen</string>
+    <string name="calibrate">Kalibrieren</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="cat_device">Gerät</string>
+    <string name="cat_everyday">Alltag</string>
+    <string name="cat_light">Licht und Kamera</string>
+    <string name="cat_measure">Messen</string>
+    <string name="cat_sense">Sensoren</string>
+    <string name="cat_sound">Ton</string>
+    <string name="cat_time">Zeit und Himmel</string>
+    <string name="clear">Leeren</string>
+    <string name="clock_add">Stadt hinzufügen</string>
+    <string name="clock_search">Stadt oder Region (englischer Name)</string>
+    <string name="close">Schließen</string>
+    <string name="compass_calibrate">Geringe Genauigkeit. Bewege das Handy in einer Acht.</string>
+    <string name="compass_declination">Korrektur zum geografischen Norden</string>
+    <string name="compass_hint">Halte das Handy flach. Magnete in Hüllen, Autos und Lautsprechern lenken die Nadel ab.</string>
+    <string name="compass_true_north">Geografischer Norden</string>
+    <string name="copied">Kopiert</string>
+    <string name="copy">Kopieren</string>
+    <string name="copy_password">Passwort kopieren</string>
+    <string name="counter_add">Zähler hinzufügen</string>
+    <string name="counter_name">Name</string>
+    <string name="day_after">Nächster Tag</string>
+    <string name="day_before">Vorheriger Tag</string>
+    <string name="delete">Löschen</string>
+    <string name="delete_question">Diesen Eintrag löschen?</string>
+    <string name="device_back">Rückkamera</string>
+    <string name="device_cameras">Kameras</string>
+    <string name="device_chip">Chip</string>
+    <string name="device_cores">CPU-Kerne</string>
+    <string name="device_density">Pixeldichte</string>
+    <string name="device_display">Display</string>
+    <string name="device_free">%1$s von %2$s GB frei</string>
+    <string name="device_front">Frontkamera</string>
+    <string name="device_memory">Speicher</string>
+    <string name="device_model">Modell</string>
+    <string name="device_patch">Sicherheitspatch</string>
+    <string name="device_phone">Handy</string>
+    <string name="device_refresh">Bildrate</string>
+    <string name="device_resolution">Auflösung</string>
+    <string name="device_storage">Gerätespeicher</string>
+    <string name="device_uptime">Läuft seit</string>
+    <string name="display_hint">Zeigt Farbflächen, einen Verlauf und feine Linien. Achte auf tote Pixel, eingebrannte Bilder und Streifen. Tippe für das nächste Bild.</string>
+    <string name="display_next">Nächstes Bild</string>
+    <string name="distance_again">Neu messen</string>
+    <string name="distance_eye">Kamerahöhe über dem Boden</string>
+    <string name="distance_ground">Entfernung</string>
+    <string name="distance_next">Weiter: Oberkante anpeilen</string>
+    <string name="distance_short">Strecke</string>
+    <string name="distance_step1">Fußpunkt des Objekts anpeilen</string>
+    <string name="distance_step2">Höhe: Oberkante des Objekts anpeilen</string>
+    <string name="done">Fertig</string>
+    <string name="dynamic_color">Farben vom Hintergrundbild</string>
+    <string name="east_letter">O</string>
+    <string name="favorite_add">Zu Favoriten hinzufügen</string>
+    <string name="favorite_remove">Aus Favoriten entfernen</string>
+    <string name="favorites">Favoriten</string>
+    <string name="flash_busy">Das Licht ging nicht an. Vielleicht nutzt eine andere App die Kamera.</string>
+    <string name="freeze">Anhalten</string>
+    <string name="frequency">Frequenz</string>
+    <string name="from">Von</string>
+    <string name="gps_off">Der Standort ist auf diesem Handy ausgeschaltet.</string>
+    <string name="gps_settings">Standort-Einstellungen</string>
+    <string name="gps_wait">Warte auf Satelliten. Das klappt am besten im Freien und kann eine Minute dauern.</string>
+    <string name="haptics_click">Klick</string>
+    <string name="haptics_custom">Eigene Vibration</string>
+    <string name="haptics_double">Doppelklick</string>
+    <string name="haptics_effects">Eingebaute Effekte</string>
+    <string name="haptics_heavy">Starker Klick</string>
+    <string name="haptics_hint">Wenn du nichts spürst, prüfe die Vibrationseinstellungen des Handys.</string>
+    <string name="haptics_length">Dauer</string>
+    <string name="haptics_repeat">Wiederholen</string>
+    <string name="haptics_strength">Stärke</string>
+    <string name="haptics_tick">Tick</string>
+    <string name="lamp_hint">Das Licht geht aus, wenn du diese Seite verlässt.</string>
+    <string name="lamp_steady">Dauerlicht</string>
+    <string name="lamp_strobe">Blitz</string>
+    <string name="language">App-Sprache</string>
+    <string name="latitude">Breite</string>
+    <string name="level_calibrate_hint">Lege das Handy auf eine Fläche, die sicher waagerecht ist, und setze sie als Null. Liegend und hochkant haben getrennte Nullpunkte.</string>
+    <string name="level_edge">Neigung hochkant</string>
+    <string name="level_flat">Neigung liegend</string>
+    <string name="level_ok">Im Lot</string>
+    <string name="level_slope">Gefälle</string>
+    <string name="level_x">Links/rechts</string>
+    <string name="level_y">Vorn/hinten</string>
+    <string name="libraries">Bibliotheken</string>
+    <string name="libraries_text">AndroidX, Jetpack Compose, CameraX, Kotlin und ZXing, alle unter Apache-2.0.</string>
+    <string name="license">Lizenz</string>
+    <string name="light_hint">Tippe auf den leuchtenden Bildschirm, um ihn auszuschalten.</string>
+    <string name="light_off">Licht aus</string>
+    <string name="light_on">Licht an</string>
+    <string name="light_warmth">Wärme</string>
+    <string name="location_altitude">Höhe (GPS)</string>
+    <string name="location_position">Position</string>
+    <string name="location_satellites">Satelliten</string>
+    <string name="location_satellites_value">%1$d genutzt, %2$d sichtbar</string>
+    <string name="longitude">Länge</string>
+    <string name="lux_dark">Dunkel</string>
+    <string name="lux_dim">Schummrig</string>
+    <string name="lux_hint">Der Sensor sitzt oben im Display. Richte das Display zum Licht und verdecke es nicht.</string>
+    <string name="lux_office">Heller Raum, Büro</string>
+    <string name="lux_room">Wohnraumlicht</string>
+    <string name="lux_shade">Tageslicht, Schatten</string>
+    <string name="lux_sun">Direkte Sonne</string>
+    <string name="magnet_found">Metall oder Magnet in der Nähe</string>
+    <string name="magnet_hint">Setze den Nullpunkt abseits von Metall und führe die Oberkante des Handys langsam an der Wand entlang. Nur Eisen und Stahl fallen auf. Verlass dich beim Bohren nicht darauf: Kupfer, Aluminium und Kunststoffrohre bleiben unsichtbar.</string>
+    <string name="magnet_nothing">Nichts gefunden</string>
+    <string name="magnet_zero">Nullpunkt setzen</string>
+    <string name="map">Karte</string>
+    <string name="max">Max.</string>
+    <string name="metronome_beats">Schläge pro Takt</string>
+    <string name="metronome_tap">Tempo tippen</string>
+    <string name="metronome_tempo">Tempo</string>
+    <string name="microphone_busy">Eine andere App benutzt gerade das Mikrofon.</string>
+    <string name="min">Min.</string>
+    <string name="minutes">Minuten</string>
+    <string name="missing_camera">Die Kamera lässt sich nicht öffnen.</string>
+    <string name="missing_flash">Diese Kamera hat kein Licht.</string>
+    <string name="missing_gps">Dieses Gerät hat kein GPS.</string>
+    <string name="missing_nfc">Dieses Gerät hat kein NFC.</string>
+    <string name="missing_sensor">Diesem Gerät fehlt der Sensor für dieses Werkzeug.</string>
+    <string name="moon">Mond</string>
+    <string name="moon_light">%1$d %% beleuchtet</string>
+    <string name="morse_code">Morsecode</string>
+    <string name="morse_hint">Tippe Punkte und Striche. Trenne Buchstaben mit einem Leerzeichen und Wörter mit einem Schrägstrich.</string>
+    <string name="morse_light">Mit Licht senden</string>
+    <string name="morse_sound">Mit Ton senden</string>
+    <string name="morse_speed">Geschwindigkeit</string>
+    <string name="morse_to_code">Text in Morse</string>
+    <string name="morse_to_text">Morse in Text</string>
+    <string name="morse_wpm">%1$d Wörter/min</string>
+    <string name="nfc_content">Inhalt</string>
+    <string name="nfc_hint">Halte einen Tag oder eine Karte an die Rückseite des Handys. Verschlüsselte Daten, etwa auf Bankkarten, werden nicht gelesen.</string>
+    <string name="nfc_memory">Belegter Speicher</string>
+    <string name="nfc_off">NFC ist ausgeschaltet.</string>
+    <string name="nfc_settings">NFC-Einstellungen</string>
+    <string name="nfc_tag">Tag</string>
+    <string name="nfc_tech">Technik</string>
+    <string name="nfc_writable">Beschreibbar</string>
+    <string name="no">Nein</string>
+    <string name="no_app">Keine App auf diesem Handy kann das öffnen.</string>
+    <string name="no_position">Noch keine Position bekannt. Öffne einmal im Freien \"Standort\" und versuche es dann erneut.</string>
+    <string name="noise_brown">Braun</string>
+    <string name="noise_hint">Braun klingt am tiefsten, Weiß am hellsten. Der Ton stoppt, wenn du diese Seite verlässt.</string>
+    <string name="noise_pink">Rosa</string>
+    <string name="noise_white">Weiß</string>
+    <string name="note">Note</string>
+    <string name="note_empty">Noch keine Notizen.</string>
+    <string name="note_new">Neue Notiz</string>
+    <string name="note_text">Notiz</string>
+    <string name="nothing_found">Nichts gefunden</string>
+    <string name="password_clear">Verwechselbare Zeichen vermeiden (l, I, 1, O, 0)</string>
+    <string name="password_good">gut</string>
+    <string name="password_length">Länge</string>
+    <string name="password_new">Neues Passwort</string>
+    <string name="password_strength">Stärke</string>
+    <string name="password_strong">stark</string>
+    <string name="password_weak">schwach</string>
+    <string name="permission_denied">Berechtigung abgelehnt. Wenn Android nicht mehr fragt, erlaube sie in den App-Einstellungen.</string>
+    <string name="permission_grant">Erlauben</string>
+    <string name="permission_settings">App-Einstellungen</string>
+    <string name="place_hint">Speichere einen Ort, zum Beispiel deinen Parkplatz, und finde mit Entfernung und Richtung zurück.</string>
+    <string name="place_save">Diesen Ort speichern</string>
+    <string name="place_title">Zurückfinden</string>
+    <string name="play">Abspielen</string>
+    <string name="privacy">Sensorium hat keine Internet-Berechtigung. Deine Eingaben bleiben auf diesem Handy.</string>
+    <string name="protractor_camera">Kamera zeigen</string>
+    <string name="protractor_reflex">Bis 360°</string>
+    <string name="protractor_supplement">Bis 180°</string>
+    <string name="pulse_hint">Decke Kamera und Licht mit der Fingerkuppe ab. Drücke nur leicht und halte etwa zehn Sekunden still. Das Licht kann warm werden.</string>
+    <string name="pulse_measuring">Messe…</string>
+    <string name="pulse_place">Lege den Finger auf die Kamera</string>
+    <string name="pulse_result">Schläge pro Minute</string>
+    <string name="pulse_warning">Kein Medizinprodukt. Triff mit diesem Wert keine Entscheidungen über deine Gesundheit.</string>
+    <string name="qr_content">Text oder Link</string>
+    <string name="qr_image">QR-Code</string>
+    <string name="qr_password">WLAN-Passwort</string>
+    <string name="qr_ssid">Netzwerkname</string>
+    <string name="qr_text">Text oder Link</string>
+    <string name="qr_too_long">Zu lang für einen QR-Code.</string>
+    <string name="qr_wifi">WLAN</string>
+    <string name="random_coin">Münze</string>
+    <string name="random_dice">Würfel</string>
+    <string name="random_dice_count">Anzahl Würfel</string>
+    <string name="random_die">W%1$d</string>
+    <string name="random_draw">Ziehen</string>
+    <string name="random_flip">Werfen</string>
+    <string name="random_heads">Kopf</string>
+    <string name="random_list">Aus Liste ziehen</string>
+    <string name="random_list_hint">Ein Eintrag pro Zeile</string>
+    <string name="random_number">Zahl</string>
+    <string name="random_pick">Auswählen</string>
+    <string name="random_roll">Würfeln</string>
+    <string name="random_tails">Zahl</string>
+    <string name="remove_item">%1$s entfernen</string>
+    <string name="reset">Zurücksetzen</string>
+    <string name="result">Ergebnis</string>
+    <string name="resume">Weiter</string>
+    <string name="ruler_calibrate_hint">Halte eine Bankkarte hochkant an die Oberkante des farbigen Feldes. Schiebe den Regler, bis die Linie auf ihrer Unterkante liegt.</string>
+    <string name="ruler_scale">Maßstab</string>
+    <string name="save">Speichern</string>
+    <string name="save_failed">Speichern fehlgeschlagen</string>
+    <string name="saved">Gespeichert</string>
+    <string name="scan_again">Neu scannen</string>
+    <string name="scan_hint">Richte die Kamera auf einen QR-Code oder Barcode.</string>
+    <string name="scan_host">Führt zu</string>
+    <string name="scan_nothing">Kein Code in diesem Bild gefunden.</string>
+    <string name="scan_open">Link öffnen</string>
+    <string name="scan_picture">Aus Bild</string>
+    <string name="scan_suspicious">Diese Adresse sieht verdächtig aus. Prüfe, wohin sie führt.</string>
+    <string name="search">Werkzeuge suchen</string>
+    <string name="seconds">Sekunden</string>
+    <string name="send">Senden</string>
+    <string name="sensor_range">Messbereich</string>
+    <string name="sensor_rate">Höchste Rate</string>
+    <string name="sensor_resolution">Auflösung</string>
+    <string name="sensor_vendor">Hersteller</string>
+    <string name="sensors_count">%1$d Sensoren. Tippe einen an, um Live-Werte zu sehen.</string>
+    <string name="set_digits">Ziffern</string>
+    <string name="set_lower">Kleinbuchstaben</string>
+    <string name="set_symbols">Sonderzeichen</string>
+    <string name="set_upper">Großbuchstaben</string>
+    <string name="set_zero">Als Null setzen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="share">Teilen</string>
+    <string name="sight_elevation">Auf/ab</string>
+    <string name="sight_hint">Der Kreis markiert dein Ziel. Bei 0° liegt es auf Kamerahöhe.</string>
+    <string name="sight_level">Ziel liegt auf Kamerahöhe</string>
+    <string name="sight_roll">Drehung</string>
+    <string name="sound_correction">Korrektur</string>
+    <string name="sound_harmful">Auf Dauer schädlich</string>
+    <string name="sound_hint">Handymikrofone weichen um mehrere Dezibel ab. Vergleiche mit einem echten Messgerät und stelle die Korrektur ein. Nicht als Beweis oder für den Arbeitsschutz geeignet.</string>
+    <string name="sound_loud">Laut</string>
+    <string name="sound_quiet">Leise</string>
+    <string name="sound_silent">Sehr leise</string>
+    <string name="sound_talk">Gespräch</string>
+    <string name="source_code">Quellcode</string>
+    <string name="spectrum_hint">Tiefe Töne stehen links, hohe rechts.</string>
+    <string name="spectrum_peak">Lauteste Frequenz</string>
+    <string name="speed">Geschwindigkeit</string>
+    <string name="speedgun_distance">Abstand zur Fahrspur</string>
+    <string name="speedgun_hint">Stell dich neben die Straße und halte das Objekt im Fadenkreuz. Das Ergebnis ist nur so genau wie der eingegebene Abstand. Eine Schätzung, kein Beweis.</string>
+    <string name="sprint_done">Zeit von 0 auf 100 km/h</string>
+    <string name="sprint_hint">Startet von selbst beim Losfahren. Nur auf abgesperrter Strecke und mit befestigtem Handy.</string>
+    <string name="sprint_ready">Zum Start anhalten</string>
+    <string name="sprint_running">Läuft…</string>
+    <string name="sprint_title">0 auf 100 km/h</string>
+    <string name="start">Start</string>
+    <string name="steps_distance">Strecke</string>
+    <string name="steps_hint">Der Schrittsensor zählt auch bei geschlossener App weiter. Ein Neustart des Handys setzt ihn auf null.</string>
+    <string name="steps_since">Zählt seit (h:min)</string>
+    <string name="steps_stride">Schrittlänge</string>
+    <string name="steps_unit">Schritte</string>
+    <string name="steps_wait">Geh ein paar Schritte. Der Sensor meldet sich mit kurzer Verzögerung.</string>
+    <string name="still_picture">Angehaltenes Bild</string>
+    <string name="stop">Stopp</string>
+    <string name="stopwatch_lap">Runde</string>
+    <string name="strobe_warning">Blitzlicht kann bei Menschen mit fotosensibler Epilepsie Anfälle auslösen.</string>
+    <string name="sum_barometer">Luftdruck, Höhe, Stockwerke</string>
+    <string name="sum_battery">Temperatur, Strom, Zustand</string>
+    <string name="sum_bmi">Body-Mass-Index für Erwachsene</string>
+    <string name="sum_calculator">Mit Klammern und Funktionen</string>
+    <string name="sum_color">Name und Code einer Farbe</string>
+    <string name="sum_compass">Magnetisch oder geografisch</string>
+    <string name="sum_converter">Länge, Gewicht, Daten und mehr</string>
+    <string name="sum_counter">Beliebiges per Tippen zählen</string>
+    <string name="sum_device">Chip, Speicher, Display, Kameras</string>
+    <string name="sum_display">Pixelfehler und Einbrennen finden</string>
+    <string name="sum_distance">Mit der Kamera schätzen</string>
+    <string name="sum_flashlight">Dimmbar, Blitz, SOS</string>
+    <string name="sum_haptics">Effekte und Stärke testen</string>
+    <string name="sum_level">Liegend oder hochkant</string>
+    <string name="sum_location">Koordinaten, Satelliten, Rückweg</string>
+    <string name="sum_lux">Helligkeit in Lux</string>
+    <string name="sum_magnet">Magnetfeld in Mikrotesla</string>
+    <string name="sum_magnifier">Zoom, Licht, Standbild</string>
+    <string name="sum_metronome">30 bis 240 BPM, Tempo tippen</string>
+    <string name="sum_mirror">Frontkamera mit Zoom</string>
+    <string name="sum_morse">Mit Licht oder Ton senden</string>
+    <string name="sum_nfc">Zeigt, was auf einem Tag steht</string>
+    <string name="sum_noise">Weiß, rosa oder braun</string>
+    <string name="sum_notes">Kurze Texte, lokal gespeichert</string>
+    <string name="sum_password">Zufällig und nie gespeichert</string>
+    <string name="sum_protractor">Auf Display oder Kamerabild</string>
+    <string name="sum_pulse">Mit dem Finger auf der Kamera</string>
+    <string name="sum_qr">Für Text, Links und WLAN</string>
+    <string name="sum_random">Zahlen, Würfel, Münze, Los</string>
+    <string name="sum_ruler">Millimeter oder Zoll</string>
+    <string name="sum_scanner">QR-Codes und Barcodes</string>
+    <string name="sum_screenlight">Weiches Licht, warm bis kalt</string>
+    <string name="sum_sensors">Live-Werte jedes Sensors</string>
+    <string name="sum_sight">Horizont im Kamerabild</string>
+    <string name="sum_sound">Dezibel, dB(A)</string>
+    <string name="sum_spectrum">Frequenzen der Umgebung</string>
+    <string name="sum_speedgun">Tempo im Vorbeifahren schätzen</string>
+    <string name="sum_speedometer">GPS-Tempo, Strecke, 0 auf 100</string>
+    <string name="sum_steps">Nutzt den Sensor im Handy</string>
+    <string name="sum_stopwatch">Mit Rundenzeiten</string>
+    <string name="sum_sun">Aufgang, Untergang, Mondphase</string>
+    <string name="sum_timer">Startet in deiner Uhr-App</string>
+    <string name="sum_tone">20 bis 20.000 Hz</string>
+    <string name="sum_touch">Tote Stellen finden</string>
+    <string name="sum_tuner">Für Gitarre, Geige und andere</string>
+    <string name="sum_vibration">Stärke, Frequenz, Drehzahl</string>
+    <string name="sum_worldclock">Uhrzeit in anderen Städten</string>
+    <string name="sun">Sonne</string>
+    <string name="sun_always">Die Sonne geht an diesem Tag nicht unter.</string>
+    <string name="sun_golden">Goldene Stunde bis / ab</string>
+    <string name="sun_length">Tageslänge</string>
+    <string name="sun_locate">Meinen Standort nutzen</string>
+    <string name="sun_never">Die Sonne geht an diesem Tag nicht auf.</string>
+    <string name="sun_noon">Höchststand</string>
+    <string name="sun_place">Ort</string>
+    <string name="sun_place_hint">Gib Koordinaten ein oder nutze deinen Standort, um die Zeiten zu sehen.</string>
+    <string name="sun_rise">Aufgang</string>
+    <string name="sun_set">Untergang</string>
+    <string name="sun_twilight">Dämmerung ab / bis</string>
+    <string name="text">Text</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_system">System</string>
+    <string name="timer_custom">Eigene Zeit</string>
+    <string name="timer_hint">Der Timer öffnet sich in deiner Uhr-App und klingelt deshalb auch, wenn Sensorium geschlossen ist.</string>
+    <string name="timer_label">Name (optional)</string>
+    <string name="timer_quick">Schnellstart</string>
+    <string name="to">Bis</string>
+    <string name="tone_hint">Viele Erwachsene hören Töne über 15.000 Hz nicht mehr. Auch der Lautsprecher wird dort schwächer.</string>
+    <string name="tone_presets">Vorgaben</string>
+    <string name="tool_barometer">Barometer</string>
+    <string name="tool_battery">Akku</string>
+    <string name="tool_bmi">BMI</string>
+    <string name="tool_calculator">Rechner</string>
+    <string name="tool_color">Farberkennung</string>
+    <string name="tool_compass">Kompass</string>
+    <string name="tool_converter">Umrechner</string>
+    <string name="tool_counter">Zähler</string>
+    <string name="tool_device">Geräteinfo</string>
+    <string name="tool_display">Displaytest</string>
+    <string name="tool_distance">Entfernung und Höhe</string>
+    <string name="tool_flashlight">Taschenlampe</string>
+    <string name="tool_haptics">Vibrationsmotor</string>
+    <string name="tool_level">Wasserwaage</string>
+    <string name="tool_location">Standort</string>
+    <string name="tool_lux">Lichtmesser</string>
+    <string name="tool_magnet">Metalldetektor</string>
+    <string name="tool_magnifier">Lupe</string>
+    <string name="tool_metronome">Metronom</string>
+    <string name="tool_mirror">Spiegel</string>
+    <string name="tool_morse">Morsen</string>
+    <string name="tool_nfc">NFC-Leser</string>
+    <string name="tool_noise">Rauschen</string>
+    <string name="tool_notes">Notizen</string>
+    <string name="tool_password">Passwortgenerator</string>
+    <string name="tool_protractor">Winkelmesser</string>
+    <string name="tool_pulse">Puls</string>
+    <string name="tool_qr">QR-Code erstellen</string>
+    <string name="tool_random">Zufall</string>
+    <string name="tool_ruler">Lineal</string>
+    <string name="tool_scanner">Code-Scanner</string>
+    <string name="tool_screenlight">Bildschirmlicht</string>
+    <string name="tool_sensors">Alle Sensoren</string>
+    <string name="tool_sight">Peil-Wasserwaage</string>
+    <string name="tool_sound">Lautstärke</string>
+    <string name="tool_spectrum">Spektrum</string>
+    <string name="tool_speedgun">Tempomesser</string>
+    <string name="tool_speedometer">Tacho</string>
+    <string name="tool_steps">Schrittzähler</string>
+    <string name="tool_stopwatch">Stoppuhr</string>
+    <string name="tool_sun">Sonne und Mond</string>
+    <string name="tool_timer">Timer</string>
+    <string name="tool_tone">Tongenerator</string>
+    <string name="tool_touch">Touch-Test</string>
+    <string name="tool_tuner">Stimmgerät</string>
+    <string name="tool_vibration">Schwingungsmesser</string>
+    <string name="tool_worldclock">Weltuhr</string>
+    <string name="touch_done">Alle Felder funktionieren. Gehe zurück zum Beenden.</string>
+    <string name="touch_exit">Gehe zurück zum Beenden</string>
+    <string name="touch_hint">Wische über das ganze Display, bis jedes Feld grün ist. Die Zahl zeigt, wie viele Finger erkannt werden.</string>
+    <string name="touch_max">Meiste Finger gleichzeitig</string>
+    <string name="tuner_cents">Cent</string>
+    <string name="tuner_high">Zu hoch</string>
+    <string name="tuner_low">Zu tief</string>
+    <string name="tuner_ok">Gestimmt</string>
+    <string name="tuner_play">Spiele einen Ton</string>
+    <string name="tuner_reference">Kammerton A4</string>
+    <string name="tuner_strings">Gitarre: E2 A2 D3 G3 H3 E4. Bass: E1 A1 D2 G2. Geige: G3 D4 A4 E5. Ukulele: G4 C4 E4 A4.</string>
+    <string name="tuner_target">Ziel</string>
+    <string name="turn_off">Ausschalten</string>
+    <string name="turn_on">Einschalten</string>
+    <string name="unknown">Unbekannt</string>
+    <string name="value">Wert</string>
+    <string name="version">Version</string>
+    <string name="vibration_caption">Stärke der Erschütterung</string>
+    <string name="vibration_g">Spitze</string>
+    <string name="vibration_hint">Lege das Handy auf eine Maschine oder Waschmaschine. Gemessen werden Schwingungen bis etwa 100 Hz.</string>
+    <string name="vibration_rpm">U/min</string>
+    <string name="volume">Lautstärke</string>
+    <string name="volume_warning">Beginne mit kleiner Lautstärke, vor allem mit Kopfhörern.</string>
+    <string name="waiting">Warte auf einen Wert…</string>
+    <string name="wave_saw">Sägezahn</string>
+    <string name="wave_sine">Sinus</string>
+    <string name="wave_square">Rechteck</string>
+    <string name="wave_triangle">Dreieck</string>
+    <string name="why_camera_pulse">Der Puls wird an der Farbe deiner Fingerkuppe abgelesen. Es wird kein Bild gespeichert.</string>
+    <string name="why_camera_scan">Der Scanner braucht die Kamera, um Codes zu lesen. Es wird kein Bild gespeichert.</string>
+    <string name="why_camera_view">Dieses Werkzeug zeigt das Kamerabild. Es wird kein Bild gespeichert.</string>
+    <string name="why_location">Dieses Werkzeug braucht deinen genauen Standort. Er bleibt auf diesem Handy.</string>
+    <string name="why_location_north">Der Unterschied zwischen magnetischem und geografischem Norden hängt vom Ort ab.</string>
+    <string name="why_microphone">Dieses Werkzeug hört über das Mikrofon mit. Es wird kein Ton gespeichert.</string>
+    <string name="why_steps">Android schützt den Schrittsensor mit der Berechtigung für körperliche Aktivität.</string>
+    <string name="yes">Ja</string>
+    <string name="zoom">Zoom</string>
+    <string-array name="color_names">
+        <item>Schwarz</item>
+        <item>Weiß</item>
+        <item>Grau</item>
+        <item>Rot</item>
+        <item>Orange</item>
+        <item>Gelb</item>
+        <item>Grün</item>
+        <item>Türkis</item>
+        <item>Blau</item>
+        <item>Violett</item>
+        <item>Rosa</item>
+        <item>Braun</item>
+        <item>Beige</item>
+    </string-array>
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NNO</item>
+        <item>NO</item>
+        <item>ONO</item>
+        <item>O</item>
+        <item>OSO</item>
+        <item>SO</item>
+        <item>SSO</item>
+        <item>S</item>
+        <item>SSW</item>
+        <item>SW</item>
+        <item>WSW</item>
+        <item>W</item>
+        <item>WNW</item>
+        <item>NW</item>
+        <item>NNW</item>
+    </string-array>
+    <string-array name="moon_phases">
+        <item>Neumond</item>
+        <item>Zunehmende Sichel</item>
+        <item>Erstes Viertel</item>
+        <item>Zunehmender Mond</item>
+        <item>Vollmond</item>
+        <item>Abnehmender Mond</item>
+        <item>Letztes Viertel</item>
+        <item>Abnehmende Sichel</item>
+    </string-array>
+    <string-array name="notes">
+        <item>C</item>
+        <item>Cis</item>
+        <item>D</item>
+        <item>Dis</item>
+        <item>E</item>
+        <item>F</item>
+        <item>Fis</item>
+        <item>G</item>
+        <item>Gis</item>
+        <item>A</item>
+        <item>B</item>
+        <item>H</item>
+    </string-array>
+    <string-array name="quantities">
+        <item>Länge</item>
+        <item>Fläche</item>
+        <item>Volumen</item>
+        <item>Masse</item>
+        <item>Temperatur</item>
+        <item>Tempo</item>
+        <item>Druck</item>
+        <item>Energie</item>
+        <item>Leistung</item>
+        <item>Kraft</item>
+        <item>Zeit</item>
+        <item>Winkel</item>
+        <item>Daten</item>
+        <item>Verbrauch</item>
+    </string-array>
+</resources>
