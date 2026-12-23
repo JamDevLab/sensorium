@@ -75,7 +75,8 @@ android {
                 test.maxHeapSize = "1g"
                 test.maxParallelForks = 1
                 // Design-preview screenshots are slow; run them with -Pscreenshots.
-                if (!project.hasProperty("screenshots")) test.exclude("**/screenshots/**")
+                // A new JVM per class, because Robolectric keeps the fake sensors of the previous one.
+                if (project.hasProperty("screenshots")) test.setForkEvery(1) else test.exclude("**/screenshots/**")
             }
         }
     }

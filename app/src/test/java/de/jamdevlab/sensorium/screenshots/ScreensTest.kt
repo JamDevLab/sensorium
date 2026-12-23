@@ -44,13 +44,23 @@ import org.robolectric.shadows.SensorEventBuilder
 import org.robolectric.shadows.ShadowSensor
 import org.robolectric.util.ReflectionHelpers
 
-private const val OUT = "build/screenshots"
+/** Shown in the README, so they are captured in phone size. */
+private val DOC_KEYS = setOf("level", "compass", "sun")
 
 /** Every screen as PNG, with made-up sensor values. Run with -Pscreenshots. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "de-w384dp-h832dp-mdpi")
-class ScreensTest {
+@Config(sdk = [35], qualifiers = "de-w384dp-h832dp-xhdpi")
+class ScreensTest : Screens("de")
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "en-w384dp-h832dp-xhdpi")
+class ScreensEnglishTest : Screens("en")
+
+abstract class Screens(language: String) {
+    private val out = "build/screenshots/$language"
+
     @get:Rule
     val rule = createComposeRule()
     private val app = ApplicationProvider.getApplicationContext<Application>()
@@ -79,7 +89,7 @@ class ScreensTest {
 
     /** One test for all tools: Robolectric keeps sensors between tests, a second one would get no values. */
     @Test
-    @Config(qualifiers = "de-w384dp-h1100dp-mdpi")
+    @Config(qualifiers = "+h1100dp")
     fun tools() {
         values.keys.forEach { type ->
             val sensor = ShadowSensor.newInstance(type)
@@ -89,7 +99,7 @@ class ScreensTest {
         var current by mutableStateOf(TOOLS.first())
         rule.setContent {
             SensoriumTheme(if (current.fullWidth) ThemeMode.DARK else ThemeMode.LIGHT) {
-                Surface(Modifier.width(384.dp).height(if (current.fullWidth) 832.dp else 1100.dp).testTag("page"), color = MaterialTheme.colorScheme.background) {
+                Surface(Modifier.width(384.dp).height(if (current.fullWidth || current.key in DOC_KEYS) 832.dp else 1100.dp).testTag("page"), color = MaterialTheme.colorScheme.background) {
                     CompositionLocalProvider(LocalInspectionMode provides true) { key(current.key) { ToolHost(current, false, {}) {} } }
                 }
             }
@@ -97,20 +107,26 @@ class ScreensTest {
         for (tool in TOOLS) {
             current = tool
             rule.waitForIdle(); feed(); rule.waitForIdle()
-            rule.onNodeWithTag("page").captureRoboImage("$OUT/${tool.key}.png")
+            rule.onNodeWithTag("page").captureRoboImage("$out/${tool.key}.png")
         }
     }
 
     @Test
-    @Config(qualifiers = "de-w384dp-h1900dp-mdpi")
+    @Config(qualifiers = "+h1900dp")
+    fun homeLong() {
+        rule.setContent { App() }
+        rule.onRoot().captureRoboImage("$out/home-long.png")
+    }
+
+    @Test
     fun home() {
         rule.setContent { App() }
-        rule.onRoot().captureRoboImage("$OUT/home.png")
+        rule.onRoot().captureRoboImage("$out/home.png")
     }
 
     @Test
     fun settings() {
         rule.setContent { SensoriumTheme(ThemeMode.DARK) { SettingsScreen(ThemeMode.DARK, {}, false, {}) {} } }
-        rule.onRoot().captureRoboImage("$OUT/settings.png")
+        rule.onRoot().captureRoboImage("$out/settings.png")
     }
 }

@@ -1,0 +1,11 @@
+Sensorium puts 47 small tools into one app and uses the sensors, camera, microphone and NFC chip your phone already has. It needs Android 10 or newer. The app has no internet permission, so it cannot go online.
+
+Measure: Level, ruler, protractor, distance and height, sighting level, speedometer, speed gun
+Sensors: Compass, location, barometer, light meter, metal detector, vibration meter, step counter, pulse
+Sound: Sound level, spectrum, tuner, tone generator, noise, metronome
+Light and camera: Flashlight, screen light, Morse code, magnifier, mirror, color picker, code scanner, QR code creator
+Time and sky: Stopwatch, timer, world clock, sun and moon
+Everyday: Calculator, converter, random, password generator, counter, notes, BMI
+Device: Battery, all sensors, device info, NFC reader, display test, touch test, vibration motor
+
+Sensorium comes without warranty. Do not rely on it where a wrong reading could hurt someone or cause damage. Pulse and BMI do not replace medical advice.
