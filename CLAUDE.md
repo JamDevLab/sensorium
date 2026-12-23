@@ -1,0 +1,41 @@
+# Sensorium
+
+Offline toolbox for Android phones: 47 tools that use the built-in sensors, camera, microphone and NFC.
+
+## Commands
+
+```bash
+./gradlew --offline testDebugUnitTest       # run before reporting anything as done
+./gradlew --offline lintDebug assembleRelease
+tools/make-screenshots.sh                   # every screen, EN and DE, to app/build/screenshots/ and fastlane/
+node tools/make-social.mjs                  # regenerate docs/social-preview.png
+```
+
+## Structure
+
+Package root: `app/src/main/java/de/jamdevlab/sensorium/`
+
+- `core/`: pure logic (signal processing, orientation, sun and moon, units, calculator), no Android imports, tested in `app/src/test/`.
+- `device/`: sensors, audio, location and torch as flows or small classes.
+- `ui/Tools.kt`: the list of all tools. A new tool is one entry there, one screen in `ui/tools/`, one icon in `ui/Icons.kt` and strings in both languages.
+- `ui/theme/`: the only place for design values, generated from seed `#2B5EA7`.
+
+## Must not break
+
+- Package ID `de.jamdevlab.sensorium`: changing it makes updates impossible.
+- `Tool.key` and the SharedPreferences keys: stored on devices (favorites, notes, counters).
+- No `INTERNET` permission: the README and the app promise it.
+
+## Domain rules
+
+- Sensors, microphone, sound output, camera and light run only while their screen is visible.
+- A tool whose sensor is missing says so; it never shows an invented value.
+- Measurements that are estimates say so on the screen.
+
+## Decisions
+
+- Apache-2.0: standard for an app without a network service.
+- Light and dark follow the system because many tools are used outdoors, where a dark screen is hard to read. Material You is optional.
+- The timer uses the clock app instead of its own alarm service, so it rings reliably without extra permissions.
+- State is stored in SharedPreferences. Notes are short, a database is not needed.
+- minSdk 29: avoids storage permissions and older sensor permission rules.
