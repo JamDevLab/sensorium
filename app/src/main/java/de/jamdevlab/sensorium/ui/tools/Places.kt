@@ -58,9 +58,9 @@ import kotlin.math.roundToInt
 import org.json.JSONArray
 import org.json.JSONObject
 
-private class Place(val name: String, val lat: Double, val lon: Double)
+class Place(val name: String, val lat: Double, val lon: Double)
 
-private fun readPlaces(s: String): List<Place> = JSONArray(s).let { a -> List(a.length()) { a.getJSONObject(it).run { Place(getString("name"), getDouble("lat"), getDouble("lon")) } } }
+fun readPlaces(s: String): List<Place> = JSONArray(s).let { a -> List(a.length()) { a.getJSONObject(it).run { Place(getString("name"), getDouble("lat"), getDouble("lon")) } } }
 private fun writePlaces(list: List<Place>) = JSONArray(list.map { JSONObject().put("name", it.name).put("lat", it.lat).put("lon", it.lon) }).toString()
 
 fun coordinates(lat: Double, lon: Double): String = String.format(Locale.ROOT, "%.6f, %.6f", lat, lon)

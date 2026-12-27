@@ -39,9 +39,9 @@ import de.jamdevlab.sensorium.ui.shareText
 import org.json.JSONArray
 import org.json.JSONObject
 
-private class Counter(val name: String, val value: Int)
+class Counter(val name: String, val value: Int)
 
-private fun readCounters(s: String): List<Counter> = JSONArray(s).let { a -> List(a.length()) { a.getJSONObject(it).run { Counter(getString("name"), getInt("value")) } } }
+fun readCounters(s: String): List<Counter> = JSONArray(s).let { a -> List(a.length()) { a.getJSONObject(it).run { Counter(getString("name"), getInt("value")) } } }
 private fun writeCounters(list: List<Counter>) = JSONArray(list.map { JSONObject().put("name", it.name).put("value", it.value) }).toString()
 
 @Composable
@@ -77,7 +77,7 @@ fun ConfirmDelete(close: () -> Unit, delete: () -> Unit) = AlertDialog(
     title = { Text(stringResource(R.string.delete_question)) },
 )
 
-private fun readNotes(s: String): List<String> = JSONArray(s).let { a -> List(a.length()) { a.getString(it) } }
+fun readNotes(s: String): List<String> = JSONArray(s).let { a -> List(a.length()) { a.getString(it) } }
 
 @Composable
 fun NotesTool() {

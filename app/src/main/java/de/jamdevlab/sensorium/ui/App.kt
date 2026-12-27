@@ -236,6 +236,7 @@ fun SettingsScreen(mode: ThemeMode, onMode: (ThemeMode) -> Unit, dynamic: Boolea
             if (Build.VERSION.SDK_INT >= 33) TextButton({ context.startOther(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null))) }) { Text(stringResource(R.string.language)) }
         }
         QuickAccess()
+        BackupSection()
         Section(R.string.about) {
             KeyValue(stringResource(R.string.version), BuildConfig.VERSION_NAME)
             KeyValue(stringResource(R.string.license), "Apache-2.0")

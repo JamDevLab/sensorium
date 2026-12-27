@@ -3,6 +3,7 @@ package de.jamdevlab.sensorium.ui
 import android.app.Application
 import android.content.Intent
 import android.location.Location
+import android.os.Build
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,8 +30,10 @@ import de.jamdevlab.sensorium.core.Sample
 import de.jamdevlab.sensorium.core.csvHeader
 import de.jamdevlab.sensorium.core.csvLine
 import de.jamdevlab.sensorium.core.parseCsvLine
+import de.jamdevlab.sensorium.ui.tools.ChecklistTool
 import de.jamdevlab.sensorium.ui.tools.Places
 import de.jamdevlab.sensorium.ui.tools.codeBitmap
+import de.jamdevlab.sensorium.ui.tools.readChecklists
 import org.junit.Assert.assertEquals
 import java.io.File
 import java.time.ZoneOffset
@@ -141,5 +144,37 @@ class AppTest {
         rule.onAllNodesWithText("Delete")[1].performClick()
         rule.onAllNodesWithText("Car").assertCountEquals(0)
         rule.onNodeWithText("52.500000, 13.400000").assertIsDisplayed()
+    }
+
+    @Test
+    fun checklistKeepsItsEntries() {
+        val prefs = ApplicationProvider.getApplicationContext<Application>().prefs()
+        rule.setContent { Column { ChecklistTool() } }
+        rule.onNodeWithText("New list").performClick()
+        rule.onNodeWithText("Name of the list").performTextInput("Trip")
+        for (item in listOf("Tent", "Rope")) { rule.onNodeWithText("New entry").performTextInput(item); rule.onNodeWithText("Add").performClick() }
+        rule.onNodeWithText("Tent").performClick()
+        assertEquals(listOf(true, false), readChecklists(prefs.getString("checklists", "")!!).single().items.map { it.done })
+        rule.onNodeWithText("Done").performClick()
+        rule.onNodeWithText("1 / 2").assertIsDisplayed()
+        rule.onNodeWithText("Trip").performClick()
+        rule.onNodeWithText("Clear ticks").performClick()
+        assertTrue(readChecklists(prefs.getString("checklists", "")!!).single().items.none { it.done })
+    }
+
+    @Test
+    fun backupBringsEverythingBack() {
+        val prefs = ApplicationProvider.getApplicationContext<Application>().prefs()
+        val notes = """["a \"quoted\" note\nÄ"]"""
+        prefs.edit().putString("notes", notes).putInt("reaction_best", 210).putFloat("ruler_scale", 1.037f).putBoolean("speed_mph", true).putLong("steps_zero", 99).commit()
+        val text = backupText(prefs)
+        prefs.edit().clear().putString("notes", "[]").putLong("steps_zero", 5).commit()
+        restore(prefs, readBackup(text, prefs.all)!!)
+        assertEquals(mapOf("notes" to notes, "reaction_best" to 210, "ruler_scale" to 1.037f, "speed_mph" to true, "steps_zero" to 5L), prefs.all)
+        // The ruler scale of one phone is wrong on another.
+        val other = readBackup(text.replace("\"phone\": \"${Build.MODEL}\"", "\"phone\": \"Other\""), prefs.all)!!
+        assertEquals(setOf("notes", "reaction_best", "speed_mph"), other.keys)
+        val broken = listOf("", "[]", "{}", text.dropLast(20), text.replace("sensorium", "else"), text.replace("\"Int\"", "\"String\""), backupText(prefs.also { it.edit().putString("places", "[{}]").commit() }))
+        for (b in broken) assertNull(b, readBackup(b, mapOf("reaction_best" to 1)))
     }
 }
