@@ -27,6 +27,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -93,6 +95,7 @@ abstract class Screens(language: String) {
         app.prefs().edit().putLong("steps_zero", 1000).putLong("steps_since", System.currentTimeMillis() - 9_000_000).putString("bmi_height", "180").putString("bmi_weight", "75")
             .putString("sun_lat", "52,52").putString("sun_lon", "13,4").putString("notes", """["Schrauben M4 x 20\nHolzleim","Zählerstand 4711"]""")
             .putString("places", """[{"name":"Auto","lat":52.5191,"lon":13.4042},{"name":"Fundstelle","lat":52.4731,"lon":13.4039}]""")
+            .putString("checklists", """[{"name":"Camping","items":[{"text":"Zelt","done":true},{"text":"Schlafsack","done":false},{"text":"Kocher","done":false}]}]""")
             .putString("area_points", "52.52 13.4;52.5204 13.4;52.52045 13.4007;52.52 13.4008").commit()
         File(app.filesDir, "recordings").mkdirs()
         File(app.filesDir, "recordings/barometer.csv").writeText((0 until 120).joinToString("\n", csvHeader("hPa") + "\n") { i ->
@@ -142,6 +145,22 @@ abstract class Screens(language: String) {
                 rule.onNodeWithText(app.getString(R.string.nfc_contact)).performClick()
                 rule.onNodeWithTag("page").captureRoboImage("$out/nfc-write.png")
             }
+            if (tool.key == "checklist") {
+                rule.onNodeWithText("Camping").performClick()
+                rule.onNodeWithTag("page").captureRoboImage("$out/checklist-open.png")
+            }
+            if (tool.key == "material") for (job in listOf(R.string.mat_tiles, R.string.mat_floor, R.string.mat_concrete)) {
+                rule.onNodeWithText(app.getString(job)).performClick()
+                rule.onNodeWithTag("page").captureRoboImage("$out/material-${app.resources.getResourceEntryName(job)}.png")
+            }
+            if (tool.key == "network") {
+                rule.onNodeWithText("192.168.1.10/24").performTextReplacement("2001:db8:0:1::5/48")
+                rule.onNodeWithTag("page").captureRoboImage("$out/network-v6.png")
+            }
+            if (tool.key == "reference") {
+                rule.onNodeWithText(app.getString(R.string.ref_search)).performTextInput("A4")
+                rule.onNodeWithTag("page").captureRoboImage("$out/reference-search.png")
+            }
             if (tool.key == "location") {
                 rule.onNodeWithText("Auto").performScrollTo().performClick()
                 rule.waitForIdle(); feed(); rule.waitForIdle()
@@ -164,6 +183,7 @@ abstract class Screens(language: String) {
     }
 
     @Test
+    @Config(qualifiers = "+h1300dp")
     fun settings() {
         rule.setContent { SensoriumTheme(ThemeMode.DARK) { SettingsScreen(ThemeMode.DARK, {}, false, {}) {} } }
         rule.onRoot().captureRoboImage("$out/settings.png")

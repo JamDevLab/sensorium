@@ -23,12 +23,23 @@
     <string name="axis_y">Y</string>
     <string name="axis_z">Z</string>
     <string name="back">Zurück</string>
+    <string name="backup">Daten sichern</string>
+    <string name="backup_hint">Speichert Notizen, Checklisten, Orte, Zähler, Favoriten und Einstellungen in eine Datei. Die Datei ist nicht verschlüsselt. Aufzeichnungen sind nicht dabei, sichere sie im jeweiligen Werkzeug.</string>
+    <string name="backup_invalid">Diese Datei ist keine Sicherung von Sensorium.</string>
+    <string name="backup_question">Diese Sicherung wiederherstellen?</string>
+    <string name="backup_replace">Deine jetzigen Notizen, Listen, Orte und Einstellungen werden durch die aus der Datei ersetzt.</string>
+    <string name="backup_restore">Wiederherstellen</string>
+    <string name="backup_save">Sichern</string>
     <string name="baro_altitude">Höhe</string>
     <string name="baro_hint">Die Höhe wird aus dem Luftdruck berechnet und verschiebt sich deshalb mit dem Wetter. Gib deine bekannte Höhe ein, um sie zu korrigieren.</string>
     <string name="baro_known">Bekannte Höhe</string>
     <string name="baro_relative">Unterschied</string>
     <string name="baro_sea_level">Druck auf Meereshöhe</string>
     <string name="baro_set_relative">Unterschied ab hier messen</string>
+    <string name="base_bin">Binär</string>
+    <string name="base_dec">Dezimal</string>
+    <string name="base_hex">Hexadezimal</string>
+    <string name="base_oct">Oktal</string>
     <string name="battery_ac">Netzteil</string>
     <string name="battery_capacity">Geschätzte Kapazität</string>
     <string name="battery_charging">Lädt</string>
@@ -50,6 +61,11 @@
     <string name="battery_usb">USB</string>
     <string name="battery_voltage">Spannung</string>
     <string name="battery_wireless">Kabellos</string>
+    <string name="bits_hint">Negative Zahlen stehen im Zweierkomplement.</string>
+    <string name="bits_signed">Mit Vorzeichen</string>
+    <string name="bits_title">Mit fester Bitzahl</string>
+    <string name="bits_too_small">Die Zahl passt nicht in so viele Bits.</string>
+    <string name="bits_unsigned">Ohne Vorzeichen</string>
     <string name="bmi_height">Größe</string>
     <string name="bmi_hint">WHO-Einteilung für Erwachsene. Der BMI unterscheidet nicht zwischen Muskeln und Fett und ersetzt keinen ärztlichen Rat.</string>
     <string name="bmi_normal">Normalgewicht</string>
@@ -82,6 +98,14 @@
     <string name="cat_sound">Ton</string>
     <string name="cat_time">Zeit und Himmel</string>
     <string name="cat_workshop">Werkstatt</string>
+    <string name="check_add">Dazu</string>
+    <string name="check_edit_done">Bearbeiten beenden</string>
+    <string name="check_empty">Noch keine Listen. Du kannst Einträge abhaken und die Liste fürs nächste Mal zurücksetzen.</string>
+    <string name="check_item">Neuer Eintrag</string>
+    <string name="check_name">Name der Liste</string>
+    <string name="check_new">Neue Liste</string>
+    <string name="check_reset">Haken entfernen</string>
+    <string name="check_unnamed">Liste</string>
     <string name="clear">Leeren</string>
     <string name="clock_add">Stadt hinzufügen</string>
     <string name="clock_search">Stadt oder Region (englischer Name)</string>
@@ -146,6 +170,22 @@
     <string name="divider_r1">R1 (oben)</string>
     <string name="divider_r2">R2 (gegen Masse)</string>
     <string name="done">Fertig</string>
+    <string name="drill_depth">Tiefe</string>
+    <string name="drill_hard">Hartholz</string>
+    <string name="drill_hint">Übliche Werte für Standarddübel aus Nylon in festen Wänden. Die Angaben auf der Packung gehen vor. Lochsteine und Gipskarton brauchen eigene Dübel.</string>
+    <string name="drill_length">Schraubenlänge</string>
+    <string name="drill_part">Dicke von Bauteil und Putz</string>
+    <string name="drill_plug">Dübel, Bohrer</string>
+    <string name="drill_plug_length">Länge</string>
+    <string name="drill_plugs">Dübel (mm)</string>
+    <string name="drill_result">Schraube %1$s mm, mindestens %2$d mm tief bohren</string>
+    <string name="drill_screw">Schraube</string>
+    <string name="drill_soft">Weichholz</string>
+    <string name="drill_through">Loch</string>
+    <string name="drill_wall">Dübel in der Wand</string>
+    <string name="drill_warning">Prüfe vor dem Bohren mit einem richtigen Ortungsgerät, ob dort Leitungen oder Rohre liegen.</string>
+    <string name="drill_wood">Holzschrauben (mm)</string>
+    <string name="drill_wood_hint">Richtwerte zum Vorbohren. Das Loch gilt für das Teil, das angeschraubt wird.</string>
     <string name="dynamic_color">Farben vom Hintergrundbild</string>
     <string name="east_letter">O</string>
     <string name="edit">Bearbeiten</string>
@@ -235,6 +275,38 @@
     <string name="magnet_nothing">Nichts gefunden</string>
     <string name="magnet_zero">Nullpunkt setzen</string>
     <string name="map">Karte</string>
+    <string name="mat_area_result">für %s m² Wand und Decke</string>
+    <string name="mat_bag">Frischbeton pro Sack</string>
+    <string name="mat_ceiling">Decke mitstreichen</string>
+    <string name="mat_coats">Anstriche</string>
+    <string name="mat_concrete">Beton</string>
+    <string name="mat_concrete_hint">Wie viel Frischbeton ein Sack ergibt, steht darauf. 40 kg ergeben etwa 20 l.</string>
+    <string name="mat_concrete_result">%1$s m³, Säcke: %2$s</string>
+    <string name="mat_count">Anzahl</string>
+    <string name="mat_depth">Tiefe</string>
+    <string name="mat_diameter">Durchmesser</string>
+    <string name="mat_floor">Bodenbelag</string>
+    <string name="mat_floor_result">für %1$s m², mit Verschnitt %2$s m²</string>
+    <string name="mat_height">Höhe</string>
+    <string name="mat_joint">Fuge</string>
+    <string name="mat_length">Länge</string>
+    <string name="mat_openings">Türen, Fenster</string>
+    <string name="mat_pack">Inhalt eines Pakets</string>
+    <string name="mat_packs">Pakete</string>
+    <string name="mat_paint">Farbe</string>
+    <string name="mat_paint_hint">Die Reichweite steht auf dem Eimer. Raue oder saugende Wände brauchen mehr.</string>
+    <string name="mat_pieces">Stück</string>
+    <string name="mat_round">Rundes Loch</string>
+    <string name="mat_slab">Platte</string>
+    <string name="mat_thickness">Dicke</string>
+    <string name="mat_tile_a">Fliesenlänge</string>
+    <string name="mat_tile_b">Fliesenbreite</string>
+    <string name="mat_tiles">Fliesen</string>
+    <string name="mat_tiles_result">für %1$s m², zusammen %2$s m² Fliesen</string>
+    <string name="mat_waste">Verschnitt</string>
+    <string name="mat_waste_hint">Für einfache Räume reichen 5 Prozent, für Diagonalverlegung und viele Ecken 10 bis 15 Prozent.</string>
+    <string name="mat_width">Breite</string>
+    <string name="mat_yield">Reichweite pro Liter</string>
     <string name="max">Max.</string>
     <string name="metronome_beats">Schläge pro Takt</string>
     <string name="metronome_tap">Tempo tippen</string>
@@ -264,6 +336,41 @@
     <string name="morseread_sound">Ton</string>
     <string name="morseread_sound_hint">Halte das Handy nah an die Quelle. Am besten klappt ein klarer Piepton zwischen 300 und 2.500 Hz, Lärm im Raum stört.</string>
     <string name="name">Name</string>
+    <string name="net_address">Adresse und Präfix</string>
+    <string name="net_addresses">Adressen</string>
+    <string name="net_broadcast">Broadcast</string>
+    <string name="net_cgnat">Netz des Anbieters (CGNAT)</string>
+    <string name="net_devices">Anzahl der Geräte</string>
+    <string name="net_documentation">Nur für Beispiele</string>
+    <string name="net_first">Erste Adresse</string>
+    <string name="net_hint">Zum Beispiel 192.168.1.10/24, 10.0.0.1 255.255.0.0 oder 2001:db8::1/64.</string>
+    <string name="net_hosts">Nutzbare Adressen</string>
+    <string name="net_inside">Ja, sie liegt in %s.</string>
+    <string name="net_kind">Art</string>
+    <string name="net_last">Letzte Adresse</string>
+    <string name="net_link_local">Link-lokal</string>
+    <string name="net_long">Langform</string>
+    <string name="net_loopback">Dieses Gerät (Loopback)</string>
+    <string name="net_mapped">IPv4 in IPv6-Schreibweise</string>
+    <string name="net_mask">Subnetzmaske</string>
+    <string name="net_member">Liegt eine Adresse in diesem Netz?</string>
+    <string name="net_more">Nur die ersten %d werden gezeigt.</string>
+    <string name="net_multicast">Multicast</string>
+    <string name="net_network">Netz</string>
+    <string name="net_new_prefix">Neue Präfixlänge</string>
+    <string name="net_other">Andere Adresse</string>
+    <string name="net_outside">Nein, sie liegt nicht in %s.</string>
+    <string name="net_prefix">Präfixlänge</string>
+    <string name="net_private">Privates Netz</string>
+    <string name="net_public">Öffentlich</string>
+    <string name="net_reserved">Reserviert</string>
+    <string name="net_reverse">Name für Reverse-DNS</string>
+    <string name="net_short">Kurzform</string>
+    <string name="net_size">Netzgröße finden (IPv4)</string>
+    <string name="net_smallest">Kleinstes Netz</string>
+    <string name="net_split">In Subnetze teilen</string>
+    <string name="net_subnets">Subnetze</string>
+    <string name="net_wildcard">Wildcard-Maske</string>
     <string name="nfc_clone">Auf anderen Tag kopieren</string>
     <string name="nfc_contact">Kontakt</string>
     <string name="nfc_content">Inhalt</string>
@@ -379,6 +486,26 @@
     <string name="record">Aufzeichnung</string>
     <string name="record_hint">Schreibt Mittel, kleinsten und größten Wert je Zeitabschnitt. Pausiert, wenn du diese Seite verlässt oder das Display aus ist.</string>
     <string name="record_lines">Einträge</string>
+    <string name="ref_battery">Batterien</string>
+    <string name="ref_battery_hint">Runde Zellen: Durchmesser × Höhe. Die Spannung ist der Nennwert.</string>
+    <string name="ref_digit">Code</string>
+    <string name="ref_hex_head">Sechskant</string>
+    <string name="ref_hex_key">Inbus</string>
+    <string name="ref_inch">Zoll in mm</string>
+    <string name="ref_inch_head">Zoll</string>
+    <string name="ref_ip_hint">Ab IPX7 ist Strahlwasser nicht mit abgedeckt. Geräte für beides tragen zwei Angaben, zum Beispiel IP65/IP67.</string>
+    <string name="ref_ip_solid">IP-Schutzart, 1. Ziffer</string>
+    <string name="ref_ip_water">IP-Schutzart, 2. Ziffer</string>
+    <string name="ref_other">Auch</string>
+    <string name="ref_paper">Papier und Umschläge</string>
+    <string name="ref_paper_hint">A-Formate sind Papier, C-Formate und DL sind Umschläge. Ein A4-Blatt passt flach in C4, einmal gefaltet in C5 und zweimal gefaltet in DL.</string>
+    <string name="ref_ports">Netzwerk-Ports</string>
+    <string name="ref_protection">Schutz gegen</string>
+    <string name="ref_search">Alle Listen durchsuchen</string>
+    <string name="ref_service">Dienst</string>
+    <string name="ref_size">Größe (mm)</string>
+    <string name="ref_wrench">Schlüsselweiten, Inbus, Torx</string>
+    <string name="ref_wrench_hint">Sechskant und Inbus in mm. Sie gelten für Sechskantköpfe nach ISO 4014 und Zylinderköpfe nach ISO 4762, Torx nach ISO 14579. Senkköpfe und flache Köpfe brauchen oft kleineres Werkzeug.</string>
     <string name="remove_item">%1$s entfernen</string>
     <string name="reset">Zurücksetzen</string>
     <string name="resistor_digit">Ring %1$d: Ziffer</string>
@@ -455,6 +582,7 @@
     <string name="sum_bmi">Body-Mass-Index für Erwachsene</string>
     <string name="sum_cable">Spannungsfall, Querschnitt, AWG, Leitung</string>
     <string name="sum_calculator">Mit Klammern und Funktionen</string>
+    <string name="sum_checklist">Einkauf, Packliste, Werkstatt</string>
     <string name="sum_color">Name und Code einer Farbe</string>
     <string name="sum_compass">Magnetisch oder geografisch</string>
     <string name="sum_converter">Länge, Gewicht, Daten und mehr</string>
@@ -463,6 +591,7 @@
     <string name="sum_device">Chip, Speicher, Display, Kameras</string>
     <string name="sum_display">Pixelfehler und Einbrennen finden</string>
     <string name="sum_distance">Mit der Kamera schätzen</string>
+    <string name="sum_drill">Welcher Bohrer, Dübel und welche Schraube passen</string>
     <string name="sum_electronics">Ohmsches Gesetz, LED-Vorwiderstand, Spannungsteiler</string>
     <string name="sum_flashlight">Dimmbar, Blitz, SOS</string>
     <string name="sum_fuel">Fahrtkosten, Verbrauch, E-Auto</string>
@@ -474,13 +603,16 @@
     <string name="sum_lux">Helligkeit in Lux</string>
     <string name="sum_magnet">Magnetfeld in Mikrotesla</string>
     <string name="sum_magnifier">Zoom, Licht, Standbild</string>
+    <string name="sum_material">Farbe, Fliesen, Bodenbelag und Beton</string>
     <string name="sum_metronome">30 bis 240 BPM, Tempo tippen</string>
     <string name="sum_mirror">Frontkamera mit Zoom</string>
     <string name="sum_morse">Mit Licht oder Ton senden</string>
     <string name="sum_morseread">Morsezeichen aus Licht oder Ton entziffern</string>
+    <string name="sum_network">Subnetze für IPv4 und IPv6</string>
     <string name="sum_nfc">NFC-Tags lesen, beschreiben, kopieren, leeren und sperren</string>
     <string name="sum_noise">Weiß, rosa oder braun</string>
     <string name="sum_notes">Kurze Texte, lokal gespeichert</string>
+    <string name="sum_numbers">Dezimal, hexadezimal, binär, oktal</string>
     <string name="sum_password">Zufällig und nie gespeichert</string>
     <string name="sum_percent">Rabatt, Anteil, Trinkgeld, Rechnung teilen</string>
     <string name="sum_protractor">Winkel messen oder einstellen, auf Display oder Kamerabild</string>
@@ -488,6 +620,7 @@
     <string name="sum_qr">QR-Code, Barcode, WLAN, EAN, Data Matrix</string>
     <string name="sum_random">Zahlen, Würfel, Münze, Los</string>
     <string name="sum_reaction">Reaktionszeit in Millisekunden</string>
+    <string name="sum_reference">IP-Schutzarten, Batterien, Papier, Schlüssel, Ports</string>
     <string name="sum_resistor">Farbcode von Widerständen</string>
     <string name="sum_ruler">Millimeter oder Zoll</string>
     <string name="sum_scanner">QR-Codes und Barcodes</string>
@@ -534,6 +667,7 @@
     <string name="sunfinder_time">Uhrzeit</string>
     <string name="sunfinder_today">Heute</string>
     <string name="sunfinder_warning">Sieh nie direkt in die Sonne. Der Kompass kann mehrere Grad danebenliegen.</string>
+    <string name="tap_to_copy">Tippe auf einen Wert, um ihn zu kopieren.</string>
     <string name="text">Text</string>
     <string name="textscan_check">Prüfe Zahlen und Namen, die Erkennung macht Fehler.</string>
     <string name="textscan_failed">Der Text ließ sich nicht lesen.</string>
@@ -570,6 +704,7 @@
     <string name="tool_bmi">BMI</string>
     <string name="tool_cable">Kabel</string>
     <string name="tool_calculator">Rechner</string>
+    <string name="tool_checklist">Checklisten</string>
     <string name="tool_color">Farb­erkennung</string>
     <string name="tool_compass">Kompass</string>
     <string name="tool_converter">Umrechner</string>
@@ -578,6 +713,7 @@
     <string name="tool_device">Geräte­info</string>
     <string name="tool_display">Display­test</string>
     <string name="tool_distance">Entfernung und Höhe</string>
+    <string name="tool_drill">Bohrer und Dübel</string>
     <string name="tool_electronics">Elektronik</string>
     <string name="tool_flashlight">Taschen­lampe</string>
     <string name="tool_fuel">Sprit­kosten</string>
@@ -589,13 +725,16 @@
     <string name="tool_lux">Licht­messer</string>
     <string name="tool_magnet">Metall­detektor</string>
     <string name="tool_magnifier">Lupe</string>
+    <string name="tool_material">Material</string>
     <string name="tool_metronome">Metronom</string>
     <string name="tool_mirror">Spiegel</string>
     <string name="tool_morse">Morsen</string>
     <string name="tool_morseread">Morse lesen</string>
+    <string name="tool_network">IP-Netze</string>
     <string name="tool_nfc">NFC</string>
     <string name="tool_noise">Rauschen</string>
     <string name="tool_notes">Notizen</string>
+    <string name="tool_numbers">Zahlen­systeme</string>
     <string name="tool_password">Passwörter</string>
     <string name="tool_percent">Prozent</string>
     <string name="tool_protractor">Winkel­messer</string>
@@ -603,6 +742,7 @@
     <string name="tool_qr">Codes erstellen</string>
     <string name="tool_random">Zufall</string>
     <string name="tool_reaction">Reaktion</string>
+    <string name="tool_reference">Tabellen</string>
     <string name="tool_resistor">Widerstand</string>
     <string name="tool_ruler">Lineal</string>
     <string name="tool_scanner">Code-Scanner</string>
@@ -665,6 +805,27 @@
     <string name="widget_description">Öffnet deine ersten vier Favoriten</string>
     <string name="yes">Ja</string>
     <string name="zoom">Zoom</string>
+    <string-array name="ip_solid">
+        <item>Kein Schutz</item>
+        <item>Fremdkörper über 50 mm, Handrücken</item>
+        <item>Fremdkörper über 12,5 mm, Finger</item>
+        <item>Fremdkörper über 2,5 mm, Werkzeug</item>
+        <item>Fremdkörper über 1 mm, Drähte</item>
+        <item>Staub in unschädlicher Menge, Drähte</item>
+        <item>Staubdicht, Drähte</item>
+    </string-array>
+    <string-array name="ip_water">
+        <item>Kein Schutz</item>
+        <item>Senkrecht fallende Tropfen</item>
+        <item>Tropfen bis 15° Neigung</item>
+        <item>Sprühwasser bis 60° zur Senkrechten</item>
+        <item>Spritzwasser von allen Seiten</item>
+        <item>Strahlwasser</item>
+        <item>Starkes Strahlwasser</item>
+        <item>Kurzes Untertauchen, meist 1 m für 30 Minuten</item>
+        <item>Dauerndes Untertauchen nach Angabe des Herstellers</item>
+        <item>Hochdruck und heißes Wasser aus der Nähe (IPX9)</item>
+    </string-array>
     <string-array name="band_names">
         <item>Schwarz</item>
         <item>Braun</item>

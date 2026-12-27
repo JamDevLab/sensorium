@@ -68,9 +68,14 @@ val TOOLS: List<Tool> = listOf(
     Tool("electronics", Category.WORKSHOP, R.string.tool_electronics, R.string.sum_electronics, Icons.Bolt) { ElectronicsTool() },
     Tool("cable", Category.WORKSHOP, R.string.tool_cable, R.string.sum_cable, Icons.Cable) { CableTool() },
     Tool("thread", Category.WORKSHOP, R.string.tool_thread, R.string.sum_thread, Icons.Screw) { ThreadTool() },
+    Tool("drill", Category.WORKSHOP, R.string.tool_drill, R.string.sum_drill, Icons.Drill) { DrillTool() },
+    Tool("material", Category.WORKSHOP, R.string.tool_material, R.string.sum_material, Icons.Bucket) { MaterialTool() },
+    Tool("reference", Category.WORKSHOP, R.string.tool_reference, R.string.sum_reference, Icons.Book) { ReferenceTool() },
 
     Tool("calculator", Category.EVERYDAY, R.string.tool_calculator, R.string.sum_calculator, Icons.Calculator, true) { CalculatorTool() },
     Tool("converter", Category.EVERYDAY, R.string.tool_converter, R.string.sum_converter, Icons.Converter) { ConverterTool() },
+    Tool("numbers", Category.EVERYDAY, R.string.tool_numbers, R.string.sum_numbers, Icons.Binary) { NumberSystemTool() },
+    Tool("network", Category.EVERYDAY, R.string.tool_network, R.string.sum_network, Icons.Network) { NetworkTool() },
     Tool("percent", Category.EVERYDAY, R.string.tool_percent, R.string.sum_percent, Icons.Percent) { PercentTool() },
     Tool("dates", Category.EVERYDAY, R.string.tool_dates, R.string.sum_dates, Icons.Calendar) { DateTool() },
     Tool("fuel", Category.EVERYDAY, R.string.tool_fuel, R.string.sum_fuel, Icons.Fuel) { FuelTool() },
@@ -78,6 +83,7 @@ val TOOLS: List<Tool> = listOf(
     Tool("password", Category.EVERYDAY, R.string.tool_password, R.string.sum_password, Icons.Key) { PasswordTool() },
     Tool("counter", Category.EVERYDAY, R.string.tool_counter, R.string.sum_counter, Icons.Counter) { CounterTool() },
     Tool("notes", Category.EVERYDAY, R.string.tool_notes, R.string.sum_notes, Icons.Note) { NotesTool() },
+    Tool("checklist", Category.EVERYDAY, R.string.tool_checklist, R.string.sum_checklist, Icons.Checklist) { ChecklistTool() },
     Tool("bmi", Category.EVERYDAY, R.string.tool_bmi, R.string.sum_bmi, Icons.Scale) { BmiTool() },
 
     Tool("battery", Category.DEVICE, R.string.tool_battery, R.string.sum_battery, Icons.Battery) { BatteryTool() },

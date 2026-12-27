@@ -221,15 +221,15 @@ private fun DividerSum() {
     Section { KeyValue(stringResource(R.string.divider_current), si((v[0] - out) / v[1], "A")) }
 }
 
-/** Plain table; the first row is the head. */
+/** Plain table; the first row is the head. With [text], a wide second column holds words. */
 @Composable
-private fun Table(rows: List<List<String>>) = Column {
+fun Table(rows: List<List<String>>, text: Boolean = false) = Column {
     rows.forEachIndexed { i, row ->
         if (i > 0) HorizontalDivider()
         Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             row.forEachIndexed { c, cell ->
                 Text(
-                    cell, Modifier.weight(1f), textAlign = if (c == 0) TextAlign.Start else TextAlign.End,
+                    cell, Modifier.weight(if (text && c == 0) 0.4f else 1f), textAlign = if (text || c == 0) TextAlign.Start else TextAlign.End,
                     style = if (i == 0) MaterialTheme.typography.labelSmall else MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
                     color = if (i == 0) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                     fontWeight = if (c == 0 && i > 0) FontWeight.Bold else null,
