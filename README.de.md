@@ -14,7 +14,7 @@
 
 </div>
 
-Sensorium vereint 62 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Kamera, Mikrofon und NFC-Chip, die im Handy schon stecken. Die App läuft ab Android 10. Sie hat keine Internet-Berechtigung und kommt deshalb nicht ins Netz.
+Sensorium vereint 68 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Kamera, Mikrofon und NFC-Chip, die im Handy schon stecken. Die App läuft ab Android 10. Sie hat keine Internet-Berechtigung und kommt deshalb nicht ins Netz.
 
 <p align="center">
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/1.png" width="200" alt="Startseite mit Suche, Favoriten und Kacheln">
@@ -34,8 +34,8 @@ Sensorium vereint 62 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Ka
 | Ton | Lautstärke, Spektrum, Stimmgerät, Tongenerator, Rauschen, Metronom |
 | Licht und Kamera | Taschenlampe, Bildschirmlicht, Morsen, Morse lesen, Lupe, Spiegel, Farberkennung, Code-Scanner, Text-Scanner, Codes erstellen (QR und Barcodes) |
 | Zeit und Himmel | Stoppuhr, Timer, Intervalle, Weltuhr, Sonne und Mond, Sonnenbahn im Kamerabild |
-| Werkstatt | Widerstands-Farbcode, Elektronik (ohmsches Gesetz, LED-Vorwiderstand, Spannungsteiler), Kabel, Gewinde |
-| Alltag | Rechner, Umrechner, Prozent und Trinkgeld, Datum, Spritkosten, Zufall, Passwörter, Zähler, Notizen, BMI |
+| Werkstatt | Widerstands-Farbcode, Elektronik (ohmsches Gesetz, LED-Vorwiderstand, Spannungsteiler), Kabel, Gewinde, Bohrer und Dübel, Material (Farbe, Fliesen, Bodenbelag, Beton), Tabellen (IP-Schutzarten, Batterien, Papier, Schlüssel, Ports) |
+| Alltag | Rechner, Umrechner, Zahlensysteme, IP-Netze (IPv4 und IPv6), Prozent und Trinkgeld, Datum, Spritkosten, Zufall, Passwörter, Zähler, Notizen, Checklisten, BMI |
 | Gerät | Akku, Sensorliste, Geräteinfo, NFC (lesen, schreiben, kopieren, leeren, sperren), Displaytest, Touch-Test, Vibration |
 | Spielereien | Reaktion, Hörbereich, Theremin |
 
@@ -59,7 +59,7 @@ Die App gibt es auf Deutsch und Englisch, und sie folgt der hellen oder dunklen 
 
 ## Datenschutz
 
-Es gibt keine Werbung, kein Tracking und keine Internet-Berechtigung. Kamera, Mikrofon, Standort und Aktivität fragt die App erst ab, wenn du ein Werkzeug öffnest, das sie braucht. Beim Verlassen des Werkzeugs endet der Zugriff. Notizen, Zähler, gespeicherte Orte, Aufzeichnungen und Einstellungen bleiben auf dem Handy. Sie sind vom Cloud-Backup ausgenommen und ziehen nur um, wenn du Daten direkt auf ein neues Handy überträgst.
+Es gibt keine Werbung, kein Tracking und keine Internet-Berechtigung. Kamera, Mikrofon, Standort und Aktivität fragt die App erst ab, wenn du ein Werkzeug öffnest, das sie braucht. Beim Verlassen des Werkzeugs endet der Zugriff. Notizen, Checklisten, Zähler, gespeicherte Orte, Aufzeichnungen und Einstellungen bleiben auf dem Handy. Sie sind vom Cloud-Backup ausgenommen und ziehen nur um, wenn du Daten direkt auf ein neues Handy überträgst. In den Einstellungen kannst du sie auch in eine Datei deiner Wahl sichern. Aufzeichnungen speicherst du im jeweiligen Werkzeug. Die Datei ist nicht verschlüsselt.
 
 ## Schnellstart
 

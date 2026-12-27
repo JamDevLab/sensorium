@@ -1,12 +1,12 @@
-Sensorium puts 62 small tools into one app and uses the sensors, camera, microphone and NFC chip your phone already has. It needs Android 10 or newer. The app has no internet permission, so it cannot go online.
+Sensorium puts 68 small tools into one app and uses the sensors, camera, microphone and NFC chip your phone already has. It needs Android 10 or newer. The app has no internet permission, so it cannot go online.
 
 Measure: Level, ruler, protractor, distance and height, sighting level, speedometer, speed gun, area by GPS
 Sensors: Compass, location, barometer, light meter, metal detector, vibration meter, step counter, pulse
 Sound: Sound level, spectrum, tuner, tone generator, noise, metronome
 Light and camera: Flashlight, screen light, Morse code, Morse reader, magnifier, mirror, color picker, code scanner, text scanner, code creator (QR and barcodes)
 Time and sky: Stopwatch, timer, interval timer, world clock, sun and moon, sun finder in the camera picture
-Workshop: Resistor color code, electronics, cable, threads
-Everyday: Calculator, converter, percent and tip, dates, fuel cost, random, password generator, counter, notes, BMI
+Workshop: Resistor color code, electronics, cable, threads, drill bits and plugs, material (paint, tiles, flooring, concrete), reference tables (IP codes, batteries, paper, wrenches, ports)
+Everyday: Calculator, converter, number systems, IP networks (IPv4 and IPv6), percent and tip, dates, fuel cost, random, password generator, counter, notes, checklists, BMI
 Device: Battery, all sensors, device info, NFC (read and write), display test, touch test, vibration motor
 Play: Reaction, hearing range, theremin
 

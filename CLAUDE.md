@@ -1,6 +1,6 @@
 # Sensorium
 
-Offline toolbox for Android phones: 62 tools that use the built-in sensors, camera, microphone and NFC.
+Offline toolbox for Android phones: 68 tools that use the built-in sensors, camera, microphone and NFC.
 
 ## Commands
 
@@ -41,4 +41,5 @@ Package root: `app/src/main/java/de/jamdevlab/sensorium/`
 - State is stored in SharedPreferences. Notes are short, a database is not needed.
 - Text recognition uses Tesseract, because ML Kit is proprietary and brings network access. It is only on JitPack (`settings.gradle.kts` allows that one group) and adds about 16 MB. Its classes need the keep rules in `app/proguard-rules.pro`.
 - Only ARM libraries are packaged, so the app does not run text recognition on x86 emulators.
+- The backup file (`ui/Backup.kt`) contains all preferences. A new key that would crash its tool when damaged gets an entry in `CHECKS`, one that only makes sense on one phone goes to `ONE_PHONE` or `NOT_SAVED`.
 - minSdk 29: avoids storage permissions and older sensor permission rules.

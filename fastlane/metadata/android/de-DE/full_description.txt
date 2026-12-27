@@ -1,12 +1,12 @@
-Sensorium vereint 62 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Kamera, Mikrofon und NFC-Chip, die im Handy schon stecken. Die App läuft ab Android 10. Sie hat keine Internet-Berechtigung und kommt deshalb nicht ins Netz.
+Sensorium vereint 68 kleine Werkzeuge in einer App und nutzt dafür Sensoren, Kamera, Mikrofon und NFC-Chip, die im Handy schon stecken. Die App läuft ab Android 10. Sie hat keine Internet-Berechtigung und kommt deshalb nicht ins Netz.
 
 Messen: Wasserwaage, Lineal, Winkelmesser, Entfernung und Höhe, Peilhilfe, Tacho, Tempomesser, Fläche per GPS
 Sensoren: Kompass, Standort, Barometer, Lichtmesser, Metalldetektor, Schwingungen, Schrittzähler, Puls
 Ton: Lautstärke, Spektrum, Stimmgerät, Tongenerator, Rauschen, Metronom
 Licht und Kamera: Taschenlampe, Bildschirmlicht, Morsen, Morse lesen, Lupe, Spiegel, Farberkennung, Code-Scanner, Text-Scanner, Codes erstellen (QR und Barcodes)
 Zeit und Himmel: Stoppuhr, Timer, Intervalle, Weltuhr, Sonne und Mond, Sonnenbahn im Kamerabild
-Werkstatt: Widerstands-Farbcode, Elektronik, Kabel, Gewinde
-Alltag: Rechner, Umrechner, Prozent und Trinkgeld, Datum, Spritkosten, Zufall, Passwörter, Zähler, Notizen, BMI
+Werkstatt: Widerstands-Farbcode, Elektronik, Kabel, Gewinde, Bohrer und Dübel, Material (Farbe, Fliesen, Bodenbelag, Beton), Tabellen (IP-Schutzarten, Batterien, Papier, Schlüssel, Ports)
+Alltag: Rechner, Umrechner, Zahlensysteme, IP-Netze (IPv4 und IPv6), Prozent und Trinkgeld, Datum, Spritkosten, Zufall, Passwörter, Zähler, Notizen, Checklisten, BMI
 Gerät: Akku, Sensorliste, Geräteinfo, NFC (lesen und schreiben), Displaytest, Touch-Test, Vibration
 Spielereien: Reaktion, Hörbereich, Theremin
 

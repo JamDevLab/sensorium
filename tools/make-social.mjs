@@ -14,7 +14,7 @@ const CONFIG = {
   name: 'Sensorium',
   // nameSize: 64,                         // optional; long names (> 18 characters) shrink to 64 on their own
   tag: 'Phone tools for Android, all offline',                       // same text as in the README header
-  sub: ['62 tools in one app: measure, sound, light', 'No internet permission, no ads'],  // one or two short lines
+  sub: ['68 tools in one app: measure, sound, light', 'No internet permission, no ads'],  // one or two short lines
   foot: ['Apache-2.0', 'Android', 'Kotlin'],  // shown after "Open source ·"
   icon: 'docs/icon.svg',
   colors: { bg: '#10141b', text: '#e8ecf3', accent: '#8AB4F8', muted: '#9aa5b4', frame: '#3a4454' },

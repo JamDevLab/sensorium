@@ -14,7 +14,7 @@
 
 </div>
 
-Sensorium puts 62 small tools into one app and uses the sensors, camera, microphone and NFC chip your phone already has. It needs Android 10 or newer. The app has no internet permission, so it cannot go online.
+Sensorium puts 68 small tools into one app and uses the sensors, camera, microphone and NFC chip your phone already has. It needs Android 10 or newer. The app has no internet permission, so it cannot go online.
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Home screen with search, favorites and tool tiles">
@@ -34,8 +34,8 @@ Sensorium puts 62 small tools into one app and uses the sensors, camera, microph
 | Sound | Sound level, spectrum, tuner, tone generator, noise, metronome |
 | Light and camera | Flashlight, screen light, Morse code, Morse reader, magnifier, mirror, color picker, code scanner, text scanner, code creator (QR and barcodes) |
 | Time and sky | Stopwatch, timer, interval timer, world clock, sun and moon, sun finder in the camera picture |
-| Workshop | Resistor color code, electronics (Ohm's law, LED resistor, voltage divider), cable, threads |
-| Everyday | Calculator, converter, percent and tip, dates, fuel cost, random, password generator, counter, notes, BMI |
+| Workshop | Resistor color code, electronics (Ohm's law, LED resistor, voltage divider), cable, threads, drill bits and plugs, material (paint, tiles, flooring, concrete), reference tables (IP codes, batteries, paper, wrenches, ports) |
+| Everyday | Calculator, converter, number systems, IP networks (IPv4 and IPv6), percent and tip, dates, fuel cost, random, password generator, counter, notes, checklists, BMI |
 | Device | Battery, all sensors, device info, NFC (read, write, copy, erase, lock), display test, touch test, vibration motor |
 | Play | Reaction, hearing range, theremin |
 
@@ -59,7 +59,7 @@ The app is available in English and German and follows the light or dark setting
 
 ## Privacy
 
-There are no ads, no tracking and no internet permission. Camera, microphone, location and activity access are requested only when you open a tool that needs them, and they stop when you leave it. Notes, counters, saved places, recordings and settings stay on the phone. They are excluded from cloud backup and move only when you transfer data directly to a new phone.
+There are no ads, no tracking and no internet permission. Camera, microphone, location and activity access are requested only when you open a tool that needs them, and they stop when you leave it. Notes, checklists, counters, saved places, recordings and settings stay on the phone. They are excluded from cloud backup and move only when you transfer data directly to a new phone. Under Settings you can also save them to a file that you choose, except for the recordings, which each tool saves on its own. That file is not encrypted.
 
 ## Quick start
 
