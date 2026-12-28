@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-28
+
 ### Added
 
 - First version with 68 tools for measuring, sensors, sound, light and camera, time, workshop, everyday tasks, device tests and play.
@@ -14,4 +16,5 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Four accent colors, light and dark, or the colors of the wallpaper.
 - Backup of notes, checklists, places, counters and settings to a file.
 
-[Unreleased]: https://github.com/JamDevLab/sensorium/commits/main
+[Unreleased]: https://github.com/JamDevLab/sensorium/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/JamDevLab/sensorium/releases/tag/v0.1.0
