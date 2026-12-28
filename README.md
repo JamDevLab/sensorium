@@ -59,7 +59,7 @@ The app is available in English and German and follows the light or dark setting
 
 ## Privacy
 
-There are no ads, no tracking and no internet permission. Camera, microphone, location and activity access are requested only when you open a tool that needs them, and they stop when you leave it. Notes, checklists, counters, saved places, recordings and settings stay on the phone. They are excluded from cloud backup and move only when you transfer data directly to a new phone. Under Settings you can also save them to a file that you choose, except for the recordings, which each tool saves on its own. That file is not encrypted.
+There are no ads, no tracking and no internet permission. Camera, microphone, location and activity access are requested only when you open a tool that needs them, and they stop when you leave it. Notes, checklists, counters, saved places, recordings and settings stay on the phone. They are excluded from cloud backup and move only when you transfer data directly to a new phone. Under Settings you can also save them to a file that you choose, except for the recordings. That file is not encrypted. You save recordings in the tool that made them.
 
 ## Quick start
 

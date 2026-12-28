@@ -520,7 +520,7 @@
     <string name="resistor_value">Find colors for</string>
     <string name="result">Result</string>
     <string name="resume">Resume</string>
-    <string name="ruler_calibrate_hint">Hold a bank card upright against the top edge of the display. Move the slider until the line meets its lower edge.</string>
+    <string name="ruler_calibrate_hint">Hold a bank card upright against the top edge of the colored area. Move the slider until the line meets its lower edge.</string>
     <string name="ruler_scale">Scale</string>
     <string name="save">Save</string>
     <string name="save_failed">Could not save</string>
@@ -790,7 +790,7 @@
     <string name="version">Version</string>
     <string name="vibration_caption">Vibration strength</string>
     <string name="vibration_g">Peak</string>
-    <string name="vibration_hint">Place the phone on a machine or washing machine. Vibrations up to about 100 Hz are measured.</string>
+    <string name="vibration_hint">Place the phone on a machine, for example a washing machine. Vibrations up to about 100 Hz are measured.</string>
     <string name="vibration_rpm">Rev/min</string>
     <string name="volume">Volume</string>
     <string name="volume_warning">Start with a low volume, especially with headphones.</string>

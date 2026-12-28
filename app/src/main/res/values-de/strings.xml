@@ -185,11 +185,11 @@
     <string name="drill_result">Schraube %1$s mm, mindestens %2$d mm tief bohren</string>
     <string name="drill_screw">Schraube</string>
     <string name="drill_soft">Weichholz</string>
-    <string name="drill_through">Loch</string>
+    <string name="drill_through">Durchgang</string>
     <string name="drill_wall">Dübel in der Wand</string>
     <string name="drill_warning">Prüfe vor dem Bohren mit einem richtigen Ortungsgerät, ob dort Leitungen oder Rohre liegen.</string>
     <string name="drill_wood">Holzschrauben (mm)</string>
-    <string name="drill_wood_hint">Richtwerte zum Vorbohren. Das Loch gilt für das Teil, das angeschraubt wird.</string>
+    <string name="drill_wood_hint">Richtwerte in mm zum Vorbohren. Das Durchgangsloch gehört in das Teil, das angeschraubt wird.</string>
     <string name="dynamic_color">Farben vom Hintergrundbild</string>
     <string name="east_letter">O</string>
     <string name="edit">Bearbeiten</string>
@@ -789,7 +789,7 @@
     <string name="version">Version</string>
     <string name="vibration_caption">Stärke der Erschütterung</string>
     <string name="vibration_g">Spitze</string>
-    <string name="vibration_hint">Lege das Handy auf eine Maschine oder Waschmaschine. Gemessen werden Schwingungen bis etwa 100 Hz.</string>
+    <string name="vibration_hint">Lege das Handy auf eine Maschine, zum Beispiel eine Waschmaschine. Gemessen werden Schwingungen bis etwa 100 Hz.</string>
     <string name="vibration_rpm">U/min</string>
     <string name="volume">Lautstärke</string>
     <string name="volume_warning">Beginne mit kleiner Lautstärke, vor allem mit Kopfhörern.</string>

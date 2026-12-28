@@ -8,7 +8,7 @@ Thanks for helping out! For larger changes, please open an issue first so we can
 
 ### Development
 
-- Requirements and build commands: see [Building](README.md#development).
+- Requirements and build commands: see [Development](README.md#development).
 - Keep it small: please don't add libraries unless there is a strong reason.
 - Run `./gradlew testDebugUnitTest` before opening a pull request. Core logic gets a unit test.
 - UI strings: `app/src/main/res/values/strings.xml` and `values-de/strings.xml` (English and German).
@@ -25,7 +25,7 @@ Danke, dass du mithelfen möchtest! Bitte öffne bei größeren Änderungen zuer
 
 ### Entwicklung
 
-- Voraussetzungen und Build-Befehle: siehe [Bauen](README.de.md#entwicklung).
+- Voraussetzungen und Build-Befehle: siehe [Entwicklung](README.de.md#entwicklung).
 - Klein halten: bitte keine Bibliotheken hinzufügen, außer es gibt einen guten Grund.
 - Vor dem Pull Request `./gradlew testDebugUnitTest` ausführen. Kernlogik bekommt einen Unit-Test.
 - Oberflächentexte: `app/src/main/res/values/strings.xml` und `values-de/strings.xml` (Englisch und Deutsch).
@@ -34,4 +34,4 @@ Danke, dass du mithelfen möchtest! Bitte öffne bei größeren Änderungen zuer
 
 ### Lizenz der Beiträge
 
-Beiträge werden unter der [Apache License 2.0](LICENSE) angenommen, siehe Abschnitt 5 („Submission of Contributions“): Sofern du nichts anderes angibst, steht ein eingereichter Beitrag ohne weitere Bedingungen unter Apache-2.0. Du hast ihn selbst geschrieben oder hast das Recht, ihn einzureichen. Wenn du KI-Werkzeuge genutzt hast, hast du das Ergebnis geprüft und kennzeichnest das im Pull Request.
+Beiträge werden unter der [Apache License 2.0](LICENSE) angenommen, siehe Abschnitt 5 ("Submission of Contributions"): Sofern du nichts anderes angibst, steht ein eingereichter Beitrag ohne weitere Bedingungen unter Apache-2.0. Du hast ihn selbst geschrieben oder hast das Recht, ihn einzureichen. Wenn du KI-Werkzeuge genutzt hast, hast du das Ergebnis geprüft und kennzeichnest das im Pull Request.

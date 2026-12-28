@@ -59,7 +59,7 @@ Die App gibt es auf Deutsch und Englisch, und sie folgt der hellen oder dunklen 
 
 ## Datenschutz
 
-Es gibt keine Werbung, kein Tracking und keine Internet-Berechtigung. Kamera, Mikrofon, Standort und Aktivität fragt die App erst ab, wenn du ein Werkzeug öffnest, das sie braucht. Beim Verlassen des Werkzeugs endet der Zugriff. Notizen, Checklisten, Zähler, gespeicherte Orte, Aufzeichnungen und Einstellungen bleiben auf dem Handy. Sie sind vom Cloud-Backup ausgenommen und ziehen nur um, wenn du Daten direkt auf ein neues Handy überträgst. In den Einstellungen kannst du sie auch in eine Datei deiner Wahl sichern. Aufzeichnungen speicherst du im jeweiligen Werkzeug. Die Datei ist nicht verschlüsselt.
+Es gibt keine Werbung, kein Tracking und keine Internet-Berechtigung. Kamera, Mikrofon, Standort und Aktivität fragt die App erst ab, wenn du ein Werkzeug öffnest, das sie braucht. Beim Verlassen des Werkzeugs endet der Zugriff. Notizen, Checklisten, Zähler, gespeicherte Orte, Aufzeichnungen und Einstellungen bleiben auf dem Handy. Sie sind vom Cloud-Backup ausgenommen und ziehen nur um, wenn du Daten direkt auf ein neues Handy überträgst. In den Einstellungen kannst du sie, bis auf die Aufzeichnungen, auch in eine Datei deiner Wahl sichern. Diese Datei ist nicht verschlüsselt. Aufzeichnungen speicherst du im jeweiligen Werkzeug.
 
 ## Schnellstart
 
