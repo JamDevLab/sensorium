@@ -36,6 +36,8 @@ Package root: `app/src/main/java/de/jamdevlab/sensorium/`
 ## Decisions
 
 - Apache-2.0: standard for an app without a network service.
+- The icon and the social preview are red like the toolbox, the app itself is blue by default: a red accent was tiring inside the app and looked like an error.
+- On Android 10 to 12 the app uses the system language. Android has its own language setting per app from 13 on, and a picker for older versions would need AppCompat.
 - Light and dark follow the system because many tools are used outdoors, where a dark screen is hard to read. Accent colors and Material You are optional.
 - The timer uses the clock app instead of its own alarm service, so it rings reliably without extra permissions.
 - State is stored in SharedPreferences. Notes are short, a database is not needed.
