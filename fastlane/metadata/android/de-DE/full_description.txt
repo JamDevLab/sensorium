@@ -7,7 +7,7 @@ Licht und Kamera: Taschenlampe, Bildschirmlicht, Morsen, Morse lesen, Lupe, Spie
 Zeit und Himmel: Stoppuhr, Timer, Intervalle, Weltuhr, Sonne und Mond, Sonnenbahn im Kamerabild
 Werkstatt: Widerstands-Farbcode, Elektronik, Kabel, Gewinde, Bohrer und Dübel, Material (Farbe, Fliesen, Bodenbelag, Beton), Tabellen (IP-Schutzarten, Batterien, Papier, Schlüssel, Ports)
 Alltag: Rechner, Umrechner, Zahlensysteme, IP-Netze (IPv4 und IPv6), Prozent und Trinkgeld, Datum, Spritkosten, Zufall, Passwörter, Zähler, Notizen, Checklisten, BMI
-Gerät: Akku, Sensorliste, Geräteinfo, NFC (lesen und schreiben), Displaytest, Touch-Test, Vibration
+Gerät: Akku, Sensorliste, Geräteinfo, NFC (lesen, schreiben, kopieren, löschen, sperren), Displaytest, Touch-Test, Vibration
 Spielereien: Reaktion, Hörbereich, Theremin
 
 Fünf Messwerkzeuge können ihre Werte aufzeichnen und als CSV teilen. Favoriten gibt es auch als Widget und beim Halten des App-Symbols.

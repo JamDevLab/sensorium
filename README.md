@@ -102,7 +102,7 @@ Issues and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). Pl
 
 ## AI assistance
 
-This project was developed with the help of AI tools (Claude by Anthropic). The maintainer set the requirements and made the design decisions. The calculations are covered by automated tests, but the code has not been independently audited.
+This project was developed with the help of AI tools (Claude by Anthropic). The maintainer set the requirements, made the design decisions and tested the app on a phone. The calculations are covered by automated tests (`./gradlew testDebugUnitTest`), but the code has not been independently audited. Review it yourself, or have it reviewed, before you rely on its results. Please report bugs as an issue and security vulnerabilities privately (see [SECURITY.md](SECURITY.md)).
 
 ## License
 

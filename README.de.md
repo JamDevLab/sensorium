@@ -102,7 +102,7 @@ Issues und Pull Requests sind willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.m
 
 ## KI-Unterstützung
 
-Dieses Projekt entstand mit Hilfe von KI-Werkzeugen (Claude von Anthropic). Der Maintainer hat die Anforderungen festgelegt und die Entwurfsentscheidungen getroffen. Die Berechnungen sind durch automatische Tests abgedeckt, der Code wurde aber nicht unabhängig geprüft.
+Dieses Projekt entstand mit Hilfe von KI-Werkzeugen (Claude von Anthropic). Der Maintainer hat die Anforderungen festgelegt, die Entwurfsentscheidungen getroffen und die App auf einem Handy getestet. Die Berechnungen sind durch automatische Tests abgedeckt (`./gradlew testDebugUnitTest`), der Code wurde aber nicht unabhängig geprüft. Prüfe ihn selbst oder lass ihn prüfen, bevor du dich auf die Ergebnisse verlässt. Fehler bitte als Issue melden, Sicherheitslücken privat (siehe [SECURITY.md](SECURITY.md)).
 
 ## Lizenz
 

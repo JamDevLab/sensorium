@@ -7,7 +7,7 @@ Light and camera: Flashlight, screen light, Morse code, Morse reader, magnifier,
 Time and sky: Stopwatch, timer, interval timer, world clock, sun and moon, sun finder in the camera picture
 Workshop: Resistor color code, electronics, cable, threads, drill bits and plugs, material (paint, tiles, flooring, concrete), reference tables (IP codes, batteries, paper, wrenches, ports)
 Everyday: Calculator, converter, number systems, IP networks (IPv4 and IPv6), percent and tip, dates, fuel cost, random, password generator, counter, notes, checklists, BMI
-Device: Battery, all sensors, device info, NFC (read and write), display test, touch test, vibration motor
+Device: Battery, all sensors, device info, NFC (read, write, copy, erase, lock), display test, touch test, vibration motor
 Play: Reaction, hearing range, theremin
 
 Five measuring tools can record their values and share them as CSV. Favorites are also available as a widget and by holding the app icon.

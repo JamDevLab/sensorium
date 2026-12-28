@@ -1,4 +1,3 @@
-# Keep only the ecosystems the project uses (github-actions always).
 # Actions and base images are pinned by commit SHA / digest with the version
 # in a comment; Dependabot updates SHA, digest and comment together.
 version: 2

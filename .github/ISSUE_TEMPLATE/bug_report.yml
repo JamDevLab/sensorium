@@ -40,10 +40,9 @@ body:
     attributes:
       label: Umgebung (Environment)
       description: "Handy-Modell und Android-Version / phone model and Android version"
-      placeholder: "z. B. Android 16, Docker auf Synology, Firefox 140"
+      placeholder: "z. B. Galaxy S24, Android 16"
     validations:
       required: true
-  # Add project-specific fields here (dropdowns for modes, models, ...).
   - type: textarea
     id: logs
     attributes:
