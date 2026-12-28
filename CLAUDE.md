@@ -18,12 +18,12 @@ Package root: `app/src/main/java/de/jamdevlab/sensorium/`
 - `core/`: pure logic (signal processing, orientation, sun and moon, units, calculator), no Android imports, tested in `app/src/test/`.
 - `device/`: sensors, audio, location and torch as flows or small classes.
 - `ui/Tools.kt`: the list of all tools. A new tool is one entry there, one screen in `ui/tools/`, one icon in `ui/Icons.kt` and strings in both languages.
-- `ui/theme/`: the only place for design values, generated from seed `#B43F28`. Red never means "good": use `LocalGood` and `LocalWarning`. The widget colors in `res/values*/themes.xml` repeat some values.
+- `ui/theme/`: the only place for design values, with four accents to choose from (blue is the default). A new accent is one entry in `Accent`; the icon stays red. The accent color never means "good": use `LocalGood` and `LocalWarning`. The widget colors in `res/values*/themes.xml` repeat the blue accent.
 
 ## Must not break
 
 - Package ID `de.jamdevlab.sensorium`: changing it makes updates impossible.
-- `Tool.key` and the SharedPreferences keys: stored on devices (favorites, notes, counters).
+- `Tool.key`, the names in `Accent` and the SharedPreferences keys: stored on devices (favorites, notes, counters).
 - No `INTERNET` permission: the README and the app promise it.
 
 ## Domain rules
@@ -36,7 +36,7 @@ Package root: `app/src/main/java/de/jamdevlab/sensorium/`
 ## Decisions
 
 - Apache-2.0: standard for an app without a network service.
-- Light and dark follow the system because many tools are used outdoors, where a dark screen is hard to read. Material You is optional.
+- Light and dark follow the system because many tools are used outdoors, where a dark screen is hard to read. Accent colors and Material You are optional.
 - The timer uses the clock app instead of its own alarm service, so it rings reliably without extra permissions.
 - State is stored in SharedPreferences. Notes are short, a database is not needed.
 - Text recognition uses Tesseract, because ML Kit is proprietary and brings network access. It is only on JitPack (`settings.gradle.kts` allows that one group) and adds about 16 MB. Its classes need the keep rules in `app/proguard-rules.pro`.

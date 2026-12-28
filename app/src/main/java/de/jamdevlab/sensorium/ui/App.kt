@@ -83,6 +83,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.jamdevlab.sensorium.BuildConfig
 import de.jamdevlab.sensorium.R
+import de.jamdevlab.sensorium.ui.theme.Accent
 import de.jamdevlab.sensorium.ui.theme.SensoriumTheme
 import de.jamdevlab.sensorium.ui.theme.Spacing
 import de.jamdevlab.sensorium.ui.theme.ThemeMode
@@ -93,6 +94,8 @@ private const val SOURCE_URL = "https://github.com/JamDevLab/sensorium"
 @Composable
 fun App(requested: String? = null, onRequestDone: () -> Unit = {}) {
     var mode by rememberPref("theme", ThemeMode.SYSTEM.name)
+    var accentName by rememberPref("accent", Accent.BLUE.name)
+    val accent = Accent.entries.firstOrNull { it.name == accentName } ?: Accent.BLUE
     var dynamic by rememberPref("dynamic_color", false)
     var favorites by rememberPref("favorites", DEFAULT_FAVORITES)
     var open by rememberSaveable { mutableStateOf(requested) }
@@ -101,7 +104,7 @@ fun App(requested: String? = null, onRequestDone: () -> Unit = {}) {
     val context = LocalContext.current
     LaunchedEffect(requested) { if (requested != null) { open = requested; onRequestDone() } }
     LaunchedEffect(favorites) { context.publishFavorites() }
-    SensoriumTheme(ThemeMode.entries.firstOrNull { it.name == mode } ?: ThemeMode.SYSTEM, dynamic) {
+    SensoriumTheme(ThemeMode.entries.firstOrNull { it.name == mode } ?: ThemeMode.SYSTEM, accent, dynamic) {
         val starred = favorites.split(' ').filter { it.isNotEmpty() }
         // Declared before the tool, so that a tool's own BackHandler wins.
         BackHandler(open != null || search.isNotEmpty()) { if (open != null) open = null else search = "" }
@@ -109,7 +112,7 @@ fun App(requested: String? = null, onRequestDone: () -> Unit = {}) {
             AnimatedContent(open, transitionSpec = { pageTransition(targetState != null) }, label = "page") { page ->
                 val tool = TOOLS.firstOrNull { it.key == page }
                 when {
-                    page == SETTINGS -> SettingsScreen(ThemeMode.valueOf(mode), { mode = it.name }, dynamic, { dynamic = it }) { open = null }
+                    page == SETTINGS -> SettingsScreen(ThemeMode.valueOf(mode), { mode = it.name }, accent, { accentName = it.name }, dynamic, { dynamic = it }) { open = null }
                     tool != null -> ToolHost(tool, tool.key in starred, { favorites = (if (tool.key in starred) starred - tool.key else starred + tool.key).joinToString(" ") }) { open = null }
                     else -> Home(starred, search, { search = it }, grid, { open = SETTINGS }) { open = it.key }
                 }
@@ -227,11 +230,12 @@ private fun Tile(tool: Tool, modifier: Modifier, open: (Tool) -> Unit) {
 }
 
 @Composable
-fun SettingsScreen(mode: ThemeMode, onMode: (ThemeMode) -> Unit, dynamic: Boolean, onDynamic: (Boolean) -> Unit, onBack: () -> Unit) = Frame({ Title(R.string.settings) }, onBack) { padding ->
+fun SettingsScreen(mode: ThemeMode, onMode: (ThemeMode) -> Unit, accent: Accent, onAccent: (Accent) -> Unit, dynamic: Boolean, onDynamic: (Boolean) -> Unit, onBack: () -> Unit) = Frame({ Title(R.string.settings) }, onBack) { padding ->
     val context = LocalContext.current
     Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = Spacing.Edge), verticalArrangement = Arrangement.spacedBy(Spacing.Gap)) {
         Section(R.string.appearance) {
             Choice(ThemeMode.entries, mode, { stringResource(when (it) { ThemeMode.SYSTEM -> R.string.theme_system; ThemeMode.LIGHT -> R.string.theme_light; ThemeMode.DARK -> R.string.theme_dark }) }, onMode)
+            if (!dynamic || Build.VERSION.SDK_INT < 31) Choice(Accent.entries, accent, { stringResource(when (it) { Accent.BLUE -> R.string.accent_blue; Accent.GREEN -> R.string.accent_green; Accent.GRAY -> R.string.accent_gray; Accent.RED -> R.string.accent_red }) }, onAccent)
             if (Build.VERSION.SDK_INT >= 31) SwitchRow(R.string.dynamic_color, dynamic, onDynamic)
             if (Build.VERSION.SDK_INT >= 33) TextButton({ context.startOther(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null))) }) { Text(stringResource(R.string.language)) }
         }

@@ -1,6 +1,10 @@
 <resources>
     <string name="app_name" translatable="false">Sensorium</string>
     <string name="about">About</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_gray">Gray</string>
+    <string name="accent_green">Green</string>
+    <string name="accent_red">Red</string>
     <string name="accuracy">Accuracy</string>
     <string name="alarm">Alarm</string>
     <string name="alarm_above">Above</string>

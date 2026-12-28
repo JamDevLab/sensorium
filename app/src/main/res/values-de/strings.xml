@@ -1,5 +1,9 @@
 <resources>
     <string name="about">Über die App</string>
+    <string name="accent_blue">Blau</string>
+    <string name="accent_gray">Grau</string>
+    <string name="accent_green">Grün</string>
+    <string name="accent_red">Rot</string>
     <string name="accuracy">Genauigkeit</string>
     <string name="alarm">Alarm</string>
     <string name="alarm_above">Über</string>

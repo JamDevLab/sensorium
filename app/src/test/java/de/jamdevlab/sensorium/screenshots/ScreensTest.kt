@@ -45,6 +45,7 @@ import de.jamdevlab.sensorium.ui.SettingsScreen
 import de.jamdevlab.sensorium.ui.TOOLS
 import de.jamdevlab.sensorium.ui.ToolHost
 import de.jamdevlab.sensorium.ui.prefs
+import de.jamdevlab.sensorium.ui.theme.Accent
 import de.jamdevlab.sensorium.ui.theme.SensoriumTheme
 import de.jamdevlab.sensorium.ui.theme.ThemeMode
 import java.io.File
@@ -185,7 +186,7 @@ abstract class Screens(language: String) {
     @Test
     @Config(qualifiers = "+h1300dp")
     fun settings() {
-        rule.setContent { SensoriumTheme(ThemeMode.DARK) { SettingsScreen(ThemeMode.DARK, {}, false, {}) {} } }
+        rule.setContent { SensoriumTheme(ThemeMode.DARK) { SettingsScreen(ThemeMode.DARK, {}, Accent.BLUE, {}, false, {}) {} } }
         rule.onRoot().captureRoboImage("$out/settings.png")
     }
 }

@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -49,6 +50,16 @@ import org.robolectric.annotation.Config
 class AppTest {
     @get:Rule
     val rule = createComposeRule()
+
+    @Test
+    fun accentIsBlueUntilChosenAndIsKept() {
+        rule.setContent { App() }
+        rule.onNodeWithContentDescription("Settings").performClick()
+        rule.onNodeWithText("Blue").assertIsSelected()
+        rule.onNodeWithText("Gray").performClick()
+        rule.onNodeWithText("Gray").assertIsSelected()
+        assertEquals("GRAY", ApplicationProvider.getApplicationContext<Application>().prefs().getString("accent", null))
+    }
 
     @Test
     fun searchOpenCountAndGoBack() {
