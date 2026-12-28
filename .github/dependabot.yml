@@ -13,3 +13,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      # The Roborazzi plugin and its libraries need the same version.
+      roborazzi:
+        patterns: ["io.github.takahirom.roborazzi*"]
+      androidx:
+        patterns: ["androidx.*"]
