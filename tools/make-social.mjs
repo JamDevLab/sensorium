@@ -17,7 +17,7 @@ const CONFIG = {
   sub: ['68 tools in one app: measure, sound, light', 'No internet permission, no ads'],  // one or two short lines
   foot: ['Apache-2.0', 'Android', 'Kotlin'],  // shown after "Open source ·"
   icon: 'docs/icon.svg',
-  colors: { bg: '#10141b', text: '#e8ecf3', accent: '#8AB4F8', muted: '#9aa5b4', frame: '#3a4454' },
+  colors: { bg: '#1a110f', text: '#f1dfdb', accent: '#FFB4A5', muted: '#b5a29d', frame: '#534340' },
   // phones: 1-3 phone screenshots, centre first | watches: 1-3 round watch screenshots, centre first
   // window: one screenshot in a window frame
   // terminal: text file shown in a terminal | icon: big icon and chips, only if there is nothing to show
