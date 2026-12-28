@@ -28,6 +28,7 @@ const CONFIG = {
   terminal: { file: 'docs/social-terminal.txt', title: 'bash' },
   chips: ['Sensors', 'Sound', 'Camera'],
   out: 'docs/social-preview.png',
+  store: 'fastlane/metadata/android/en-US/images',  // icon.png and featureGraphic.png for the app stores
 };
 // -----------------------------------------------------------------------------------------------
 
@@ -162,6 +163,16 @@ try {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, Buffer.from(data, 'base64'));
   const kb = Math.round(fs.statSync(OUT).size / 1024);
+  const store = path.join(ROOT, CONFIG.store);
+  const save = async (name, params) => fs.writeFileSync(path.join(store, name), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png', ...params })).data, 'base64'));
+  // 1024x500: the same picture, a little cropped at the top and bottom.
+  await save('featureGraphic.png', { clip: { x: 0, y: 7.5, width: 1280, height: 625, scale: 0.8 } });
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 512, height: 512, deviceScaleFactor: 1, mobile: false });
+  await cdp('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
+  await cdp('Page.setDocumentContent', { frameId: frameTree.frame.id, html: `<body style="margin:0"><img style="display:block;width:512px;height:512px" src="${dataUri(CONFIG.icon)}">` });
+  await sleep(300);
+  await save('icon.png');
+  console.log(`Wrote icon.png and featureGraphic.png to ${CONFIG.store}`);
   console.log(`Wrote ${path.relative(ROOT, OUT)} (${variant}, ${kb} KB)${kb > 1000 ? ' - over 1 MB, GitHub rejects it' : ''}`);
 } catch (e) {
   console.error(e.message);
