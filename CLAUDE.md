@@ -18,7 +18,7 @@ Package root: `app/src/main/java/de/jamdevlab/sensorium/`
 - `core/`: pure logic (signal processing, orientation, sun and moon, units, calculator), no Android imports, tested in `app/src/test/`.
 - `device/`: sensors, audio, location and torch as flows or small classes.
 - `ui/Tools.kt`: the list of all tools. A new tool is one entry there, one screen in `ui/tools/`, one icon in `ui/Icons.kt` and strings in both languages.
-- `ui/theme/`: the only place for design values, generated from seed `#2B5EA7`.
+- `ui/theme/`: the only place for design values, generated from seed `#B43F28`. Red never means "good": use `LocalGood` and `LocalWarning`. The widget colors in `res/values*/themes.xml` repeat some values.
 
 ## Must not break
 

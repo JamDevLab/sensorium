@@ -18,6 +18,9 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 /** Material 3 has no warning role. */
 val LocalWarning = staticCompositionLocalOf { LightWarning }
 
+/** For "on target", because the red primary color would look like an error. */
+val LocalGood = staticCompositionLocalOf { LightGood }
+
 object Spacing {
     val Edge = 12.dp
     val Gap = 8.dp
@@ -48,7 +51,7 @@ fun SensoriumTheme(mode: ThemeMode = ThemeMode.SYSTEM, dynamicColor: Boolean = f
         dark -> DarkColors
         else -> LightColors
     }
-    CompositionLocalProvider(LocalWarning provides if (dark) DarkWarning else LightWarning) {
+    CompositionLocalProvider(LocalWarning provides if (dark) DarkWarning else LightWarning, LocalGood provides if (dark) DarkGood else LightGood) {
         MaterialTheme(colorScheme = colors, typography = CompactType, content = content)
     }
 }

@@ -4,10 +4,10 @@
     <style name="Theme.Sensorium" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
     </style>
-    <color name="window_background">#FFF9F9FF</color>
+    <color name="window_background">#FFFFF8F6</color>
     <!-- Widget and shortcuts cannot read the Compose theme: same values as in ui/theme/Color.kt. -->
-    <color name="widget_background">#FFEDEDF4</color>
-    <color name="widget_cell">#FFE7E8EE</color>
-    <color name="widget_icon">#FF415F91</color>
-    <color name="widget_text">#FF191C20</color>
+    <color name="widget_background">#FFFCEAE6</color>
+    <color name="widget_cell">#FFF7E4E1</color>
+    <color name="widget_icon">#FFA63924</color>
+    <color name="widget_text">#FF231917</color>
 </resources>

@@ -79,6 +79,7 @@ import de.jamdevlab.sensorium.ui.num
 import de.jamdevlab.sensorium.ui.push
 import de.jamdevlab.sensorium.ui.rememberPref
 import de.jamdevlab.sensorium.ui.smooth
+import de.jamdevlab.sensorium.ui.theme.LocalGood
 import de.jamdevlab.sensorium.ui.theme.LocalWarning
 import kotlin.math.PI
 import kotlin.math.abs
@@ -196,7 +197,7 @@ fun TunerTool() {
         val names = stringArrayResource(R.array.notes)
         val note = hz?.let { noteOf(it, a4.toDouble()) }
         val good = note != null && abs(note.cents) < 5
-        val color = if (note == null) MaterialTheme.colorScheme.outline else if (good) MaterialTheme.colorScheme.primary else LocalWarning.current
+        val color = if (note == null) MaterialTheme.colorScheme.outline else if (good) LocalGood.current else LocalWarning.current
         BigValue(note?.let { names[it.index] } ?: "–", note?.octave?.toString() ?: "", when {
             note == null -> stringResource(R.string.tuner_play)
             good -> stringResource(R.string.tuner_ok)

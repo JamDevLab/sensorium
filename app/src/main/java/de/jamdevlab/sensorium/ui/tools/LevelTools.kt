@@ -69,6 +69,7 @@ import de.jamdevlab.sensorium.ui.Stats
 import de.jamdevlab.sensorium.ui.WhileVisible
 import de.jamdevlab.sensorium.ui.num
 import de.jamdevlab.sensorium.ui.rememberPref
+import de.jamdevlab.sensorium.ui.theme.LocalGood
 import de.jamdevlab.sensorium.ui.theme.LocalWarning
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -107,7 +108,7 @@ fun LevelTool() {
 private fun Bubble(tilt: Tilt, level: Boolean) {
     val ring = MaterialTheme.colorScheme.outline
     val glass = MaterialTheme.colorScheme.surfaceContainerHigh
-    val bubble by animateColorAsState(if (level) MaterialTheme.colorScheme.primary else LocalWarning.current, label = "bubble")
+    val bubble by animateColorAsState(if (level) LocalGood.current else LocalWarning.current, label = "bubble")
     val x by smooth(tilt.x.toFloat()); val y by smooth(tilt.y.toFloat())
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxWidth(0.7f).aspectRatio(1f)) {
@@ -127,7 +128,7 @@ private fun Bubble(tilt: Tilt, level: Boolean) {
 /** Horizon line that stays level while the phone turns. */
 @Composable
 private fun Tube(deviation: Double, level: Boolean) {
-    val line = if (level) MaterialTheme.colorScheme.primary else LocalWarning.current
+    val line = if (level) LocalGood.current else LocalWarning.current
     val ring = MaterialTheme.colorScheme.outline
     val glass = MaterialTheme.colorScheme.surfaceContainerHigh
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
