@@ -43,7 +43,7 @@ Die Werkzeuge lassen sich durchsuchen, Favoriten stehen oben. Die ersten vier er
 
 Barometer, Lichtmesser, Metalldetektor, Schwingungen und Lautstärke können ihre Werte aufzeichnen und als CSV teilen oder speichern. Auf Wunsch warnen sie beim Überschreiten eines Grenzwerts.
 
-Die App gibt es auf Deutsch und Englisch, und sie folgt der hellen oder dunklen Einstellung des Handys.
+Die App gibt es auf Deutsch und Englisch, und sie folgt der hellen oder dunklen Einstellung des Handys. In den Einstellungen kannst du Hell oder Dunkel selbst festlegen und eine von vier Akzentfarben wählen. Ab Android 12 kann die App auch die Farben deines Hintergrundbilds nutzen.
 
 ### Bekannte Grenzen
 
@@ -90,7 +90,7 @@ tools/make-screenshots.sh
 node tools/make-social.mjs
 ```
 
-Der erste Befehl rendert jede Seite in beiden Sprachen nach `app/build/screenshots/` und kopiert die hier gezeigten Bilder. Der zweite braucht Chrome und schreibt `docs/social-preview.png`.
+Der erste Befehl rendert jede Seite in beiden Sprachen nach `app/build/screenshots/` und kopiert die hier gezeigten Bilder. Der zweite braucht Chrome und schreibt `docs/social-preview.png` und die Store-Grafiken.
 
 ### Veröffentlichen
 

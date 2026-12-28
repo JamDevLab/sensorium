@@ -43,7 +43,7 @@ You can search the tools and keep favorites at the top. The first four favorites
 
 Barometer, light meter, metal detector, vibration meter and sound level can record their values and share or save them as CSV. They can also warn when a limit is passed.
 
-The app is available in English and German and follows the light or dark setting of the phone.
+The app is available in English and German and follows the light or dark setting of the phone. Under Settings you can choose light or dark yourself and pick one of four accent colors. From Android 12 on, the app can use the colors of your wallpaper.
 
 ### Known limitations
 
@@ -90,7 +90,7 @@ tools/make-screenshots.sh
 node tools/make-social.mjs
 ```
 
-The first command renders every screen in both languages to `app/build/screenshots/` and copies the ones shown here. The second needs Chrome and writes `docs/social-preview.png`.
+The first command renders every screen in both languages to `app/build/screenshots/` and copies the ones shown here. The second needs Chrome and writes `docs/social-preview.png` and the store graphics.
 
 ### Releasing
 
