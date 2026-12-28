@@ -244,6 +244,7 @@ fun SettingsScreen(mode: ThemeMode, onMode: (ThemeMode) -> Unit, accent: Accent,
         Section(R.string.about) {
             KeyValue(stringResource(R.string.version), BuildConfig.VERSION_NAME)
             KeyValue(stringResource(R.string.license), "Apache-2.0")
+            KeyValue("Copyright", "(C) 2026 JamDevLab")
             Hint(R.string.privacy)
             TextButton({ context.startOther(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_URL))) }) { Text(stringResource(R.string.source_code)) }
         }
