@@ -76,7 +76,7 @@ class ScreensTest : Screens("de")
 @Config(sdk = [35], qualifiers = "en-w360dp-h780dp-xhdpi")
 class ScreensEnglishTest : Screens("en")
 
-abstract class Screens(language: String) {
+abstract class Screens(private val language: String) {
     private val out = "build/screenshots/$language"
 
     @get:Rule
@@ -94,7 +94,7 @@ abstract class Screens(language: String) {
         listOf(PackageManager.FEATURE_MICROPHONE, PackageManager.FEATURE_LOCATION_GPS, PackageManager.FEATURE_NFC).forEach { shadowOf(app.packageManager).setSystemFeature(it, true) }
         shadowOf(NfcAdapter.getDefaultAdapter(app)).setEnabled(true)
         app.prefs().edit().putLong("steps_zero", 1000).putLong("steps_since", System.currentTimeMillis() - 9_000_000).putString("bmi_height", "180").putString("bmi_weight", "75")
-            .putString("sun_lat", "52,52").putString("sun_lon", "13,4").putString("notes", """["Schrauben M4 x 20\nHolzleim","Zählerstand 4711"]""")
+            .putString("sun_lat", if (language == "de") "52,52" else "52.52").putString("sun_lon", if (language == "de") "13,4" else "13.4").putString("notes", """["Schrauben M4 x 20\nHolzleim","Zählerstand 4711"]""")
             .putString("places", """[{"name":"Auto","lat":52.5191,"lon":13.4042},{"name":"Fundstelle","lat":52.4731,"lon":13.4039}]""")
             .putString("checklists", """[{"name":"Camping","items":[{"text":"Zelt","done":true},{"text":"Schlafsack","done":false},{"text":"Kocher","done":false}]}]""")
             .putString("area_points", "52.52 13.4;52.5204 13.4;52.52045 13.4007;52.52 13.4008").commit()
